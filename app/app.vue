@@ -1,13 +1,12 @@
-
 <template>
   <NuxtLayout>
     <NuxtPage />
 
     <Toast />
     <ConfirmDialog />
-    <ThreePageTransition />
 
-    <!-- <FeaturesLoading v-if="loading" /> -->
+    <ThreePageTransition />
+    <ScrollBuilding3D />
   </NuxtLayout>
 </template>
 
@@ -17,9 +16,6 @@ import ConfirmDialog from "primevue/confirmdialog";
 
 const { locale } = useI18n();
 
-const globalStore = useGlobalStore();
-const loading = computed(() => globalStore.loading);
-
 useHead({
   htmlAttrs: {
     lang: () => locale.value,
@@ -27,6 +23,7 @@ useHead({
   },
 });
 </script>
+
 
 <style>
 /* Page transition: quick exit, soft entrance */
