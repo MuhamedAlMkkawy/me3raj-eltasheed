@@ -1,513 +1,349 @@
+
 <template>
-  <!--
-    Concept: "the portfolio". Image-led, like a gallery of finished buildings:
-    a featured showcase, then tall photo cards that reveal the project data
-    (client, area, duration) on hover.
+  <main ref="root" dir="rtl" class="projects-page relative w-full font-['IBM_Plex_Sans_Arabic'] text-[#14202A]">
 
-    Full-bleed rule: the parent layout has margin/padding, so every edge-to-edge
-    background is an absolute layer: left-1/2 + w-screen + -translate-x-1/2.
-  -->
-  <main
-    dir="rtl"
-    class="relative w-full font-['IBM_Plex_Sans_Arabic'] text-[#333333]"
-  >
-    <!-- Page background (full-bleed) -->
-    <div
-      class="pointer-events-none absolute inset-y-0 left-1/2 -z-20 w-screen -translate-x-1/2 bg-[#F5F9FB]"
-    ></div>
+    <!-- HERO: FULL WIDTH -->
+    <section class="hero-section relative isolate w-full overflow-hidden">
+      <div class="blueprint absolute inset-0 -z-10 pointer-events-none"></div>
+      <div class="hero-overlay absolute inset-0 -z-10 pointer-events-none"></div>
 
-    <!-- ==========================================
-         HERO  (cover photo + numbers)
-    =========================================== -->
-    <section class="relative isolate">
-      <div
-        class="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-[#1F2A30]"
-      >
-        <img
-          :src="heroImage"
-          alt=""
-          class="h-full w-full object-cover opacity-35"
-        />
-        <div
-          class="absolute inset-0 bg-gradient-to-t from-[#1F2A30] via-[#1F2A30]/75 to-[#1F2A30]/40"
-        ></div>
-        <div
-          class="absolute inset-0 bg-gradient-to-l from-[#1F2A30]/80 via-transparent to-transparent"
-        ></div>
-        <div
-          class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-l from-[#0F6F9E] via-[#2AA9E3] to-[#75D0F5]"
-        ></div>
-      </div>
-
-      <div class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-        <nav
-          class="flex items-center gap-2 text-xs font-medium text-[#C7D8E1]"
-          aria-label="breadcrumb"
-        >
-          <NuxtLink to="/" class="transition-colors hover:text-[#2AA9E3]">
-            الرئيسية
-          </NuxtLink>
-          <i class="pi pi-angle-left text-[9px] text-[#2AA9E3]"></i>
-          <span class="text-[#2AA9E3]">مشاريعنا</span>
+      <div class="hero-container w-full px-5 sm:px-8 lg:px-12 2xl:px-16">
+        <nav class="flex items-center gap-2 pt-7 text-xs text-[#9FB6C4]" aria-label="breadcrumb">
+          <NuxtLink to="/" class="hover:text-[#2AA9E3]">الرئيسية</NuxtLink>
+          <i class="pi pi-angle-left text-[9px]"></i>
+          <span class="font-bold text-[#2AA9E3]">مشاريعنا</span>
         </nav>
 
-        <div class="max-w-3xl space-y-6 pb-14 pt-16 sm:pt-24">
-          <div class="flex items-center gap-3 text-[#2AA9E3]">
-            <span class="h-px w-10 bg-[#2AA9E3]"></span>
-            <span class="text-[11px] font-bold tracking-[0.2em]">
-              سجل الإنجازات
+        <div class="hero-content grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+          <div class="hero-copy min-w-0">
+            <span class="hero-eyebrow">
+              <span class="hero-dot"></span>
+              معراج التشييد للمقاولات العامة
             </span>
-          </div>
 
-          <h1
-            class="font-['Reem_Kufi'] text-4xl font-bold leading-[1.4] text-white md:text-6xl"
-          >
-            مبانٍ نفخر بها،
-            <span class="block text-[#2AA9E3]">وأعمال تتحدث عنا</span>
-          </h1>
+            <h1 data-hero class="mt-7 font-['Reem_Kufi'] text-4xl font-bold leading-[1.6] text-white sm:text-5xl xl:text-6xl">
+              مبانٍ نفخر بها،
+              <span class="mt-2 block text-[#2AA9E3]">
+                وأعمال تتحدث عنا
+              </span>
+            </h1>
 
-          <p class="max-w-2xl text-sm leading-8 text-[#C7D8E1] sm:text-base">
-            استعرض نخبة من المشاريع المتنوعة التي نفذتها معراج التشييد بأعلى
-            معايير الإتقان والجودة عبر مختلف مناطق المملكة.
-          </p>
-        </div>
-
-        <!-- Numbers -->
-        <div
-          class="grid grid-cols-2 gap-y-8 border-t border-white/15 py-8 sm:grid-cols-4 sm:divide-x sm:divide-x-reverse sm:divide-white/10"
-        >
-          <div
-            v-for="stat in stats"
-            :key="stat.label"
-            class="px-2 sm:px-8 sm:first:pr-0"
-          >
-            <div
-              class="font-['Reem_Kufi'] text-4xl font-bold leading-none text-white sm:text-5xl"
-              dir="ltr"
-              style="text-align: right"
-            >
-              <template v-if="loading">—</template>
-              <template v-else>{{ stat.value }}</template>
-            </div>
-            <p class="mt-3 text-xs font-medium text-[#C7D8E1]">
-              {{ stat.label }}
+            <p data-hero class="mt-6 max-w-2xl text-sm leading-8 text-[#B7CAD6] sm:text-base">
+              استعرض نخبة من المشاريع المتنوعة التي نفذتها معراج التشييد بأعلى
+              معايير الإتقان والجودة عبر مختلف مناطق المملكة.
             </p>
+
+            <div class="mt-9 flex flex-wrap gap-3">
+              <NuxtLink to="#portfolio" class="hero-primary-btn">
+                استكشف مشاريعنا
+                <i class="pi pi-arrow-left"></i>
+              </NuxtLink>
+
+              <NuxtLink to="/contact" class="hero-secondary-btn">
+                تواصل معنا
+                <i class="pi pi-phone"></i>
+              </NuxtLink>
+            </div>
+
+            <div class="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-7">
+              <div class="hero-feature">
+                <i class="pi pi-verified"></i>
+                جودة بمعايير موثوقة
+              </div>
+              <div class="hero-feature">
+                <i class="pi pi-building"></i>
+                خبرة في قطاع الإنشاءات
+              </div>
+              <div class="hero-feature">
+                <i class="pi pi-shield"></i>
+                الالتزام في التنفيذ
+              </div>
+            </div>
+          </div>
+
+          <!-- Architectural drawing -->
+          <div class="hero-visual hidden lg:flex">
+            <svg
+              data-draw
+              viewBox="0 0 500 380"
+              class="w-full"
+              fill="none"
+              stroke="#2AA9E3"
+              stroke-width="1.2"
+              aria-hidden="true"
+            >
+              <path d="M65 320V130H175V320M195 320V55H335V320M355 320V100H445V320" />
+              <path d="M230 55V25H300V55" />
+              <path d="M65 190H175M65 255H175M120 130V320M195 110H335M195 170H335M195 230H335M265 55V320M355 165H445M355 230H445M400 100V320" opacity=".35" />
+              <path d="M20 320H480" stroke="#75D0F5" stroke-width="2" />
+              <path d="M65 350H445M65 340V360M175 340V360M335 340V360M445 340V360" opacity=".5" />
+              <path d="M65 130L120 90L175 130M195 55L265 15L335 55M355 100L400 70L445 100" opacity=".5" />
+            </svg>
           </div>
         </div>
+
+        <!-- FULL WIDTH STATISTICS -->
+        <dl class="stats-bar grid grid-cols-2 gap-px border border-[#2AA9E3]/50 bg-[#2AA9E3]/40 lg:grid-cols-4">
+          <div
+            v-for="(stat, index) in stats"
+            :key="stat.label"
+            data-stat
+            class="stat-card"
+          >
+            <span class="stat-index">0{{ index + 1 }}</span>
+            <dd class="font-['Reem_Kufi'] text-3xl font-bold text-white sm:text-4xl">
+              <bdi>{{ loading ? "—" : stat.value }}</bdi>
+            </dd>
+            <dt>{{ stat.label }}</dt>
+            <span class="stat-accent"></span>
+          </div>
+        </dl>
       </div>
+
+      <div class="hero-bottom-line"></div>
     </section>
 
-    <!-- ==========================================
-         PORTFOLIO
-    =========================================== -->
-    <section class="relative py-14 sm:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- PORTFOLIO: FULL WIDTH -->
+    <section id="portfolio" class="portfolio-section w-full py-16 sm:py-24">
+      <div class="portfolio-container w-full px-5 sm:px-8 lg:px-12 2xl:px-16">
+
+        <!-- Section heading -->
+        <div class="portfolio-heading mb-12 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span class="section-kicker">
+              <span></span>
+              سجل إنجازاتنا
+            </span>
+            <h2 class="mt-4 font-['Reem_Kufi'] text-3xl font-bold sm:text-4xl">
+              مشاريعنا وأعمالنا
+            </h2>
+            <p class="mt-3 max-w-2xl text-sm leading-8 text-[#71808A]">
+              مجموعة من المشاريع التي تعكس خبرتنا في تنفيذ الأعمال الإنشائية
+              وفق أعلى معايير الجودة والاحترافية.
+            </p>
+          </div>
+
+          <div v-if="!loading && !error && projects.length" class="status-tabs">
+            <button
+              v-for="s in statusTabs"
+              :key="s.value"
+              type="button"
+              :aria-pressed="activeStatus === s.value"
+              :class="activeStatus === s.value ? 'active' : ''"
+              @click="activeStatus = s.value"
+            >
+              {{ s.label }}
+            </button>
+          </div>
+        </div>
+
         <!-- Loading -->
         <div
           v-if="loading"
-          class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+          aria-label="جارٍ التحميل"
         >
-          <div
-            v-for="n in 6"
-            :key="n"
-            class="aspect-[4/5] animate-pulse rounded-2xl bg-[#E1EAEF]"
-          ></div>
+          <div v-for="n in 8" :key="n" class="aspect-[4/3] animate-pulse bg-[#E1EAEF]"></div>
         </div>
 
         <!-- Error -->
-        <div
-          v-else-if="error"
-          class="rounded-2xl border border-[#C7D8E1] bg-white px-5 py-16 text-center"
-        >
-          <div
-            class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF6FC]"
-          >
-            <i class="pi pi-exclamation-circle text-2xl text-[#0F6F9E]"></i>
-          </div>
-          <h3 class="font-['Reem_Kufi'] text-xl font-bold text-[#1F2A30]">
-            تعذر تحميل المشاريع
-          </h3>
-          <p class="mt-2 text-sm text-[#44505A]">
-            حدث خطأ أثناء تحميل البيانات. يرجى المحاولة مرة أخرى.
-          </p>
-          <button
-            type="button"
-            class="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#2AA9E3] px-6 py-3 text-sm font-bold text-[#1F2A30] transition-colors hover:bg-[#2298cf]"
-            @click="fetchProjects"
-          >
-            <i class="pi pi-refresh text-xs"></i>
+        <div v-else-if="error" class="empty-state">
+          <i class="pi pi-exclamation-circle"></i>
+          <h2>تعذر تحميل المشاريع</h2>
+          <p>حدث خطأ أثناء تحميل البيانات. يرجى المحاولة مرة أخرى.</p>
+          <button type="button" @click="fetchProjects">
+            <i class="pi pi-refresh"></i>
             إعادة المحاولة
           </button>
         </div>
 
-        <!-- No projects at all -->
-        <div
-          v-else-if="projects.length === 0"
-          class="rounded-2xl border border-dashed border-[#C7D8E1] bg-white px-5 py-20 text-center"
-        >
-          <i class="pi pi-building mb-4 text-4xl text-[#2AA9E3]"></i>
-          <h3 class="font-['Reem_Kufi'] text-xl font-bold text-[#1F2A30]">
-            لا توجد مشاريع حالياً
-          </h3>
-          <p class="mx-auto mt-2 max-w-sm text-sm leading-7 text-[#44505A]">
-            نعمل باستمرار على تحديث سجل أعمالنا. يرجى زيارة الصفحة مرة أخرى
-            للاطلاع على أحدث مشاريعنا.
-          </p>
+        <!-- Empty -->
+        <div v-else-if="projects.length === 0" class="empty-state">
+          <i class="pi pi-building"></i>
+          <h2>لا توجد مشاريع حالياً</h2>
+          <p>نعمل باستمرار على تحديث سجل أعمالنا. يرجى زيارتنا مرة أخرى.</p>
         </div>
 
         <template v-else>
-          <!-- ======== Featured showcase ======== -->
-          <article
+          <!-- FEATURED PROJECT: FULL WIDTH -->
+          <NuxtLink
             v-if="showcase"
-            class="group relative mb-14 overflow-hidden rounded-3xl bg-[#1F2A30] shadow-[0_28px_70px_rgba(31,42,48,0.22)]"
+            :to="`/projects/${showcase.id}`"
+            data-reveal
+            @mouseenter="hover($event, true)"
+            @mouseleave="hover($event, false)"
+            class="featured-project group mb-20 grid w-full lg:grid-cols-[1.55fr_1fr]"
           >
-            <NuxtLink
-              :to="`/projects/${showcase.id}`"
-              class="absolute inset-0 z-10"
-              :aria-label="`عرض مشروع ${showcase.title}`"
-            ></NuxtLink>
-
-            <div class="relative min-h-[460px] sm:min-h-[520px]">
+            <div class="featured-image">
               <img
                 :src="showcase.image || FALLBACK_IMAGE"
                 :alt="showcase.title"
-                class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                class="h-full w-full object-cover"
+                @error="onImgError"
               />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-[#1F2A30] via-[#1F2A30]/55 to-transparent"
-              ></div>
-              <div
-                class="absolute inset-0 bg-gradient-to-l from-[#1F2A30]/90 via-[#1F2A30]/30 to-transparent"
-              ></div>
 
-              <div
-                class="relative flex h-full min-h-[460px] flex-col justify-between p-6 sm:min-h-[520px] sm:p-10 lg:p-14"
-              >
-                <div class="flex flex-wrap items-center gap-3">
-                  <span
-                    class="inline-flex items-center gap-2 rounded-full bg-[#2AA9E3] px-4 py-1.5 text-[11px] font-bold text-[#1F2A30]"
-                  >
-                    <i class="pi pi-star-fill text-[10px]"></i>
-                    مشروع مميز
-                  </span>
-                  <span
-                    class="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md"
-                  >
-                    {{ showcase.category }}
-                  </span>
+              <span class="featured-label">
+                <i class="pi pi-star-fill"></i>
+                مشروع مميز
+              </span>
+            </div>
+
+            <div class="featured-content">
+              <span class="featured-category">
+                {{ showcase.category }}
+              </span>
+
+              <h2>{{ showcase.title }}</h2>
+
+              <p v-if="showcase.description">
+                {{ showcase.description }}
+              </p>
+
+              <dl class="featured-specs">
+                <div v-for="spec in showcase.specs" :key="spec.label">
+                  <dt>{{ spec.label }}</dt>
+                  <dd>{{ spec.value }}</dd>
                 </div>
+              </dl>
 
-                <div class="max-w-2xl space-y-5">
-                  <h2
-                    class="font-['Reem_Kufi'] text-3xl font-bold leading-[1.45] text-white sm:text-5xl"
-                  >
-                    {{ showcase.title }}
-                  </h2>
-                  <p
-                    v-if="showcase.description"
-                    class="line-clamp-3 text-sm leading-8 text-[#D5E2EA] sm:text-base"
-                  >
-                    {{ showcase.description }}
-                  </p>
-
-                  <dl
-                    class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-5 sm:grid-cols-4"
-                  >
-                    <div v-for="spec in showcase.specs" :key="spec.label">
-                      <dt class="text-[11px] font-medium text-[#9FB6C4]">
-                        {{ spec.label }}
-                      </dt>
-                      <dd class="mt-1 text-sm font-bold text-white">
-                        {{ spec.value }}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <span
-                    class="inline-flex items-center gap-3 rounded-lg bg-[#2AA9E3] px-7 py-3.5 text-sm font-bold text-[#1F2A30] transition-all duration-300 group-hover:bg-white"
-                  >
-                    عرض تفاصيل المشروع
-                    <i
-                      class="pi pi-arrow-left text-xs transition-transform duration-300 group-hover:-translate-x-1"
-                    ></i>
-                  </span>
-                </div>
-              </div>
+              <span class="featured-link">
+                عرض تفاصيل المشروع
+                <i data-arrow class="pi pi-arrow-left"></i>
+              </span>
             </div>
-          </article>
+          </NuxtLink>
 
-          <!-- ======== Filters ======== -->
-          <div
-            class="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
-          >
-            <div class="space-y-3">
-              <div class="flex items-center gap-3 text-[#0F6F9E]">
-                <span class="h-px w-10 bg-[#2AA9E3]"></span>
-                <span class="text-[11px] font-bold tracking-[0.2em]">
-                  معرض الأعمال
-                </span>
-              </div>
-              <h2
-                class="font-['Reem_Kufi'] text-2xl font-bold text-[#1F2A30] sm:text-4xl"
-              >
-                استكشف مشاريعنا
-              </h2>
-            </div>
-
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <!-- status segmented -->
-              <div
-                class="inline-flex w-fit rounded-lg border border-[#C7D8E1] bg-white p-1"
-                role="tablist"
-              >
-                <button
-                  v-for="s in statusTabs"
-                  :key="s.value"
-                  type="button"
-                  role="tab"
-                  :aria-selected="activeStatus === s.value"
-                  class="rounded-md px-4 py-2 text-xs font-bold transition-colors duration-300"
-                  :class="
-                    activeStatus === s.value
-                      ? 'bg-[#1F2A30] text-white'
-                      : 'text-[#44505A] hover:text-[#0F6F9E]'
-                  "
-                  @click="activeStatus = s.value"
-                >
-                  {{ s.label }}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- category tabs -->
+          <!-- CATEGORY FILTERS -->
           <div
             v-if="categories.length > 2"
-            class="-mx-4 mb-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
-            role="tablist"
+            class="categories-wrapper"
           >
-            <button
-              v-for="cat in categories"
-              :key="cat.name"
-              type="button"
-              role="tab"
-              :aria-selected="activeCategory === cat.name"
-              class="inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2 text-xs font-bold transition-all duration-300"
-              :class="
-                activeCategory === cat.name
-                  ? 'border-[#2AA9E3] bg-[#2AA9E3] text-[#1F2A30]'
-                  : 'border-[#C7D8E1] bg-white text-[#44505A] hover:border-[#2AA9E3] hover:text-[#0F6F9E]'
-              "
-              @click="activeCategory = cat.name"
-            >
-              {{ cat.name === ALL ? "كل الأعمال" : cat.name }}
-              <span
-                class="rounded-full px-2 py-0.5 text-[10px]"
-                :class="
-                  activeCategory === cat.name
-                    ? 'bg-[#1F2A30]/15'
-                    : 'bg-[#EAF6FC] text-[#0F6F9E]'
-                "
+            <div class="categories-heading">
+              <span>تصنيف المشاريع</span>
+              <span>{{ filtered.length }} مشروع</span>
+            </div>
+
+            <div class="categories-list">
+              <button
+                v-for="cat in categories"
+                :key="cat.name"
+                type="button"
+                :aria-pressed="activeCategory === cat.name"
+                :class="activeCategory === cat.name ? 'active' : ''"
+                @click="activeCategory = cat.name"
               >
-                {{ cat.count }}
-              </span>
-            </button>
+                {{ cat.name === ALL ? "كل الأعمال" : cat.name }}
+                <span>{{ cat.count }}</span>
+              </button>
+            </div>
           </div>
 
-          <!-- nothing matches filters -->
+          <!-- FILTER EMPTY STATE -->
           <div
             v-if="gridItems.length === 0 && !showcase"
-            class="rounded-2xl border border-dashed border-[#C7D8E1] bg-white px-5 py-16 text-center"
+            class="empty-state"
           >
-            <i class="pi pi-filter mb-3 text-3xl text-[#2AA9E3]"></i>
-            <p class="text-sm font-bold text-[#1F2A30]">
-              لا توجد مشاريع تطابق هذا التصنيف
-            </p>
-            <button
-              type="button"
-              class="mt-4 text-xs font-bold text-[#0F6F9E] hover:text-[#2AA9E3]"
-              @click="resetFilters"
-            >
+            <i class="pi pi-filter-slash"></i>
+            <h2>لا توجد مشاريع تطابق هذا التصنيف</h2>
+            <button type="button" @click="resetFilters">
               عرض كل الأعمال
             </button>
           </div>
 
-          <!-- ======== Photo cards ======== -->
+          <!-- PROJECT CARDS: FULL WIDTH GRID -->
           <TransitionGroup
             v-else
-            name="card"
+            :css="false"
+            @enter="onCardEnter"
+            @leave="(_: Element, done: () => void) => done()"
             tag="div"
-            class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            class="projects-grid mt-10 grid w-full grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
           >
             <NuxtLink
-              v-for="(project, index) in gridItems"
+              v-for="project in gridItems"
               :key="project.id"
               :to="`/projects/${project.id}`"
-              class="project-card group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-[#1F2A30] shadow-[0_6px_24px_rgba(31,42,48,0.1)] transition-shadow duration-500 hover:shadow-[0_28px_60px_rgba(31,42,48,0.25)]"
-              :style="{ '--card-index': index }"
-              :aria-label="`عرض مشروع ${project.title}`"
+              data-reveal
+              @mouseenter="hover($event, true)"
+              @mouseleave="hover($event, false)"
+              class="project-card group flex min-w-0 flex-col"
             >
-              <img
-                :src="project.image || FALLBACK_IMAGE"
-                :alt="project.title"
-                loading="lazy"
-                class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-110"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-[#1F2A30] via-[#1F2A30]/35 to-[#1F2A30]/5"
-              ></div>
-
-              <!-- top row -->
-              <div class="absolute inset-x-0 top-0 flex items-start justify-between p-5">
-                <span
-                  class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#1F2A30]/60 px-3.5 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md"
-                >
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#2AA9E3]"></span>
-                  {{ project.category }}
-                </span>
+              <div class="project-image">
+                <img
+                  :src="project.image || FALLBACK_IMAGE"
+                  :alt="project.title"
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                  @error="onImgError"
+                />
 
                 <span
-                  class="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold text-[#1F2A30]"
+                  class="project-status"
+                  :class="project.completed ? 'completed' : 'in-progress'"
                 >
-                  <span
-                    class="h-2 w-2 rounded-full"
-                    :class="
-                      project.completed
-                        ? 'bg-[#0F9D78]'
-                        : 'animate-pulse bg-[#2AA9E3]'
-                    "
-                  ></span>
                   {{ project.completed ? "مكتمل" : "قيد التنفيذ" }}
                 </span>
+
+                <span class="project-image-action">
+                  <i class="pi pi-arrow-up-left"></i>
+                </span>
               </div>
 
-              <!-- bottom content -->
-              <div class="absolute inset-x-0 bottom-0 p-6">
-                <p
-                  class="mb-2 flex items-center gap-2 text-[11px] font-medium text-[#B7CAD6]"
-                >
-                  <i class="pi pi-map-marker text-[10px] text-[#2AA9E3]"></i>
-                  <span class="line-clamp-1">{{ project.location }}</span>
-                  <span v-if="project.year" class="text-[#2AA9E3]">·</span>
-                  <span v-if="project.year">{{ project.year }}</span>
+              <div class="project-card-content">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="project-category">{{ project.category }}</span>
+                  <span v-if="project.year" class="project-year">{{ project.year }}</span>
+                </div>
+
+                <h3>{{ project.title }}</h3>
+
+                <p v-if="project.description">
+                  {{ project.description }}
                 </p>
 
-                <h3
-                  class="line-clamp-2 font-['Reem_Kufi'] text-xl font-bold leading-relaxed text-white"
-                >
-                  {{ project.title }}
-                </h3>
+                <div class="project-meta">
+                  <span>
+                    <i class="pi pi-map-marker"></i>
+                    {{ project.location }}
+                  </span>
 
-                <!-- reveal on hover / always on touch -->
-                <div
-                  class="grid grid-rows-[0fr] transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr]"
-                >
-                  <div class="overflow-hidden">
-                    <p
-                      v-if="project.description"
-                      class="mt-3 line-clamp-2 text-xs leading-7 text-[#D5E2EA]"
-                    >
-                      {{ project.description }}
-                    </p>
+                  <span v-if="project.area">
+                    <i class="pi pi-expand"></i>
+                    {{ project.area }}
+                  </span>
+                </div>
 
-                    <div
-                      class="mt-4 flex flex-wrap gap-2 border-t border-white/15 pt-4"
-                    >
-                      <span
-                        v-for="spec in project.specs"
-                        :key="spec.label"
-                        class="rounded-md bg-white/10 px-3 py-1.5 text-[10px] font-semibold text-white"
-                      >
-                        <span class="text-[#9FB6C4]">{{ spec.label }}:</span>
-                        {{ spec.value }}
-                      </span>
-                    </div>
-
-                    <span
-                      class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-[#2AA9E3]"
-                    >
-                      تفاصيل المشروع
-                      <i
-                        class="pi pi-arrow-left text-[10px] transition-transform duration-300 group-hover:-translate-x-1"
-                      ></i>
-                    </span>
-                  </div>
+                <div class="project-card-footer">
+                  <span>تفاصيل المشروع</span>
+                  <i data-arrow class="pi pi-arrow-left"></i>
                 </div>
               </div>
-
-              <span
-                class="absolute inset-x-0 bottom-0 h-[3px] origin-right scale-x-0 bg-gradient-to-l from-[#0F6F9E] via-[#2AA9E3] to-[#75D0F5] transition-transform duration-500 group-hover:scale-x-100"
-              ></span>
             </NuxtLink>
           </TransitionGroup>
         </template>
       </div>
     </section>
 
-    <!-- ==========================================
-         CTA  (full-bleed band)
-    =========================================== -->
-    <section class="relative isolate py-16 sm:py-20">
-      <div
-        class="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-[#1F2A30]"
-      >
-        <div
-          class="absolute -left-20 -top-32 h-80 w-80 rounded-full bg-[#2AA9E3]/10 blur-3xl"
-        ></div>
-        <div
-          class="absolute -bottom-32 right-[15%] h-72 w-72 rounded-full bg-[#0F6F9E]/20 blur-3xl"
-        ></div>
-        <div
-          class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-l from-[#0F6F9E] via-[#2AA9E3] to-[#75D0F5]"
-        ></div>
-      </div>
-
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          class="flex flex-col items-center justify-between gap-8 text-center md:flex-row md:text-right"
-        >
-          <div class="max-w-2xl space-y-3">
-            <span class="text-xs font-bold tracking-[0.18em] text-[#2AA9E3]">
-              مشروعك القادم
-            </span>
-            <h2
-              class="font-['Reem_Kufi'] text-3xl font-bold leading-relaxed text-white sm:text-4xl"
-            >
-              هل لديك مشروع في ذهنك؟
-            </h2>
-            <p class="text-sm leading-8 text-[#C7D8E1]">
-              دعنا نساعدك في تحويل أفكارك إلى واقع بأعلى معايير الجودة
-              والاحترافية الهندسية.
-            </p>
-          </div>
-
-          <NuxtLink
-            to="/contact"
-            class="group inline-flex shrink-0 items-center gap-3 rounded-lg bg-[#2AA9E3] px-8 py-4 text-sm font-bold text-[#1F2A30] shadow-[0_8px_25px_rgba(42,169,227,0.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#2298cf]"
-          >
-            <span>تواصل معنا الآن</span>
-            <i
-              class="pi pi-arrow-left text-xs transition-transform duration-300 group-hover:-translate-x-1"
-            ></i>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
   </main>
 </template>
 
+
 <script setup lang="ts">
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from "vue";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
 
 definePageMeta({ key: (r) => r.fullPath });
 
 const { getMethod } = useApiMethods();
+const { onImgError } = useImageFallback();
+useGsapAnimations();
 
 const ALL = "__all__";
 const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1400&q=85";
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85";
 
 interface Spec {
   label: string;
@@ -608,7 +444,6 @@ const fetchProjects = async () => {
   }
 };
 
-onMounted(() => fetchProjects());
 
 /* ---------- derived data ---------- */
 
@@ -660,13 +495,6 @@ const resetFilters = () => {
   activeStatus.value = "all";
 };
 
-const heroImage = computed(
-  () =>
-    projects.value.find((p) => p.featured && p.image)?.image ||
-    projects.value.find((p) => p.image)?.image ||
-    FALLBACK_IMAGE,
-);
-
 // "18,500 م²" -> 18500
 const areaNumber = (s: string) => {
   const n = Number(String(s).replace(/[^\d.]/g, ""));
@@ -676,55 +504,822 @@ const areaNumber = (s: string) => {
 const stats = computed(() => {
   const list = projects.value;
   const totalArea = list.reduce((sum, p) => sum + areaNumber(p.area), 0);
+  const count = (n: number) => Math.round(n * progress.value);
   return [
-    { value: list.length, label: "مشروع في سجلنا" },
-    { value: list.filter((p) => p.completed).length, label: "مشروع مكتمل" },
-    { value: list.filter((p) => !p.completed).length, label: "قيد التنفيذ حالياً" },
+    { value: count(list.length), label: "مشروع في سجلنا" },
+    { value: count(list.filter((p) => p.completed).length), label: "مشروع مكتمل" },
+    { value: count(list.filter((p) => !p.completed).length), label: "قيد التنفيذ حالياً" },
     {
-      value: totalArea ? `${totalArea.toLocaleString("en-US")} م²` : "—",
-      label: "إجمالي المساحات المنفذة",
+      value: totalArea ? `${count(totalArea).toLocaleString("en-US")} م²` : "—",
+      label: "إجمالي مساحات المشاريع",
     },
   ];
 });
+
+/* ---------- GSAP animations ---------- */
+
+const root = ref<HTMLElement | null>(null);
+const progress = ref(1); // drives the stat count-up
+let ctx: gsap.Context | undefined;
+let reveals: ScrollTrigger[] = [];
+
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const animateHero = () => {
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  tl.from("[data-hero]", { y: 32, autoAlpha: 0, duration: 0.8, stagger: 0.12 });
+  tl.fromTo(
+    "[data-draw] path",
+    {
+      strokeDasharray: (_: number, el: SVGPathElement) => el.getTotalLength(),
+      strokeDashoffset: (_: number, el: SVGPathElement) => el.getTotalLength(),
+    },
+    { strokeDashoffset: 0, duration: 1.4, stagger: 0.12, ease: "power2.inOut" },
+    0.2,
+  );
+  tl.from("[data-stat]", { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.08 }, 0.4);
+};
+
+const animateContent = () => {
+  const counter = { p: 0 };
+  progress.value = 0;
+  gsap.to(counter, {
+    p: 1,
+    duration: 1.4,
+    ease: "power2.out",
+    onUpdate: () => {
+      progress.value = counter.p;
+    },
+  });
+
+  gsap.set("[data-reveal]", { y: 40, autoAlpha: 0 });
+  reveals = ScrollTrigger.batch("[data-reveal]", {
+    start: "top 90%",
+    once: true,
+    onEnter: (els) =>
+      gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }),
+  });
+};
+
+watch(loading, async (isLoading) => {
+  if (isLoading || error.value || reducedMotion()) return;
+  await nextTick();
+  ctx?.add(animateContent);
+});
+
+// filtering moves cards around, so stop scroll reveals and show everything
+watch([activeStatus, activeCategory], () => {
+  reveals.forEach((t) => t.kill());
+  reveals = [];
+  const els = root.value?.querySelectorAll("[data-reveal]");
+  if (els?.length) {
+    gsap.killTweensOf(els);
+    gsap.set(els, { clearProps: "opacity,visibility,transform" });
+  }
+});
+
+const onCardEnter = (el: Element, done: () => void) => {
+  if (reducedMotion()) return done();
+  gsap.fromTo(
+    el,
+    { y: 24, autoAlpha: 0 },
+    { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out", onComplete: done },
+  );
+};
+
+const hover = (e: Event, active: boolean) => {
+  if (reducedMotion()) return;
+  const card = e.currentTarget as HTMLElement;
+  const img = card.querySelector("img");
+  const arrow = card.querySelector("[data-arrow]");
+  if (img) gsap.to(img, { scale: active ? 1.05 : 1, duration: 0.7, ease: "power2.out", overwrite: true });
+  if (arrow) gsap.to(arrow, { x: active ? -6 : 0, duration: 0.3, overwrite: true });
+};
+
+onMounted(() => {
+  gsap.registerPlugin(ScrollTrigger);
+  ctx = gsap.context(() => {
+    if (!reducedMotion()) animateHero();
+  }, root.value!);
+  fetchProjects();
+});
+
+onUnmounted(() => ctx?.revert());
 </script>
 
 <style scoped>
-.project-card {
-  animation: card-appear 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--card-index, 0) * 70ms);
+
+/* =====================================
+   FULL WIDTH PAGE STRUCTURE
+===================================== */
+
+.projects-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background: #f3f7f9;
 }
 
-@keyframes card-appear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-section,
+.portfolio-section {
+  width: 100%;
+  max-width: 100%;
 }
 
-.card-enter-active,
-.card-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+.hero-container,
+.portfolio-container {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
 }
-.card-enter-from,
-.card-leave-to {
-  opacity: 0;
-  transform: scale(0.96);
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero-section {
+  min-height: 650px;
+  background: #14202a;
+  color: white;
 }
-.card-leave-active {
+
+.blueprint {
+  background-color: #14202a;
+  background-image:
+    linear-gradient(rgba(42, 169, 227, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 169, 227, .12) 1px, transparent 1px),
+    linear-gradient(rgba(42, 169, 227, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 169, 227, .045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.hero-overlay {
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(42,169,227,.13), transparent 45%),
+    linear-gradient(90deg, rgba(20,32,42,.1), rgba(20,32,42,.55));
+}
+
+.hero-bottom-line {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #0f6f9e,
+    #2aa9e3,
+    #75d0f5,
+    transparent
+  );
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 17px;
+  border: 1px solid rgba(199,216,225,.2);
+  background: rgba(255,255,255,.055);
+  color: #c7d8e1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2aa9e3;
+  box-shadow: 0 0 12px #2aa9e3;
+}
+
+.hero-primary-btn,
+.hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 13px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s ease;
+}
+
+.hero-primary-btn {
+  background: #2aa9e3;
+  color: #14202a;
+}
+
+.hero-primary-btn:hover {
+  background: #75d0f5;
+  transform: translateY(-3px);
+}
+
+.hero-secondary-btn {
+  border: 1px solid rgba(199,216,225,.35);
+  color: white;
+}
+
+.hero-secondary-btn:hover {
+  border-color: #2aa9e3;
+  background: rgba(42,169,227,.1);
+}
+
+.hero-feature {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #c7d8e1;
+  font-size: 12px;
+}
+
+.hero-feature i {
+  color: #2aa9e3;
+  font-size: 16px;
+}
+
+.hero-visual {
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 25px;
+  opacity: .85;
+}
+
+.hero-visual svg {
+  max-height: 380px;
+  overflow: visible;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.stats-bar {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -1px;
+}
+
+.stat-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 155px;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+  background: #1c303c;
+  transition: background .25s ease;
+}
+
+.stat-card:hover {
+  background: #223c4b;
+}
+
+.stat-index {
+  margin-bottom: 8px;
+  color: #2aa9e3;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.stat-card dd {
+  overflow-wrap: anywhere;
+}
+
+.stat-card dt {
+  margin-top: 10px;
+  color: #b7cad6;
+  font-size: 12px;
+}
+
+.stat-accent {
   position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 3px;
+  background: #2aa9e3;
+  transition: width .3s ease;
+}
+
+.stat-card:hover .stat-accent {
+  width: 100%;
+}
+
+/* =====================================
+   PORTFOLIO
+===================================== */
+
+.portfolio-section {
+  background: #f3f7f9;
+}
+
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f6f9e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section-kicker span {
+  width: 30px;
+  height: 2px;
+  background: #2aa9e3;
+}
+
+.portfolio-heading h2 {
+  color: #14202a;
+}
+
+.portfolio-heading p {
+  color: #71808a;
+}
+
+/* =====================================
+   STATUS FILTER
+===================================== */
+
+.status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #dce6eb;
+  background: white;
+}
+
+.status-tabs button {
+  padding: 12px 20px;
+  color: #44505a;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.status-tabs button:hover {
+  background: #eaf6fc;
+}
+
+.status-tabs button.active {
+  background: #14202a;
+  color: white;
+}
+
+/* =====================================
+   FEATURED PROJECT
+===================================== */
+
+.featured-project {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce6eb;
+  background: white;
+  box-shadow: 0 15px 45px rgba(20,32,42,.06);
+  transition: box-shadow .3s ease;
+}
+
+.featured-project:hover {
+  box-shadow: 0 25px 65px rgba(20,32,42,.12);
+}
+
+.featured-image {
+  position: relative;
+  min-width: 0;
+  min-height: 350px;
+  overflow: hidden;
+  background: #e1eaef;
+}
+
+.featured-image img {
+  transition: transform .8s ease;
+}
+
+.featured-project:hover .featured-image img {
+  transform: scale(1.04);
+}
+
+.featured-label {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  background: #14202a;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.featured-label i {
+  color: #2aa9e3;
+}
+
+.featured-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(25px, 4vw, 55px);
+}
+
+.featured-category {
+  color: #0f6f9e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.featured-content h2 {
+  margin-top: 15px;
+  color: #14202a;
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.featured-content > p {
+  margin-top: 15px;
+  color: #71808a;
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+.featured-specs {
+  margin-top: 25px;
+  border-top: 1px solid #dce6eb;
+}
+
+.featured-specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e9eff2;
+  font-size: 12px;
+}
+
+.featured-specs dt {
+  color: #71808a;
+}
+
+.featured-specs dd {
+  text-align: left;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.featured-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: auto;
+  padding-top: 30px;
+  color: #0f6f9e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.featured-link i {
+  transition: transform .3s ease;
+}
+
+.featured-project:hover .featured-link i {
+  transform: translateX(-6px);
+}
+
+/* =====================================
+   CATEGORIES
+===================================== */
+
+.categories-wrapper {
+  margin-top: 35px;
+  border-block: 1px solid #dce6eb;
+}
+
+.categories-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  color: #71808a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.categories-list {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2aa9e3 #e1eaef;
+}
+
+.categories-list button {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 0;
+  border-bottom: 3px solid transparent;
+  color: #44505a;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.categories-list button.active {
+  border-color: #2aa9e3;
+  color: #14202a;
+  font-weight: 800;
+}
+
+.categories-list button span {
+  color: #0f6f9e;
+  font-size: 11px;
+}
+
+/* =====================================
+   PROJECT GRID
+===================================== */
+
+.projects-grid {
+  align-items: stretch;
+}
+
+.project-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e1e9ed;
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: #2aa9e3;
+  box-shadow: 0 18px 45px rgba(20,32,42,.09);
+}
+
+.project-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e1eaef;
+}
+
+.project-image img {
+  transition: transform .7s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.06);
+}
+
+.project-status {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 9px 13px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.project-status.completed {
+  background: white;
+  color: #14202a;
+}
+
+.project-status.in-progress {
+  background: #2aa9e3;
+  color: #14202a;
+}
+
+.project-image-action {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: #14202a;
+  color: white;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .3s ease;
+}
+
+.project-card:hover .project-image-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+}
+
+.project-category {
+  color: #0f6f9e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.project-year {
+  color: #87949d;
+  font-size: 10px;
+}
+
+.project-card-content h3 {
+  margin-top: 12px;
+  color: #14202a;
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.7;
+  transition: color .2s ease;
+}
+
+.project-card:hover h3 {
+  color: #0f6f9e;
+}
+
+.project-card-content > p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 10px;
+  color: #71808a;
+  font-size: 12px;
+  line-height: 2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: auto;
+  padding-top: 22px;
+  color: #71808a;
+  font-size: 10px;
+}
+
+.project-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.project-meta i {
+  color: #2aa9e3;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e1eaef;
+  color: #0f6f9e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.project-card-footer i {
+  transition: transform .25s ease;
+}
+
+.project-card:hover .project-card-footer i {
+  transform: translateX(-5px);
+}
+
+/* =====================================
+   EMPTY STATES
+===================================== */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 35px 20px;
+  border: 1px dashed #c7d8e1;
+  background: white;
+  text-align: center;
+}
+
+.empty-state > i {
+  margin-bottom: 20px;
+  color: #2aa9e3;
+  font-size: 35px;
+}
+
+.empty-state h2 {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.empty-state p {
+  margin-top: 10px;
+  color: #71808a;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.empty-state button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 23px;
+  padding: 13px 22px;
+  background: #14202a;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.empty-state button:hover {
+  background: #0f6f9e;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1024px) {
+  .hero-section {
+    min-height: auto;
+  }
+
+  .featured-image {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-content {
+    padding-block: 65px;
+  }
+
+  .hero-copy h1 {
+    font-size: 36px;
+  }
+
+  .hero-feature {
+    font-size: 11px;
+  }
+
+  .stat-card {
+    min-height: 130px;
+    padding: 17px;
+  }
+
+  .stat-card dd {
+    font-size: 30px;
+  }
+
+  .featured-image {
+    min-height: 260px;
+  }
+
+  .featured-content {
+    padding: 24px;
+  }
+
+  .categories-list {
+    gap: 22px;
+  }
+
+  .project-card-content {
+    padding: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card {
-    animation: none;
-  }
-  .project-card,
-  .project-card * {
-    transition-duration: 0.01ms !important;
+  .projects-page *,
+  .projects-page *::before,
+  .projects-page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
   }
 }
+
 </style>

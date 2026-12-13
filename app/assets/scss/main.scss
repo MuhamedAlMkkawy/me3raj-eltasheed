@@ -1,30 +1,82 @@
+body {
+  overflow-x: clip; // يمنع التمرير الأفقي الناتج عن 100vw مع شريط التمرير
+}
+
 .page {
+  box-sizing: border-box;
   width: 100%;
   margin-inline: auto;
-  padding-inline: clamp(14px, 2.5vw, 20px);.page-hero {
-  position: relative;
-  isolate: overflow-hidden;
-  background-color: #1f2a30;
-}
-
-
-}
-
-/* Tablet and smaller */
-@media (max-width: 992px) {
-  .page {
-    max-width: 100%;
-  }
+  // padding-inline: clamp(14px, 2.5vw, 20px);
 }
 
 /* Desktop and larger */
 @media (min-width: 992px) {
   .page {
-    width: 90%;
-    max-width: none;
+    // width: 90%;
   }
+}
+
+/* أقسام تمتد على كامل عرض الشاشة من داخل .page */
+.full-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #1f2a30;
 }
 
 .p-toast-message {
   padding: 5px 10px;
+}
+
+.hero-blueprint {
+  background-color: #14202A;
+  background-image:
+    radial-gradient(circle at 20% 35%, rgba(42, 169, 227, 0.14), transparent 55%),
+    linear-gradient(rgba(42, 169, 227, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 169, 227, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(42, 169, 227, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 169, 227, 0.05) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  animation: hero-blueprint-drift 20s linear infinite;
+  border-bottom: 3px solid #2AA9E3;
+}
+
+@keyframes hero-blueprint-drift {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 0, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blueprint,
+  .hero-blueprint-svg {
+    animation: none;
+  }
+}
+
+.hero-blueprint-svg {
+  animation: hero-svg-float 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(42, 169, 227, 0.18));
+}
+
+@keyframes hero-svg-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }

@@ -1,5 +1,6 @@
 import { defineEventHandler, readBody, createError } from 'h3';
 import { addContactMessage } from '~~/server/services/storage';
+import { sendContactEmail } from '~~/server/services/mailer';
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event);
@@ -29,6 +30,34 @@ export default defineEventHandler(async (event) => {
     company,
     service,
   });
+
+  try {
+    const sent = await sendContactEmail({
+      name,
+      phone,
+      email: email || `${phone}@client.me3raj.sa`,
+      subject,
+      message,
+      company,
+      service,
+    });
+
+    if (!sent) {
+      throw createError({
+        statusCode: 500,
+        statusMessage: 'Email Not Configured',
+        data: { key: 'error', message: 'لم يتم إعداد بيانات البريد الإلكتروني (SMTP) على الخادم.' },
+      });
+    }
+  } catch (err: any) {
+    if (err?.statusCode) throw err;
+    console.error('[Contact API] Failed to send email:', err);
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'Email Delivery Failed',
+      data: { key: 'error', message: 'تعذر إرسال الرسالة عبر البريد الإلكتروني، يرجى المحاولة لاحقاً.' },
+    });
+  }
 
   return {
     key: 'success',

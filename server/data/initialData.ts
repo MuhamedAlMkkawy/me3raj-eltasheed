@@ -1,4 +1,3 @@
-import { hashPassword } from '../utils/auth';
 import type {
   Project,
   Service,
@@ -20,7 +19,7 @@ export function getInitialData() {
       email: 'admin@me3raj.sa',
       role: 'super_admin',
       active: true,
-      passwordHash: hashPassword('Admin@123456'),
+      passwordHash: '',
       createdAt: '2026-01-01T00:00:00Z',
     },
     {
@@ -29,7 +28,7 @@ export function getInitialData() {
       email: 'editor@me3raj.sa',
       role: 'editor',
       active: true,
-      passwordHash: hashPassword('Editor@123456'),
+      passwordHash: '',
       createdAt: '2026-01-10T00:00:00Z',
     },
   ];

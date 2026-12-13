@@ -1,13 +1,11 @@
 import { useRouter } from "vue-router";
 import { useGlobalStore } from "@/stores/globalStore";
-import { useAuthStore } from "@/stores/authStore";
 import { useToastMsg } from "@/composables/useToastMsg";
 import { apiRequest } from "@/composables/useApiFetch";
 import { ref, computed } from "vue";
 
 export function useApiMethods() {
   const globalStore = useGlobalStore();
-  const authStore = useAuthStore();
   const router = useRouter();
   const localeRoute = useLocaleRoute();
   const { showErrorToast, showSuccessToast, showInfoToast, showWarnToast } = useToastMsg();
@@ -64,12 +62,6 @@ export function useApiMethods() {
       if (showToast) {
         handleToastMsg("error", errMsg);
       }
-
-      const key = error?.data?.key || error?.response?._data?.key;
-      if (key === "unauthenticated" || key === "unauthorized" || error?.statusCode === 401) {
-        authStore.logout();
-        handleNextRoute("/admin/login");
-      }
       return null;
     } else {
       getResult.value = data;
@@ -101,12 +93,6 @@ export function useApiMethods() {
     if (error) {
       const errMsg = error?.data?.message || error?.response?._data?.message || error?.message || 'حدث خطأ أثناء معالجة الطلب';
       handleToastMsg("error", errMsg);
-
-      const key = error?.data?.key || error?.response?._data?.key;
-      if (key === "unauthenticated" || key === "unauthorized" || error?.statusCode === 401) {
-        authStore.logout();
-        handleNextRoute("/admin/login");
-      }
       return null;
     } else {
       submitResult.value = { data, endPoint };

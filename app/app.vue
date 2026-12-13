@@ -5,8 +5,9 @@
 
     <Toast />
     <ConfirmDialog />
+    <ThreePageTransition />
 
-    <FeaturesLoading v-if="loading" />
+    <!-- <FeaturesLoading v-if="loading" /> -->
   </NuxtLayout>
 </template>
 
@@ -28,15 +29,27 @@ useHead({
 </script>
 
 <style>
-/* Simple page transition */
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 200ms ease;
+/* Page transition: quick exit, soft entrance */
+.page-enter-active {
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.page-enter-from,
+.page-leave-active {
+  transition:
+    opacity 0.18s ease-in,
+    transform 0.18s ease-in;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
 .page-leave-to {
   opacity: 0;
+  transform: translateX(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,4 +58,4 @@ useHead({
     transition: none;
   }
 }
-</style>
+</style>  

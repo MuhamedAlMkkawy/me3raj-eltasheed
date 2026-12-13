@@ -170,7 +170,13 @@ export async function getProjectsList(): Promise<Project[]> {
 
 export async function getProjectById(idOrSlug: string): Promise<Project | null> {
   const db = initDb();
-  return db.projects.find((p) => p.id === idOrSlug || p.slug === idOrSlug) || null;
+  const match = db.projects.find((p) => p.id === idOrSlug || p.slug === idOrSlug);
+  if (match) return match;
+  if (/^\d+$/.test(idOrSlug)) {
+    const idx = Number(idOrSlug) - 1;
+    if (idx >= 0 && idx < db.projects.length) return db.projects[idx];
+  }
+  return null;
 }
 
 export async function saveProjectItem(item: Partial<Project>): Promise<Project> {
@@ -393,11 +399,7 @@ export async function saveUserItem(
   const id = user.id || `usr_${Date.now()}`;
   const existingIndex = db.users.findIndex((u) => u.id === id);
 
-  let passwordHash = '';
-  if (user.password) {
-    const { hashPassword } = await import('../utils/auth');
-    passwordHash = hashPassword(user.password);
-  }
+  let passwordHash = user.password || '';
 
   if (existingIndex >= 0) {
     const existing = db.users[existingIndex];
@@ -416,7 +418,7 @@ export async function saveUserItem(
       email: user.email || '',
       role: user.role || 'editor',
       active: user.active !== undefined ? user.active : true,
-      passwordHash: passwordHash || (await import('../utils/auth')).hashPassword('Admin@123456'),
+      passwordHash: passwordHash,
       createdAt: new Date().toISOString(),
     };
     db.users.push(newUser);

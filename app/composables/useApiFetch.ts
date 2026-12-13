@@ -1,7 +1,5 @@
 // Common options configuration function
 export const createFetchOptions = (authed = false, options: any = {}) => {
-  const authStore = useAuthStore();
-  const token = authStore?.token || authStore?.user?.token;
   const globalStore = useGlobalStore();
   const config = useRuntimeConfig();
 
@@ -9,7 +7,6 @@ export const createFetchOptions = (authed = false, options: any = {}) => {
 
   const headers: Record<string, string> = {
     lang: globalStore?.lang || 'ar',
-    ...(authed && token ? { authorization: `Bearer ${token}` } : {}),
     ...(config.public?.secretKey ? { secretKey: config.public.secretKey as string } : {}),
     ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...(options.headers || {}),

@@ -1,234 +1,162 @@
 <template>
-  <header
-    class="site-header sticky top-0 z-50 border-b border-[#C7D8E1]/80 bg-[#efeff0] font-['IBM_Plex_Sans_Arabic'] text-[#333333] shadow-[0_8px_30px_-18px_rgba(31,42,48,0.22)] backdrop-blur-xl"
-  >
-    <!-- Utility Bar -->
-    <div class="hidden bg-[#1F2A30] text-[#F5F9FB] md:block">
-      <div class="mx-auto flex h-10 max-w-7xl items-center justify-between px-6 lg:px-8">
-        <div class="flex items-center gap-6 text-[11px] text-[#C7D8E1]">
-          <a
-            :href="`tel:${company?.phone || '+966114567890'}`"
-            class="flex items-center gap-2 transition-colors hover:text-white"
-            dir="ltr"
-          >
-            <i class="pi pi-phone text-[#2AA9E3]"></i>
-            <span class="font-semibold tracking-wide">{{ company?.phone || '+966 11 456 7890' }}</span>
+  <header dir="rtl" class="site-header sticky top-0 z-50 w-full font-['IBM_Plex_Sans_Arabic'] md:-top-10">
+    <!-- Utility bar (scrolls away, the main bar stays) -->
+    <div class="hidden bg-[#16232B] text-[#C3D3DC] md:block">
+      <div class="mx-auto flex h-10 max-w-7xl items-center justify-between gap-4 px-6 text-xs lg:px-8">
+        <div class="flex items-center gap-6">
+          <a :href="telHref" class="flex items-center gap-2 transition-colors hover:text-[#7DD0F3]">
+            <i class="pi pi-phone text-[#2AA9E3]" aria-hidden="true"></i>
+            <span class="font-semibold" dir="ltr">{{ phone }}</span>
           </a>
-
-          <span class="h-4 w-px bg-[#44505A]"></span>
-
-          <a
-            :href="`mailto:${company?.email || 'info@me3raj.sa'}`"
-            class="flex items-center gap-2 transition-colors hover:text-white"
-          >
-            <i class="pi pi-envelope text-[#2AA9E3]"></i>
-            <span>{{ company?.email || 'info@me3raj.sa' }}</span>
+          <a :href="`mailto:${email}`" class="flex items-center gap-2 transition-colors hover:text-[#7DD0F3]">
+            <i class="pi pi-envelope text-[#2AA9E3]" aria-hidden="true"></i>
+            <span>{{ email }}</span>
           </a>
-
-          <span class="h-4 w-px bg-[#44505A]"></span>
-
-          <span class="flex items-center gap-2">
-            <i class="pi pi-map-marker text-[#2AA9E3]"></i>
-            <span>{{ company?.city || 'الرياض' }}، {{ company?.country || 'المملكة العربية السعودية' }}</span>
+          <span class="hidden items-center gap-2 lg:flex">
+            <i class="pi pi-map-marker text-[#2AA9E3]" aria-hidden="true"></i>
+            {{ place }}
           </span>
         </div>
 
-        <div class="flex items-center gap-5">
-          <span class="rounded-md border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium text-[#C7D8E1]">
-            السجل التجاري:
-            <span class="mr-1 font-bold text-white">{{ company?.crNumber || '1010894562' }}</span>
+        <span class="flex items-center gap-2">
+          <i class="pi pi-verified text-[#2AA9E3]" aria-hidden="true"></i>
+          السجل التجاري:
+          <bdi class="font-bold text-white">{{ crNumber }}</bdi>
+        </span>
+      </div>
+    </div>
+
+    <!-- Main bar -->
+    <div
+      class="relative border-b border-[#DDE5EA] bg-[#eeeeee] backdrop-blur-xl transition-shadow duration-300"
+      :class="isScrolled ? 'shadow-[0_14px_34px_-20px_rgba(22,35,43,0.45)]' : ''"
+    >
+      <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <!-- Brand -->
+        <NuxtLink
+          to="/"
+          class="group flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2AA9E3]"
+          aria-label="الصفحة الرئيسية"
+        >
+          <span class="relative flex h-14 w-14 items-center justify-center">
+            <span class="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-5 group-hover:w-5"></span>
+            <span class="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-5 group-hover:w-5"></span>
+            <img src="@/assets/images/logo.gif" alt="شركة معراج التشييد للمقاولات العامة" class="h-12 w-12 object-cover" />
           </span>
+
+          <span class="flex flex-col gap-1.5">
+            <span class="font-['Reem_Kufi'] text-xl font-bold leading-none text-[#16232B] transition-colors group-hover:text-[#0B6590] sm:text-2xl">
+              معراج التشييد
+            </span>
+            <span class="text-[11px] font-medium leading-none text-[#5B6B75]">للمقاولات العامة والتطوير</span>
+          </span>
+        </NuxtLink>
+
+        <!-- Desktop links -->
+        <nav
+          ref="navRef"
+          class="relative hidden items-center gap-1 rounded-full bg-[#F3F6F8] p-1.5 lg:flex"
+          aria-label="القائمة الرئيسية"
+        >
+          <!-- Sliding pill, positioned by GSAP -->
+          <span
+            ref="pillRef"
+            class="pointer-events-none invisible absolute left-0 top-0 rounded-full bg-[#16232B] shadow-md"
+            aria-hidden="true"
+          ></span>
 
           <NuxtLink
-            to="/admin"
-            class="flex items-center gap-2 text-[11px] font-semibold text-[#2AA9E3] transition-colors hover:text-white"
+            v-for="link in PUBLIC_NAV_LINKS"
+            :key="link.to"
+            :to="link.to"
+            :data-to="link.to"
+            class="relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2AA9E3] xl:px-5 xl:text-sm"
+            :class="[
+              highlighted === link.to ? 'text-white' : 'text-[#44525B] hover:text-[#0B6590]',
+              !pillReady && highlighted === link.to ? 'bg-[#16232B]' : '',
+            ]"
+            :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
           >
-            <i class="pi pi-lock text-[10px]"></i>
-            <span>بوابة الإدارة</span>
+            {{ link.labelAr }}
           </NuxtLink>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex shrink-0 items-center gap-2">
+          <NuxtLink
+            to="/contact"
+            class="group hidden items-center gap-3 rounded-full bg-[#2AA9E3] py-1.5 pl-1.5 pr-5 text-[13px] font-bold text-[#16232B] transition-all duration-300 hover:bg-[#7DD0F3] hover:shadow-[0_10px_22px_-8px_rgba(42,169,227,0.7)] sm:inline-flex"
+          >
+            طلب عرض سعر
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#16232B] text-white">
+              <i class="pi pi-arrow-left text-[11px] transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden="true"></i>
+            </span>
+          </NuxtLink>
+
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-[#16232B] text-white transition-colors hover:bg-[#0B6590] lg:hidden"
+            :aria-expanded="isMobileMenuOpen"
+            aria-controls="mobile-menu"
+            :aria-label="isMobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'"
+            @click="isMobileMenuOpen = !isMobileMenuOpen"
+          >
+            <i :class="['pi text-lg', isMobileMenuOpen ? 'pi-times' : 'pi-bars']" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
+
+      <span class="absolute inset-x-0 -bottom-px h-0.5 bg-gradient-to-l from-[#0B6590] via-[#2AA9E3] to-transparent"></span>
     </div>
 
-    <!-- Main Navigation -->
-  <div class="mx-auto flex h-[82px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <NuxtLink
-      to="/"
-      class="group flex shrink-0 items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F6F9E]"
-      aria-label="الصفحة الرئيسية"
-    >
-      <!-- logo plate with survey-mark corners -->
-      <span class="relative flex h-[58px] w-[66px] items-center justify-center bg-white">
-        <span class="absolute -right-1 -top-1 h-3 w-3 border-r-2 border-t-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-4 group-hover:w-4"></span>
-        <span class="absolute -left-1 -top-1 h-3 w-3 border-l-2 border-t-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-4 group-hover:w-4"></span>
-        <span class="absolute -bottom-1 -right-1 h-3 w-3 border-b-2 border-r-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-4 group-hover:w-4"></span>
-        <span class="absolute -bottom-1 -left-1 h-3 w-3 border-b-2 border-l-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-4 group-hover:w-4"></span>
-        <img
-          src="@/assets/images/logo.gif"
-          alt="شركة معراج التشييد للمقاولات العامة"
-          class="h-16 w-auto object-cover"
-        />
-      </span>
-
-      <span class="h-10 w-px bg-[#C7D8E1]"></span>
-
-      <!-- name + dimension-line tagline -->
-      <span class="flex flex-col gap-2">
-        <span class="font-['Reem_Kufi'] text-[22px] font-bold leading-none text-[#14202A] transition-colors duration-300 group-hover:text-[#0F6F9E]">
-          معراج التشييد
-        </span>
-        <span class="flex items-center gap-2 text-[10px] font-medium text-[#44505A] sm:text-[11px]">
-          <span class="h-2.5 w-px bg-[#2AA9E3]"></span>
-          <span class="h-px w-5 bg-[#2AA9E3]/60 transition-all duration-300 group-hover:w-8"></span>
-          للمقاولات العامة والتطوير
-        </span>
-      </span>
-    </NuxtLink>
-
-      <!-- Desktop Links -->
-      <nav class="hidden h-full items-center gap-1 lg:flex" aria-label="القائمة الرئيسية">
-        <NuxtLink
-          v-for="link in PUBLIC_NAV_LINKS"
-          :key="link.to"
-          :to="link.to"
-          class="group relative flex h-full items-center px-3.5 text-[13px] transition-colors duration-200"
-          :class="isCurrentRoute(link.to) ? 'font-bold text-[#0F6F9E]' : 'font-semibold text-[#44505A] hover:text-[#0F6F9E]'"
-        >
-          {{ link.labelAr }}
-          <span
-            class="absolute bottom-[19px] left-3.5 right-3.5 h-[3px] origin-right rounded-full bg-[#2AA9E3] transition-transform duration-300"
-            :class="isCurrentRoute(link.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'"
-          ></span>
-        </NuxtLink>
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-3">
-        <NuxtLink
-          to="/contact"
-          class="group hidden items-center gap-3 rounded-xl bg-[#2AA9E3] px-5 py-3 text-[12px] font-bold text-[#1F2A30] shadow-[0_4px_12px_rgba(42,169,227,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2298cf] hover:shadow-[0_7px_18px_rgba(42,169,227,0.25)] sm:inline-flex"
-        >
-          <span>طلب عرض سعر</span>
-          <i class="pi pi-arrow-left text-[11px] transition-transform duration-300 group-hover:-translate-x-1"></i>
-        </NuxtLink>
-
-        <button
-          type="button"
-          class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C7D8E1] bg-[#F5F9FB] text-[#1F2A30] transition-all duration-200 hover:border-[#2AA9E3] hover:bg-[#EAF6FC] lg:hidden"
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
-          :aria-expanded="isMobileMenuOpen"
-          aria-label="القائمة"
-        >
-          <i :class="isMobileMenuOpen ? 'pi pi-times text-lg' : 'pi pi-bars text-lg'"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <Transition
-      enter-active-class="transition duration-300 ease-out"
-      enter-from-class="opacity-0 -translate-y-3"
-      enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition duration-200 ease-in"
-      leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-3"
-    >
+    <!-- Mobile menu -->
+    <Transition :css="false" @enter="menuEnter" @leave="menuLeave">
       <div
         v-if="isMobileMenuOpen"
-        class="absolute left-0 right-0 top-full border-t border-[#C7D8E1] bg-white shadow-[0_20px_35px_-15px_rgba(31,42,48,0.22)] lg:hidden"
+        id="mobile-menu"
+        class="absolute inset-x-0 top-full max-h-[calc(100dvh-7.5rem)] overflow-y-auto bg-[#16232B] text-white shadow-2xl lg:hidden"
       >
-        <div class="mx-auto max-w-7xl px-4 pb-6 pt-5 sm:px-6">
-          <div class="mb-5 flex items-center gap-3 rounded-2xl border border-[#C7D8E1]/70 bg-[#F5F9FB] p-4">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C7D8E1] bg-white">
-              <img src="/logo.png" alt="معراج التشييد" class="h-8 w-auto object-contain" />
-            </div>
-            <div class="flex flex-col gap-1">
-              <span class="font-['Reem_Kufi'] text-sm font-bold text-[#1F2A30]">معراج التشييد</span>
-              <span class="text-[10px] text-[#44505A]">للمقاولات العامة والتطوير</span>
-            </div>
-          </div>
-
-          <nav class="space-y-1.5" aria-label="قائمة الهاتف">
+        <div class="mx-auto max-w-7xl px-4 pb-6 pt-3 sm:px-6">
+          <nav aria-label="قائمة الهاتف">
             <NuxtLink
-              v-for="(link, index) in PUBLIC_NAV_LINKS"
+              v-for="link in PUBLIC_NAV_LINKS"
               :key="link.to"
               :to="link.to"
-              class="group flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm transition-all duration-200"
-              :class="isCurrentRoute(link.to) ? 'border-[#2AA9E3]/30 bg-[#EAF6FC] font-bold text-[#0F6F9E]' : 'border-transparent text-[#333333] hover:border-[#C7D8E1] hover:bg-[#F5F9FB] hover:text-[#0F6F9E]'"
+              data-menu-link
+              class="flex items-center justify-between border-b border-white/10 py-4 font-['Reem_Kufi'] text-lg font-bold transition-colors"
+              :class="isCurrentRoute(link.to) ? 'text-[#2AA9E3]' : 'text-white hover:text-[#7DD0F3]'"
+              :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
               @click="isMobileMenuOpen = false"
             >
-              <div class="flex items-center gap-3">
-                <span
-                  class="flex h-7 w-7 items-center justify-center rounded-lg text-[10px] font-bold"
-                  :class="isCurrentRoute(link.to) ? 'bg-[#2AA9E3] text-[#1F2A30]' : 'bg-[#F5F9FB] text-[#44505A]'"
-                >
-                  {{ String(index + 1).padStart(2, '0') }}
-                </span>
-                <span>{{ link.labelAr }}</span>
-              </div>
-              <i v-if="isCurrentRoute(link.to)" class="pi pi-check-circle text-sm text-[#2AA9E3]"></i>
-              <i v-else class="pi pi-angle-left text-xs text-[#C7D8E1] transition-transform group-hover:-translate-x-1 group-hover:text-[#0F6F9E]"></i>
+              {{ link.labelAr }}
+              <i class="pi pi-arrow-left text-xs" aria-hidden="true"></i>
             </NuxtLink>
           </nav>
 
-          <div class="mt-5 space-y-3 rounded-2xl border border-[#C7D8E1] bg-[#F5F9FB] p-4">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-xs text-[#44505A]">
-                <i class="pi pi-phone text-[#0F6F9E]"></i>
-                <span>الهاتف الموحد</span>
-              </div>
-              <a :href="`tel:${company?.phone || '+966114567890'}`" class="text-xs font-bold text-[#1F2A30]" dir="ltr">
-                {{ company?.phone || '+966 11 456 7890' }}
-              </a>
-            </div>
+          <NuxtLink
+            to="/contact"
+            class="mt-5 flex items-center justify-center gap-3 rounded-full bg-[#2AA9E3] py-3.5 text-sm font-bold text-[#16232B]"
+            @click="isMobileMenuOpen = false"
+          >
+            طلب عرض سعر هندسي
+            <i class="pi pi-send text-xs" aria-hidden="true"></i>
+          </NuxtLink>
 
-            <div class="h-px bg-[#C7D8E1]"></div>
-
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-xs text-[#44505A]">
-                <i class="pi pi-envelope text-[#0F6F9E]"></i>
-                <span>البريد الإلكتروني</span>
-              </div>
-              <a :href="`mailto:${company?.email || 'info@me3raj.sa'}`" class="max-w-[65%] truncate text-xs font-semibold text-[#1F2A30]">
-                {{ company?.email || 'info@me3raj.sa' }}
-              </a>
-            </div>
-
-            <div class="h-px bg-[#C7D8E1]"></div>
-
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-xs text-[#44505A]">
-                <i class="pi pi-building text-[#0F6F9E]"></i>
-                <span>السجل التجاري</span>
-              </div>
-              <span class="text-xs font-bold text-[#1F2A30]">{{ company?.crNumber || '1010894562' }}</span>
-            </div>
+          <div class="mt-5 grid grid-cols-2 gap-2.5 text-xs">
+            <a :href="telHref" class="flex flex-col items-center gap-2 rounded-xl bg-white/5 p-4">
+              <i class="pi pi-phone text-base text-[#2AA9E3]" aria-hidden="true"></i>
+              <span dir="ltr">{{ phone }}</span>
+            </a>
+            <a :href="`mailto:${email}`" class="flex min-w-0 flex-col items-center gap-2 rounded-xl bg-white/5 p-4">
+              <i class="pi pi-envelope text-base text-[#2AA9E3]" aria-hidden="true"></i>
+              <span class="max-w-full truncate">{{ email }}</span>
+            </a>
           </div>
 
-          <div class="mt-5 grid grid-cols-1 gap-2.5">
-            <NuxtLink
-              to="/contact"
-              class="flex items-center justify-center gap-3 rounded-xl bg-[#2AA9E3] px-5 py-3.5 text-sm font-bold text-[#1F2A30] shadow-sm transition-all hover:bg-[#2298cf]"
-              @click="isMobileMenuOpen = false"
-            >
-              <i class="pi pi-send text-xs"></i>
-              <span>طلب عرض سعر هندسي</span>
-              <i class="pi pi-arrow-left text-[10px]"></i>
-            </NuxtLink>
-
-            <NuxtLink
-              to="/admin"
-              class="flex items-center justify-center gap-2 rounded-xl border border-[#C7D8E1] bg-white py-3 text-xs font-bold text-[#0F6F9E] transition-all hover:bg-[#F5F9FB]"
-              @click="isMobileMenuOpen = false"
-            >
-              <i class="pi pi-lock text-xs"></i>
-              <span>دخول لوحة التحكم CMS</span>
-            </NuxtLink>
-          </div>
-
-          <div class="mt-5 text-center text-[10px] text-[#44505A]">
-            {{ company?.city || 'الرياض' }}، {{ company?.country || 'المملكة العربية السعودية' }}
-          </div>
+          <p class="mt-4 text-center text-[11px] leading-6 text-[#A9BDC8]">
+            {{ place }}<br />
+            السجل التجاري: <bdi>{{ crNumber }}</bdi>
+          </p>
         </div>
       </div>
     </Transition>
@@ -236,8 +164,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
+import { gsap } from "gsap";
 import { PUBLIC_NAV_LINKS } from "~/config/navigation";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
@@ -245,16 +174,108 @@ import type { CompanyInfo } from "~/types";
 
 const route = useRoute();
 const isMobileMenuOpen = ref(false);
+const isScrolled = ref(false);
 const { getMethod } = useApiMethods();
 const company = ref<CompanyInfo | null>(null);
 
+const phone = computed(() => company.value?.phone || "+966 11 456 7890");
+const telHref = computed(() => `tel:${phone.value.replace(/[^\d+]/g, "")}`);
+const email = computed(() => company.value?.email || "info@me3raj.sa");
+const crNumber = computed(() => company.value?.crNumber || "1010894562");
+const place = computed(
+  () => `${company.value?.city || "الرياض"}، ${company.value?.country || "المملكة العربية السعودية"}`,
+);
+
 const isCurrentRoute = (path: string) => {
-  const current = route.path.replace(/^\/(ar|en)/, "") || "/";
+  const current = route.path.replace(/^\/(ar|en)(?=\/|$)/, "") || "/";
   if (path === "/") return current === "/";
   return current === path || current.startsWith(`${path}/`);
 };
 
+/* ---------- GSAP: sliding pill between links ---------- */
+
+const navRef = ref<HTMLElement | null>(null);
+const pillRef = ref<HTMLElement | null>(null);
+const pillReady = ref(false);
+
+// the pill moves only when the route changes
+const highlighted = computed(
+  () => PUBLIC_NAV_LINKS.find((l) => isCurrentRoute(l.to))?.to ?? null,
+);
+
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const movePill = (animate = true) => {
+  const nav = navRef.value;
+  const pill = pillRef.value;
+  if (!nav || !pill) return;
+
+  const link = highlighted.value
+    ? nav.querySelector<HTMLElement>(`[data-to="${highlighted.value}"]`)
+    : null;
+
+  if (!link || !link.offsetWidth) {
+    gsap.to(pill, { autoAlpha: 0, duration: 0.2, overwrite: true });
+    return;
+  }
+
+  const wasHidden = gsap.getProperty(pill, "opacity") === 0;
+  gsap.to(pill, {
+    x: link.offsetLeft,
+    y: link.offsetTop,
+    width: link.offsetWidth,
+    height: link.offsetHeight,
+    duration: animate && !wasHidden && !reducedMotion() ? 0.45 : 0,
+    ease: "power3.out",
+    overwrite: true,
+  });
+  gsap.to(pill, { autoAlpha: 1, duration: 0.2 });
+  pillReady.value = true;
+};
+
+watch(highlighted, () => movePill(), { flush: "post" });
+
+/* ---------- GSAP: mobile menu ---------- */
+
+const menuEnter = (el: Element, done: () => void) => {
+  if (reducedMotion()) return done();
+  gsap
+    .timeline({ onComplete: done })
+    .fromTo(el, { y: -12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: "power2.out" })
+    .from(el.querySelectorAll("[data-menu-link]"), { x: 32, autoAlpha: 0, duration: 0.35, stagger: 0.06 }, 0.08);
+};
+
+const menuLeave = (el: Element, done: () => void) => {
+  gsap.to(el, { y: -12, autoAlpha: 0, duration: reducedMotion() ? 0 : 0.2, ease: "power2.in", onComplete: done });
+};
+
+// إغلاق القائمة عند تغيير الصفحة أو الضغط على Escape
+watch(() => route.path, () => (isMobileMenuOpen.value = false));
+
+const onScroll = () => (isScrolled.value = window.scrollY > 8);
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key === "Escape") isMobileMenuOpen.value = false;
+};
+
+let observer: ResizeObserver | undefined;
+
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("keydown", onKeydown);
+  observer?.disconnect();
+  if (pillRef.value) gsap.killTweensOf(pillRef.value);
+});
+
 onMounted(async () => {
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("keydown", onKeydown);
+
+  // re-measure when the nav changes size (breakpoints, web font loading)
+  observer = new ResizeObserver(() => movePill(false));
+  if (navRef.value) observer.observe(navRef.value);
+
   try {
     const res = await getMethod(API_ENDPOINTS.PUBLIC.COMPANY_INFO);
     if (res?.data) company.value = res.data;
@@ -267,14 +288,7 @@ onMounted(async () => {
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap');
 
-/*
- * Break out of any parent max-width, margin or horizontal padding.
- * The header background spans the viewport; its contents stay max-w-7xl.
- */
 .site-header {
-  width: 100vw;
-  max-width: 100vw;
-  margin-inline: calc(50% - 50vw);
   -webkit-font-smoothing: antialiased;
 }
 

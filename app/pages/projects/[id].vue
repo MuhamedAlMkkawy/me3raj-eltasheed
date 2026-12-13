@@ -1,377 +1,192 @@
 <template>
-  <!--
-    Full-bleed rule: the parent layout has margin/padding, so every edge-to-edge
-    background is an absolute layer: left-1/2 + w-screen + -translate-x-1/2.
-    Content stays inside the normal max-w-7xl container.
-  -->
-  <main
-    dir="rtl"
-    class="relative w-full font-['IBM_Plex_Sans_Arabic'] text-[#333333]"
-  >
-    <!-- Page background (full-bleed) -->
-    <div
-      class="pointer-events-none absolute inset-y-0 left-1/2 -z-20 w-screen -translate-x-1/2 bg-[#F5F9FB]"
-    ></div>
+  <main ref="root" dir="rtl" class="relative w-full font-['IBM_Plex_Sans_Arabic'] text-[#1F2A30]">
+    <div class="pointer-events-none absolute inset-y-0 left-1/2 -z-20 w-screen -translate-x-1/2 bg-[#F5F9FB]"></div>
 
-    <!-- ==========================================
-         LOADING
-    =========================================== -->
-    <div v-if="loading" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="h-[380px] animate-pulse rounded-3xl bg-[#E5EDF2]"></div>
-      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
-        <div class="space-y-4">
-          <div class="h-6 w-1/3 animate-pulse rounded bg-[#E5EDF2]"></div>
-          <div class="h-4 w-full animate-pulse rounded bg-[#E5EDF2]"></div>
-          <div class="h-4 w-5/6 animate-pulse rounded bg-[#E5EDF2]"></div>
-          <div class="h-4 w-2/3 animate-pulse rounded bg-[#E5EDF2]"></div>
-        </div>
-        <div class="h-64 animate-pulse rounded-3xl bg-[#E5EDF2]"></div>
-      </div>
+    <!-- Loading -->
+    <div v-if="loading" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-label="جارٍ التحميل">
+      <div class="h-10 w-2/3 animate-pulse bg-[#E1EAEF]"></div>
+      <div class="mt-8 aspect-[4/3] animate-pulse bg-[#E1EAEF] md:aspect-[21/9]"></div>
+      <div class="mt-8 h-32 animate-pulse bg-[#E1EAEF]"></div>
     </div>
 
-    <!-- ==========================================
-         ERROR / NOT FOUND
-    =========================================== -->
-    <div
-      v-else-if="!project"
-      class="mx-auto max-w-xl px-4 py-28 text-center sm:px-6"
-    >
-      <div
-        class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#EAF6FC]"
-      >
-        <i class="pi pi-exclamation-circle text-3xl text-[#0F6F9E]"></i>
-      </div>
-      <h1 class="font-['Reem_Kufi'] text-2xl font-bold text-[#1F2A30]">
-        تعذر العثور على المشروع
-      </h1>
-      <p class="mt-2 text-sm leading-7 text-[#44505A]">
-        قد يكون المشروع غير متاح أو حدث خطأ أثناء تحميل البيانات.
-      </p>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-[#2AA9E3] px-6 py-3 text-sm font-bold text-[#1F2A30] transition-colors hover:bg-[#2298cf]"
-          @click="fetchProject"
-        >
-          <i class="pi pi-refresh text-xs"></i>
+    <!-- Error / not found -->
+    <div v-else-if="!project" class="mx-auto max-w-xl px-4 py-28 text-center">
+      <h1 class="font-['Reem_Kufi'] text-2xl font-bold">تعذر العثور على المشروع</h1>
+      <p class="mt-2 text-sm leading-7 text-[#44505A]">قد يكون المشروع غير متاح أو حدث خطأ أثناء تحميل البيانات.</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <button type="button" class="bg-[#1F2A30] px-6 py-3 text-sm font-bold text-white hover:bg-[#0F6F9E]" @click="fetchProject">
           إعادة المحاولة
         </button>
-        <NuxtLink
-          to="/projects"
-          class="inline-flex items-center gap-2 rounded-full border border-[#C7D8E1] bg-white px-6 py-3 text-sm font-bold text-[#1F2A30] transition-colors hover:border-[#2AA9E3]"
-        >
+        <NuxtLink to="/projects" class="border border-[#1F2A30] bg-white px-6 py-3 text-sm font-bold hover:bg-[#EAF6FC]">
           كل المشاريع
         </NuxtLink>
       </div>
     </div>
 
     <template v-else>
-      <!-- ==========================================
-           HERO
-      =========================================== -->
+      <!-- HERO: drawing sheet -->
       <section class="relative isolate">
-        <!-- Full-bleed cover layer -->
-        <div
-          class="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-[#1F2A30]"
-        >
-          <img
-            :src="cover"
-            :alt="project.titleAr"
-            class="h-full w-full object-cover opacity-50"
-          />
-          <div
-            class="absolute inset-0 bg-gradient-to-t from-[#1F2A30] via-[#1F2A30]/70 to-[#1F2A30]/30"
-          ></div>
-          <div
-            class="absolute inset-0 bg-gradient-to-l from-[#1F2A30]/60 via-transparent to-transparent"
-          ></div>
-          <div
-            class="absolute inset-0 opacity-[0.04]"
-            style="
-              background-image: linear-gradient(#C7D8E1 1px, transparent 1px),
-                linear-gradient(90deg, #C7D8E1 1px, transparent 1px);
-              background-size: 48px 48px;
-            "
-          ></div>
-          <div
-            class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-l from-[#0F6F9E] via-[#2AA9E3] to-[#75D0F5]"
-          ></div>
-        </div>
+        <div class="sheet-grid pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2"></div>
 
-        <div
-          class="mx-auto flex min-h-[420px] max-w-7xl flex-col justify-end px-4 pb-28 pt-12 sm:px-6 md:min-h-[480px] lg:px-8"
-        >
-          <nav
-            class="mb-auto flex flex-wrap items-center gap-2 text-xs font-medium text-[#C7D8E1]"
-            aria-label="breadcrumb"
-          >
-            <NuxtLink to="/" class="transition-colors hover:text-[#2AA9E3]">
-              الرئيسية
-            </NuxtLink>
-            <i class="pi pi-angle-left text-[9px] text-[#2AA9E3]"></i>
-            <NuxtLink
-              to="/projects"
-              class="transition-colors hover:text-[#2AA9E3]"
-            >
-              المشاريع
-            </NuxtLink>
-            <i class="pi pi-angle-left text-[9px] text-[#2AA9E3]"></i>
-            <span class="line-clamp-1 text-[#2AA9E3]">
-              {{ project.titleAr }}
-            </span>
+        <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+          <nav class="flex flex-wrap items-center gap-2 text-xs text-[#44505A]" aria-label="breadcrumb">
+            <NuxtLink to="/" class="hover:text-[#0F6F9E]">الرئيسية</NuxtLink>
+            <i class="pi pi-angle-left text-[9px]"></i>
+            <NuxtLink to="/projects" class="hover:text-[#0F6F9E]">المشاريع</NuxtLink>
+            <i class="pi pi-angle-left text-[9px]"></i>
+            <span class="line-clamp-1 font-bold text-[#0F6F9E]">{{ project.titleAr }}</span>
           </nav>
 
-          <div class="mt-12 max-w-3xl space-y-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span
-                class="inline-flex items-center gap-2 rounded-full bg-[#2AA9E3] px-4 py-1.5 text-[11px] font-bold text-[#1F2A30]"
-              >
-                {{ project.category || "مقاولات عامة" }}
-              </span>
-              <span
-                class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md"
-              >
-                <span
-                  class="h-2 w-2 rounded-full"
-                  :class="
-                    isCompleted ? 'bg-[#0F9D78]' : 'animate-pulse bg-[#2AA9E3]'
-                  "
-                ></span>
+          <div class="max-w-4xl py-10 lg:py-14">
+            <div data-hero class="flex flex-wrap items-center gap-3 text-xs font-bold">
+              <span class="px-3 py-2" :class="isCompleted ? 'bg-[#1F2A30] text-white' : 'bg-[#2AA9E3]'">
                 {{ isCompleted ? "مشروع مكتمل" : "قيد التنفيذ" }}
               </span>
+              <span class="text-[#0F6F9E]">{{ project.category || "مقاولات عامة" }}</span>
             </div>
-
-            <h1
-              class="font-['Reem_Kufi'] text-3xl font-bold leading-[1.45] text-white sm:text-4xl md:text-5xl"
-            >
+            <h1 data-hero class="mt-5 font-['Reem_Kufi'] text-3xl font-bold leading-[1.5] sm:text-4xl md:text-6xl">
               {{ project.titleAr }}
             </h1>
-
-            <div class="flex items-center gap-3">
-              <span class="h-[3px] w-14 rounded-full bg-[#2AA9E3]"></span>
-              <span class="h-[3px] w-4 rounded-full bg-[#2AA9E3]/40"></span>
-              <span class="h-[3px] w-2 rounded-full bg-[#2AA9E3]/20"></span>
-            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- ==========================================
-           FACTS STRIP (overlaps hero)
-      =========================================== -->
-      <section class="relative z-10 -mt-16 px-4 sm:px-6 lg:px-8">
-        <div
-          class="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[#C7D8E1] bg-[#C7D8E1] shadow-[0_20px_50px_rgba(31,42,48,0.12)] lg:grid-cols-4"
-        >
-          <div
-            v-for="fact in facts"
-            :key="fact.label"
-            class="flex items-center gap-4 bg-white px-5 py-5 sm:px-6"
-          >
-            <span
-              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF6FC]"
-            >
-              <i :class="['pi', fact.icon, 'text-[#0F6F9E]']"></i>
-            </span>
-            <div class="min-w-0">
-              <p class="text-[11px] font-medium text-[#44505A]">
+          <div data-cover class="aspect-[4/3] overflow-hidden bg-[#E1EAEF] md:aspect-[21/9]">
+            <img :src="cover" :alt="project.titleAr" class="h-full w-full object-cover" @error="onImgError" />
+          </div>
+
+          <!-- Title block -->
+          <dl class="grid grid-cols-2 gap-px border-2 border-[#1F2A30] bg-[#1F2A30] lg:grid-cols-4">
+            <div v-for="fact in facts" :key="fact.label" data-fact class="min-w-0 bg-white p-4 sm:p-6">
+              <dt class="flex items-center gap-2 text-xs text-[#44505A]">
+                <i :class="['pi', fact.icon, 'text-[#0F6F9E]']"></i>
                 {{ fact.label }}
-              </p>
-              <p class="mt-1 truncate text-sm font-bold text-[#1F2A30]">
-                {{ fact.value }}
-              </p>
+              </dt>
+              <dd class="mt-2 break-words font-['Reem_Kufi'] text-lg font-bold sm:text-xl">
+                <bdi>{{ fact.value }}</bdi>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
-      <!-- ==========================================
-           BODY
-      =========================================== -->
+      <!-- BODY -->
       <section class="py-14 sm:py-20">
-        <div
-          class="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_340px] lg:px-8"
-        >
-          <!-- Main -->
-          <div class="min-w-0 space-y-14">
-            <!-- Description -->
-            <div class="space-y-5">
-              <div class="flex items-center gap-2">
-                <span class="h-[2px] w-7 rounded-full bg-[#2AA9E3]"></span>
-                <span class="text-xs font-bold tracking-wide text-[#0F6F9E]">
-                  عن المشروع
-                </span>
-              </div>
-              <h2
-                class="font-['Reem_Kufi'] text-2xl font-bold text-[#1F2A30] sm:text-3xl"
-              >
+        <div class="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
+          <div class="min-w-0 space-y-16">
+            <div data-reveal>
+              <h2 class="border-b-2 border-[#1F2A30] pb-4 font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">
                 تفاصيل ونطاق العمل
               </h2>
-              <p
-                class="whitespace-pre-line text-sm leading-8 text-[#333333] sm:text-base sm:leading-9"
-              >
-                {{ project.descriptionAr || project.shortDescriptionAr }}
+              <p class="mt-6 max-w-[70ch] whitespace-pre-line text-base leading-9">
+                {{
+                  project.fullDescriptionAr ||
+                  project.descriptionAr ||
+                  project.shortDescriptionAr ||
+                  (project as any).fullDescription ||
+                  (project as any).description ||
+                  "تم تنفيذ المشروع وفق أعلى المعايير الهندسية وكود البناء السعودي، مع الإشراف الميداني الكامل وضمان الجودة في جميع مراحل التنفيذ."
+                }}
               </p>
             </div>
 
-            <!-- Gallery -->
-            <div v-if="gallery.length" class="space-y-6">
-              <div class="flex items-end justify-between gap-4">
-                <div class="space-y-3">
-                  <div class="flex items-center gap-2">
-                    <span class="h-[2px] w-7 rounded-full bg-[#2AA9E3]"></span>
-                    <span
-                      class="text-xs font-bold tracking-wide text-[#0F6F9E]"
-                    >
-                      من موقع العمل
-                    </span>
-                  </div>
-                  <h3
-                    class="font-['Reem_Kufi'] text-2xl font-bold text-[#1F2A30] sm:text-3xl"
-                  >
-                    معرض صور المشروع
-                  </h3>
-                </div>
-                <span
-                  class="rounded-full border border-[#C7D8E1] bg-white px-4 py-1.5 text-[11px] font-bold text-[#44505A]"
-                >
-                  {{ gallery.length }} صورة
-                </span>
+            <div v-if="gallery.length">
+              <div class="flex items-end justify-between gap-4 border-b-2 border-[#1F2A30] pb-4">
+                <h2 class="font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">معرض صور المشروع</h2>
+                <span class="shrink-0 text-xs text-[#44505A]">عدد الصور: {{ gallery.length }}</span>
               </div>
 
-              <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+              <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
                 <button
                   v-for="(img, idx) in gallery"
                   :key="idx"
                   type="button"
-                  class="group relative overflow-hidden rounded-2xl border border-[#C7D8E1]/70 bg-[#E5EDF2] shadow-sm"
-                  :class="idx === 0 ? 'col-span-2 aspect-[16/9]' : 'aspect-square'"
+                  data-reveal
+                  class="relative overflow-hidden bg-[#E1EAEF]"
+                  :class="idx === 0 ? 'col-span-2 aspect-[16/9] md:col-span-3' : 'aspect-[4/3]'"
                   :aria-label="`عرض الصورة ${idx + 1}`"
                   @click="openLightbox(idx)"
+                  @mouseenter="hover($event, true)"
+                  @mouseleave="hover($event, false)"
                 >
                   <img
                     :src="img"
                     :alt="`${project.titleAr} - ${idx + 1}`"
                     loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    class="h-full w-full object-cover"
+                    @error="onImgError"
                   />
-                  <span
-                    class="absolute inset-0 flex items-center justify-center bg-[#1F2A30]/0 transition-colors duration-300 group-hover:bg-[#1F2A30]/45"
-                  >
-                    <span
-                      class="flex h-12 w-12 scale-75 items-center justify-center rounded-full bg-[#2AA9E3] text-[#1F2A30] opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
-                    >
-                      <i class="pi pi-search-plus"></i>
-                    </span>
+                  <span class="absolute bottom-0 left-0 flex h-10 w-10 items-center justify-center bg-white">
+                    <i class="pi pi-search-plus"></i>
                   </span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Sidebar -->
-          <aside class="space-y-5 lg:sticky lg:top-24">
-            <div
-              class="relative overflow-hidden rounded-3xl bg-[#1F2A30] p-7 text-white shadow-[0_20px_45px_rgba(31,42,48,0.18)]"
-            >
-              <div
-                class="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-[#2AA9E3]/15 blur-3xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-l from-[#0F6F9E] via-[#2AA9E3] to-[#75D0F5]"
-              ></div>
-
-              <div class="relative space-y-4">
-                <span
-                  class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2AA9E3]/15"
-                >
-                  <i class="pi pi-send text-[#2AA9E3]"></i>
-                </span>
-                <h3 class="font-['Reem_Kufi'] text-xl font-bold leading-relaxed">
-                  هل لديك مشروع مماثل ترغب بتنفيذه؟
-                </h3>
-                <p class="text-xs leading-7 text-[#C7D8E1]">
-                  نحن نوفر الخبرة والمعدات لضمان إنجاز مشروعك بأعلى كفاءة وجودة.
-                </p>
-                <NuxtLink
-                  to="/contact"
-                  class="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#2AA9E3] px-6 py-3.5 text-sm font-bold text-[#1F2A30] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2298cf]"
-                >
-                  <span>طلب تسعير واستشارة</span>
-                  <i
-                    class="pi pi-arrow-left text-xs transition-transform duration-300 group-hover:-translate-x-1"
-                  ></i>
-                </NuxtLink>
-              </div>
+          <aside class="space-y-4 lg:sticky lg:top-24">
+            <div data-reveal class="bg-[#1F2A30] p-7 text-white">
+              <h2 class="font-['Reem_Kufi'] text-xl font-bold leading-relaxed">هل لديك مشروع مماثل ترغب بتنفيذه؟</h2>
+              <p class="mt-3 text-sm leading-7 text-[#C7D8E1]">
+                نحن نوفر الخبرة والمعدات لضمان إنجاز مشروعك بأعلى كفاءة وجودة.
+              </p>
+              <NuxtLink
+                to="/contact"
+                class="mt-6 flex items-center justify-center bg-[#2AA9E3] px-6 py-4 text-sm font-bold text-[#1F2A30] hover:bg-white"
+              >
+                طلب تسعير واستشارة
+              </NuxtLink>
             </div>
 
             <NuxtLink
               to="/projects"
-              class="group flex items-center justify-between rounded-2xl border border-[#C7D8E1] bg-white px-5 py-4 text-sm font-bold text-[#1F2A30] transition-colors hover:border-[#2AA9E3]/60"
+              class="flex items-center justify-between border border-[#1F2A30] bg-white px-5 py-4 text-sm font-bold hover:bg-[#EAF6FC]"
             >
               <span>العودة لكل المشاريع</span>
-              <i
-                class="pi pi-arrow-left text-xs text-[#0F6F9E] transition-transform duration-300 group-hover:-translate-x-1"
-              ></i>
+              <i class="pi pi-arrow-left text-xs"></i>
             </NuxtLink>
           </aside>
         </div>
       </section>
     </template>
 
-    <!-- ==========================================
-         LIGHTBOX (fixed overlay)
-    =========================================== -->
+    <!-- Lightbox -->
     <Teleport to="body">
-      <Transition name="fade">
+      <Transition :css="false" @enter="fadeIn" @leave="fadeOut">
         <div
           v-if="lightboxIndex !== null"
           dir="rtl"
-          class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#1F2A30]/95 p-4 backdrop-blur-sm"
+          class="fixed inset-0 z-[9999] flex flex-col bg-[#1F2A30] font-['IBM_Plex_Sans_Arabic'] text-white"
           role="dialog"
           aria-modal="true"
-          @click.self="closeLightbox"
+          aria-label="معرض الصور"
         >
-          <button
-            type="button"
-            class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#2AA9E3] hover:text-[#1F2A30]"
-            aria-label="إغلاق"
-            @click="closeLightbox"
-          >
-            <i class="pi pi-times"></i>
-          </button>
+          <div class="flex items-center justify-between p-4">
+            <button type="button" class="h-11 w-11 bg-white/10 hover:bg-[#2AA9E3]" aria-label="إغلاق" @click="closeLightbox">
+              <i class="pi pi-times"></i>
+            </button>
+            <bdi dir="ltr" class="text-sm font-bold">{{ lightboxIndex + 1 }} / {{ gallery.length }}</bdi>
+          </div>
 
-          <span
-            class="absolute left-4 top-4 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white"
-          >
-            {{ lightboxIndex + 1 }} / {{ gallery.length }}
-          </span>
+          <div class="flex min-h-0 flex-1 items-center justify-center px-4" @click.self="closeLightbox">
+            <img
+              :key="lightboxIndex"
+              :src="gallery[lightboxIndex]"
+              :alt="`${project?.titleAr} - ${lightboxIndex + 1}`"
+              class="max-h-full max-w-full object-contain"
+              @load="showImage"
+              @error="onImgError"
+            />
+          </div>
 
-          <button
-            v-if="gallery.length > 1"
-            type="button"
-            class="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#2AA9E3] hover:text-[#1F2A30]"
-            aria-label="السابق"
-            @click.stop="step(-1)"
-          >
-            <i class="pi pi-angle-right text-xl"></i>
-          </button>
-
-          <img
-            :src="gallery[lightboxIndex]"
-            :alt="`${project?.titleAr} - ${lightboxIndex + 1}`"
-            class="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl"
-          />
-
-          <button
-            v-if="gallery.length > 1"
-            type="button"
-            class="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#2AA9E3] hover:text-[#1F2A30]"
-            aria-label="التالي"
-            @click.stop="step(1)"
-          >
-            <i class="pi pi-angle-left text-xl"></i>
-          </button>
+          <div class="flex justify-center gap-3 p-4">
+            <template v-if="gallery.length > 1">
+              <button type="button" class="h-12 w-16 bg-white/10 hover:bg-[#2AA9E3]" aria-label="السابق" @click="step(-1)">
+                <i class="pi pi-angle-right text-xl"></i>
+              </button>
+              <button type="button" class="h-12 w-16 bg-white/10 hover:bg-[#2AA9E3]" aria-label="التالي" @click="step(1)">
+                <i class="pi pi-angle-left text-xl"></i>
+              </button>
+            </template>
+          </div>
         </div>
       </Transition>
     </Teleport>
@@ -379,14 +194,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
 import type { ProjectItem } from "~/types";
 
 const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1600&q=80";
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80";
 
 // Remount the page whenever the route changes (e.g. /projects/1 -> /projects/2)
 definePageMeta({ key: (r) => r.fullPath });
@@ -394,6 +211,8 @@ definePageMeta({ key: (r) => r.fullPath });
 const route = useRoute();
 const id = computed(() => String(route.params.id));
 const { getMethod } = useApiMethods();
+const { onImgError } = useImageFallback();
+useGsapAnimations();
 
 const lightboxIndex = ref<number | null>(null);
 
@@ -459,7 +278,7 @@ useHead({
 });
 
 const cover = computed(() => project.value?.coverImage || FALLBACK_IMAGE);
-const gallery = computed<string[]>(() => toGallery(project.value?.gallery));
+const gallery = computed<string[]>(() => toGallery(project.value?.gallery || (project.value as any)?.images));
 const isCompleted = computed(() => project.value?.status === "completed");
 
 const facts = computed(() => [
@@ -498,6 +317,58 @@ const onKey = (e: KeyboardEvent) => {
   if (e.key === "ArrowRight") step(-1);
 };
 
+/* ---------- GSAP animations ---------- */
+
+const root = ref<HTMLElement | null>(null);
+let ctx: gsap.Context | undefined;
+
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const animatePage = () => {
+  gsap.from("[data-hero]", { y: 32, autoAlpha: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" });
+  gsap.fromTo(
+    "[data-cover]",
+    { clipPath: "inset(0% 0% 0% 100%)" },
+    { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power3.inOut" },
+  );
+  gsap.from("[data-cover] img", { scale: 1.2, duration: 1.6, ease: "power2.out" });
+  gsap.from("[data-fact]", { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.08, delay: 0.5 });
+
+  gsap.set("[data-reveal]", { y: 40, autoAlpha: 0 });
+  ScrollTrigger.batch("[data-reveal]", {
+    start: "top 90%",
+    once: true,
+    onEnter: (els) =>
+      gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }),
+  });
+};
+
+watch(loading, async (isLoading) => {
+  ctx?.revert();
+  if (isLoading) return;
+  await nextTick();
+  if (!project.value || !root.value || reducedMotion()) return;
+  ctx = gsap.context(animatePage, root.value);
+});
+
+const hover = (e: Event, active: boolean) => {
+  if (reducedMotion()) return;
+  const img = (e.currentTarget as HTMLElement).querySelector("img");
+  if (img) gsap.to(img, { scale: active ? 1.05 : 1, duration: 0.6, ease: "power2.out", overwrite: true });
+};
+
+const fadeIn = (el: Element, done: () => void) => {
+  gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: reducedMotion() ? 0 : 0.25, onComplete: done });
+};
+const fadeOut = (el: Element, done: () => void) => {
+  gsap.to(el, { autoAlpha: 0, duration: reducedMotion() ? 0 : 0.2, onComplete: done });
+};
+const showImage = (e: Event) => {
+  if (reducedMotion()) return;
+  gsap.fromTo(e.target as HTMLElement, { autoAlpha: 0, scale: 0.97 }, { autoAlpha: 1, scale: 1, duration: 0.35 });
+};
+
 watch(lightboxIndex, (v) => {
   if (import.meta.client) {
     document.documentElement.style.overflow = v === null ? "" : "hidden";
@@ -507,30 +378,30 @@ watch(lightboxIndex, (v) => {
 watch(id, () => fetchProject());
 
 onMounted(() => {
+  gsap.registerPlugin(ScrollTrigger);
   fetchProject();
   window.addEventListener("keydown", onKey);
 });
 
 onBeforeUnmount(() => {
+  ctx?.revert();
   window.removeEventListener("keydown", onKey);
   if (import.meta.client) document.documentElement.style.overflow = "";
 });
 </script>
 
 <style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.25s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+.sheet-grid {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(15, 111, 158, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 111, 158, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2aa9e3;
+  outline-offset: 2px;
 }
 </style>

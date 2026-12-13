@@ -40,6 +40,7 @@ definePageMeta({ key: (r) => r.fullPath });
 const route = useRoute();
 const slug = computed(() => route.params.slug as string);
 const { getMethod } = useApiMethods();
+useGsapAnimations();
 const pageData = ref<PageItem | null>(null);
 
 const fetchPage = async () => {
