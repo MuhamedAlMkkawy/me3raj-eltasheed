@@ -1,6 +1,6 @@
 <template>
   <footer
-    class="relative overflow-hidden bg-[#1F2A30] font-['IBM_Plex_Sans_Arabic'] text-white mt-5"
+    class="relative overflow-hidden bg-[#1F2A30] font-['IBM_Plex_Sans_Arabic'] text-white"
     dir="rtl"
   >
     <!-- Accent line (matches header) -->

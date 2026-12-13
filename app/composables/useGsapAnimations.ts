@@ -39,48 +39,65 @@ export function useGsapAnimations() {
           const cards = sec.querySelectorAll(".project-card, .service-sheet, .channel, .grid > div, .grid > article");
 
           if (heading) {
-            gsap.from(heading, {
-              x: index % 2 === 0 ? 28 : -28,
-              opacity: 0,
-              duration: 0.65,
-              ease: "power3.out",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: sec,
-                start: "top 90%",
-                toggleActions: "play none none reverse",
-              },
-            });
+            gsap.fromTo(
+              heading,
+              { x: index % 2 === 0 ? 28 : -28, opacity: 0 },
+              {
+                x: 0,
+                opacity: 1,
+                duration: 0.65,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: sec,
+                  start: "top 90%",
+                  toggleActions: "play none none reverse",
+                },
+              }
+            );
           }
 
           if (cards.length > 1) {
-            gsap.from(cards, {
-              y: 26,
-              scale: 0.97,
-              opacity: 0,
-              duration: 0.55,
-              stagger: 0.08,
-              ease: "power2.out",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: sec,
-                start: "top 88%",
-                toggleActions: "play none none reverse",
-              },
-            });
+            const unownedCards = Array.from(cards).filter(
+              (el) => !el.hasAttribute("data-process-step") && !el.classList.contains("reveal-item")
+            );
+            if (unownedCards.length) {
+              gsap.fromTo(
+                unownedCards,
+                { y: 26, scale: 0.97, opacity: 0 },
+                {
+                  y: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.55,
+                  stagger: 0.08,
+                  ease: "power2.out",
+                  clearProps: "transform",
+                  scrollTrigger: {
+                    trigger: sec,
+                    start: "top 88%",
+                    toggleActions: "play none none reverse",
+                  },
+                }
+              );
+            }
           } else {
-            gsap.from(sec, {
-              y: 24,
-              opacity: 0,
-              duration: 0.6,
-              ease: "power2.out",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: sec,
-                start: "top 90%",
-                toggleActions: "play none none reverse",
-              },
-            });
+            gsap.fromTo(
+              sec,
+              { y: 24, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.6,
+                ease: "power2.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: sec,
+                  start: "top 90%",
+                  toggleActions: "play none none reverse",
+                },
+              }
+            );
           }
         });
 

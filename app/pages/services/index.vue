@@ -44,7 +44,7 @@
               class="font-['Reem_Kufi'] text-4xl font-bold leading-[1.65] text-white sm:text-5xl lg:text-[68px]"
             >
               نبني المستقبل
-              <span class="hero-heading-accent block">
+              <span class="hero-heading-accent">
                 من أساسه.
               </span>
             </h1>
@@ -378,7 +378,7 @@
           </div>
 
           <p class="max-w-md text-sm leading-9 text-[#AAB8C1]">
-            نعتمد منهجية عمل واضحة ومنظمة تضمن إدارة المشروع بكفاءة،
+            نعتمد منهجية عمل واضحة ومنظمة تضمن إدارة المشروع بكفاءة، <br>
             من الفكرة الأولى وحتى التسليم النهائي.
           </p>
         </div>
@@ -418,7 +418,7 @@
     </section>
 
     <!-- CTA -->
-    <section class="cta-section relative isolate overflow-hidden py-24 sm:py-32">
+    <section class="cta-section relative isolate overflow-hidden py-24 sm:py-32 my-0.5">
       <div class="cta-grid pointer-events-none absolute inset-0"></div>
 
       <div class="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
@@ -1085,18 +1085,23 @@ const animatePage = () => {
       },
     });
 
-    gsap.from("[data-process-step]", {
-      y: 35,
-      autoAlpha: 0,
-      duration: 0.7,
-      stagger: 0.15,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: "[data-process-step]",
-        start: "top 85%",
-        once: true,
-      },
-    });
+    gsap.fromTo(
+      "[data-process-step]",
+      { y: 30, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: "[data-process]",
+          start: "top 92%",
+          toggleActions: "play none none reverse",
+        },
+      }
+    );
 
     // CTA
     gsap.from("[data-cta] > *", {
