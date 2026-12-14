@@ -1,5 +1,5 @@
 import { defineEventHandler, readBody, createError } from 'h3';
-import { addContactMessage } from '~~/server/services/storage';
+import { addContactMessage, getCompanyData } from '~~/server/services/storage';
 import { sendContactEmail } from '~~/server/services/mailer';
 
 export default defineEventHandler(async (event) => {
@@ -32,6 +32,7 @@ export default defineEventHandler(async (event) => {
   });
 
   try {
+    const companyInfo = await getCompanyData();
     const sent = await sendContactEmail({
       name,
       phone,
@@ -40,7 +41,7 @@ export default defineEventHandler(async (event) => {
       message,
       company,
       service,
-    });
+    }, companyInfo.email);
 
     if (!sent) {
       throw createError({

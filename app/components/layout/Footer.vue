@@ -64,7 +64,7 @@
           </div>
 
           <p class="max-w-sm text-[13px] leading-loose text-[#C7D8E1]">
-            شركة وطنية رائدة متخصصة في تنفيذ المشروعات الإنشائية، التشطيبات الفاخرة، والأعمال الكهروميكانيكية والبنية التحتية بأعلى معايير كود البناء السعودي.
+            {{ company?.description || 'شركة سعودية مقرها الرياض تقدم حلولاً متكاملة في البناء والتشييد.' }}
           </p>
 
           <div class="flex items-center gap-2.5 pt-1">
@@ -163,7 +163,7 @@
                 <i class="pi pi-map-marker text-sm"></i>
               </span>
               <span class="pt-1.5 leading-relaxed">
-                {{ company?.address || 'المملكة العربية السعودية، الرياض، طريق الملك فهد' }}
+                {{ company?.address || 'الرياض، المملكة العربية السعودية' }}
               </span>
             </div>
 
@@ -174,11 +174,11 @@
                 <i class="pi pi-phone text-sm"></i>
               </span>
               <a
-                :href="`tel:${company?.phone || '+966114567890'}`"
+                :href="`tel:${company?.phone || '0563997773'}`"
                 class="font-semibold transition-colors hover:text-[#2AA9E3]"
                 dir="ltr"
               >
-                {{ company?.phone || '+966 11 456 7890' }}
+                {{ company?.phone || '0563997773' }}
               </a>
             </div>
 
@@ -189,23 +189,38 @@
                 <i class="pi pi-envelope text-sm"></i>
               </span>
               <a
-                :href="`mailto:${company?.email || 'info@me3raj.sa'}`"
+                :href="`mailto:${company?.email || 'Info@mirajaltasheed.com'}`"
                 class="truncate transition-colors hover:text-[#2AA9E3]"
               >
-                {{ company?.email || 'info@me3raj.sa' }}
+                {{ company?.email || 'Info@mirajaltasheed.com' }}
               </a>
             </div>
 
-            <div class="space-y-2 rounded-2xl bg-[#182025] p-4 text-[11px] text-[#A0AEC0] ring-1 ring-[#2B3238]">
-              <div class="flex items-center justify-between gap-3">
-                <span>سجل تجاري</span>
-                <span class="font-mono text-white">{{ company?.crNumber || '1010894562' }}</span>
-              </div>
-              <div class="h-px bg-[#2B3238]"></div>
-              <div class="flex items-center justify-between gap-3">
-                <span>الرقم الضريبي</span>
-                <span class="font-mono text-white">{{ company?.vatNumber || '310458921400003' }}</span>
-              </div>
+            <div v-if="company?.emailSupport" class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2B3238] text-[#2AA9E3]">
+                <i class="pi pi-envelope text-sm"></i>
+              </span>
+              <a
+                :href="`mailto:${company.emailSupport}`"
+                class="truncate transition-colors hover:text-[#2AA9E3]"
+              >
+                {{ company.emailSupport }}
+              </a>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2B3238] text-[#2AA9E3]">
+                <i class="pi pi-globe text-sm"></i>
+              </span>
+              <a
+                :href="company?.website || 'https://www.mirajaltasheed.com'"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="truncate transition-colors hover:text-[#2AA9E3]"
+                dir="ltr"
+              >
+                {{ (company?.website || 'https://www.mirajaltasheed.com').replace(/^https?:\/\//, '') }}
+              </a>
             </div>
           </div>
         </div>
@@ -219,7 +234,7 @@
         <p
           class="rounded-full bg-[#182025] px-4 py-1.5 text-[11px] ring-1 ring-[#2B3238]"
         >
-          معتمدون وفق كود البناء السعودي ومتطلبات السلامة المعتمدة.
+          نلتزم بمعايير الجودة والسلامة وكفاءة التنفيذ.
         </p>
       </div>
     </div>
@@ -238,17 +253,20 @@ const quickLinks = [
   { to: "/", label: "الرئيسية" },
   { to: "/about", label: "عن الشركة ورؤيتنا" },
   { to: "/services", label: "خدماتنا الإنشائية" },
-  { to: "/projects", label: "سجل المشاريع المنجزة" },
+  { to: "/projects", label: "سجل المشاريع" },
   { to: "/contact", label: "طلب استشارة وعرض سعر" },
 ];
 
-const specialties = [
-  "المقاولات الإنشائية والعظم",
-  "التشطيبات المعمارية والديكور",
-  "الأعمال الكهروميكانيكية (MEP)",
-  "الترميم وتدعيم المباني القائمة",
-  "أعمال البنية التحتية وتطوير المواقع",
-];
+const specialties = computed(
+  () =>
+    company.value?.workAreas || [
+      "أعمال البنية التحتية",
+      "أعمال الخرسانة",
+      "أعمال المنشآت المعدنية",
+      "أعمال الميكانيكا والكهرباء والسباكة (MEP)",
+      "أعمال التشطيبات",
+    ],
+);
 
 onMounted(async () => {
   try {

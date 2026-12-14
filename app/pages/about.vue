@@ -85,16 +85,11 @@
             </div>
 
             <h1 class="hero-title">
-              نبني بثقة، ونشيد
-              <span>للمستقبل بأعلى معايير</span>
-              <span class="hero-title-highlight">الإتقان والجودة</span>
+              {{ c.tagline || "حلول متكاملة في البناء والتشييد" }}
             </h1>
 
             <p class="hero-description">
-              شركة معراج التشييد للمقاولات العامة هي إحدى الشركات الوطنية الرائدة
-              في قطاع المقاولات والإنشاءات في المملكة العربية السعودية. نختص في
-              تقديم حلول هندسية وإنشائية متكاملة تشمل المباني السكنية والتجارية
-              والمشاريع الحكومية والخاصة مع الالتزام الصارم بمعايير كود البناء السعودي.
+              {{ c.description || "شركة معراج التشييد للمقاولات العامة شركة سعودية مقرها الرياض وتقدم حلولاً متكاملة في البناء والتشييد." }}
             </p>
 
             <div class="hero-actions">
@@ -181,13 +176,13 @@
             </div>
 
             <h2 class="section-heading">
-              شريكك الهندسي الموثوق لتحويل الرؤى إلى منجزات شامخة
+              {{ c.tagline || "حلول متكاملة في البناء والتشييد" }}
             </h2>
 
             <p class="section-description">
               {{
                 c.description ||
-                "تأسست شركة معراج التشييد للمقاولات العامة لتكون شريكاً استراتيجياً فاعلاً في مسيرة التنمية والتطوير العمراني بالمملكة العربية السعودية، متماشية مع مستهدفات رؤية المملكة 2030."
+                "شركة سعودية مقرها الرياض تقدم حلولاً متكاملة في أعمال البنية التحتية والخرسانة والمنشآت المعدنية والأعمال الكهروميكانيكية والتشطيبات."
               }}
             </p>
 
@@ -237,12 +232,12 @@
               </div>
             </div>
 
-            <div class="experience-card">
-              <strong>15+</strong>
+            <div v-if="projects.length" class="experience-card">
+              <strong>{{ projects.length }}</strong>
               <span>
-                عاماً من الخبرة
+                مشروعاً في سجل الأعمال
                 <br />
-                في البناء والتشييد
+                وفق بيانات الشركة
               </span>
             </div>
 
@@ -340,13 +335,85 @@
 
         <div class="values-note reveal-item">
           <span></span>
-          <p>الأساس · الجودة والنزاهة والالتزام</p>
+          <p>الأساس · الجودة والسلامة والالتزام بالوقت</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPANY PROFILE DETAILS ================= -->
+    <section
+      v-if="workAreas.length || qualityCommitments.length || strengths.length || organization.length || partners.length"
+      class="section-space"
+    >
+      <div class="content-container space-y-12">
+        <div v-if="workAreas.length || qualityCommitments.length || strengths.length">
+          <div class="section-header reveal-item">
+            <div>
+              <div class="section-kicker"><span></span> مجالات العمل</div>
+              <h2 class="section-heading">نطاقات التنفيذ والجودة</h2>
+            </div>
+          </div>
+
+          <div class="grid gap-8 lg:grid-cols-3">
+            <div v-if="workAreas.length" class="bg-white p-6 shadow-sm">
+              <h3 class="mb-4 font-bold">مجالات العمل</h3>
+              <ul class="space-y-3">
+                <li v-for="area in workAreas" :key="area" class="flex items-start gap-3 text-sm leading-7">
+                  <i class="pi pi-building mt-1 text-[#2AA9E3]"></i>
+                  <span>{{ area }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div v-if="qualityCommitments.length" class="bg-white p-6 shadow-sm">
+              <h3 class="mb-4 font-bold">الجودة والسلامة</h3>
+              <ul class="space-y-3">
+                <li v-for="item in qualityCommitments" :key="item" class="flex items-start gap-3 text-sm leading-7">
+                  <i class="pi pi-shield mt-1 text-[#2AA9E3]"></i>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div v-if="strengths.length" class="bg-white p-6 shadow-sm">
+              <h3 class="mb-4 font-bold">نقاط القوة</h3>
+              <ul class="space-y-3">
+                <li v-for="item in strengths" :key="item" class="flex items-start gap-3 text-sm leading-7">
+                  <i class="pi pi-check-circle mt-1 text-[#2AA9E3]"></i>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="organization.length || partners.length" class="grid gap-8 lg:grid-cols-2">
+          <div v-if="organization.length" class="bg-white p-6 shadow-sm">
+            <div class="section-kicker"><span></span> الهيكل التنظيمي</div>
+            <h2 class="section-heading mb-5">فريقنا وإداراتنا</h2>
+            <ol class="grid gap-3 sm:grid-cols-2">
+              <li v-for="(item, index) in organization" :key="item" class="flex items-start gap-3 text-sm leading-7">
+                <span class="font-bold text-[#2AA9E3]">{{ String(index + 1).padStart(2, "0") }}</span>
+                <span>{{ item }}</span>
+              </li>
+            </ol>
+          </div>
+
+          <div v-if="partners.length" class="bg-white p-6 shadow-sm">
+            <div class="section-kicker"><span></span> شركاؤنا وعملاؤنا</div>
+            <h2 class="section-heading mb-5">شراكات في قطاع التشييد</h2>
+            <ul class="flex flex-wrap gap-2">
+              <li v-for="partner in partners" :key="partner" class="border border-[#DDE5EA] px-3 py-2 text-sm">
+                {{ partner }}
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ================= STATISTICS ================= -->
-    <section class="statistics-section section-space">
+    <section v-if="projects.length" class="statistics-section section-space">
       <div class="statistics-decoration"></div>
       <div class="statistics-grid-bg"></div>
 
@@ -393,10 +460,10 @@
               البيانات الرسمية
             </div>
 
-            <h2 class="section-heading">موثوقون ومسجلون رسمياً</h2>
+            <h2 class="section-heading">مقر الشركة وبيانات التواصل</h2>
 
             <p class="section-description">
-              تواصل معنا أو تعرف على بيانات الشركة الرسمية وموقعنا.
+              تواصل مع معراج التشييد أو تعرف على موقع مقرها الرئيس في الرياض.
             </p>
 
             <dl class="records-list">
@@ -499,7 +566,7 @@ import {
 
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
-import type { CompanyInfo } from "~/types";
+import type { CompanyInfo, Project } from "~/types";
 
 // Explicit import — do not rely on Nuxt auto-import for correctness.
 import { useImageFallback } from "~/composables/useImageFallback";
@@ -527,8 +594,9 @@ const heroSection = ref<HTMLElement | null>(null);
 const heroCanvas = ref<HTMLCanvasElement | null>(null);
 
 const company = ref<CompanyInfo | null>(null);
+const projects = ref<Project[]>([]);
 
-const c = computed<any>(() => company.value ?? {});
+const c = computed<Partial<CompanyInfo>>(() => company.value ?? {});
 
 useHead({
   title: "عن شركة معراج التشييد للمقاولات العامة | الريادة في البناء",
@@ -555,7 +623,7 @@ const pillars = computed(() => [
     title: "أين نتجه",
     text:
       c.value.vision ||
-      "أن نكون الخيار الأول في قطاع الإنشاءات والمقاولات عبر تقديم حلول هندسية متكاملة تتجاوز تطلعات عملائنا.",
+      "أن نكون من الشركات الرائدة والموثوقة في مجال المقاولات داخل المملكة العربية السعودية.",
   },
   {
     icon: "pi-flag",
@@ -563,7 +631,7 @@ const pillars = computed(() => [
     title: "كيف نعمل",
     text:
       c.value.mission ||
-      "نلتزم بأدق معايير كود البناء السعودي وأنظمة السلامة العالمية لضمان سلامة الكوادر واستدامة المشاريع.",
+      "تقديم حلول هندسية متكاملة بجودة عالية مع الالتزام بمعايير السلامة والجداول الزمنية ومتطلبات العملاء.",
   },
 ]);
 
@@ -571,20 +639,26 @@ const values = computed<string[]>(() =>
   Array.isArray(c.value.values) && c.value.values.length
     ? c.value.values
     : [
-        "الجودة والإتقان في أدق التفاصيل",
-        "الشفافية والنزاهة في التعامل",
-        "الالتزام الصارم بمواعيد التسليم",
-        "معايير السلامة المهنية والبيئية",
-        "الابتكار والتطوير المستمر",
+        "الالتزام بمواصفات المشاريع والمعايير المعتمدة",
+        "تطبيق متطلبات الصحة والسلامة المهنية في مواقع العمل",
+        "الفحص والتوثيق المستمران",
+        "الالتزام بالجودة والوقت",
+        "التنفيذ والتنسيق الموثوقان",
       ],
 );
 
-const stats = [
-  { value: "+15", label: "سنة من الخبرة الإنشائية" },
-  { value: "+120", label: "مشروعاً منجزاً بنجاح" },
-  { value: "+85", label: "مهندساً وخبيراً متخصصاً" },
-  { value: "100%", label: "التزام بالمعايير والمواعيد" },
-];
+const stats = computed(() => [
+  { value: projects.value.length, label: "مشروعاً في سجل الأعمال" },
+  { value: projects.value.filter((project) => project.status === "completed").length, label: "مشروعاً مكتملاً" },
+  { value: projects.value.filter((project) => project.status === "in_progress").length, label: "مشاريع قيد التنفيذ" },
+  { value: workAreas.value.length, label: "مجالات عمل" },
+]);
+
+const workAreas = computed(() => c.value.workAreas || []);
+const qualityCommitments = computed(() => c.value.qualityCommitments || []);
+const strengths = computed(() => c.value.strengths || []);
+const organization = computed(() => c.value.organization || []);
+const partners = computed(() => c.value.partners || []);
 
 const plate = computed(() =>
   [
@@ -642,10 +716,16 @@ const mapUrl = computed<string>(() => c.value.mapEmbedUrl || "");
 
 async function loadCompanyInfo() {
   try {
-    const response = await getMethod(API_ENDPOINTS.PUBLIC.COMPANY_INFO);
+    const [response, projectsResponse] = await Promise.all([
+      getMethod(API_ENDPOINTS.PUBLIC.COMPANY_INFO),
+      getMethod(API_ENDPOINTS.PUBLIC.PROJECTS),
+    ]);
 
     if (response?.data) {
       company.value = response.data;
+    }
+    if (Array.isArray(projectsResponse?.data)) {
+      projects.value = projectsResponse.data;
     }
   } catch (error) {
     console.error("Failed to load company information:", error);

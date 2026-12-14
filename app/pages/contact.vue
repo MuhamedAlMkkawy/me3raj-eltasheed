@@ -28,8 +28,9 @@
           </h1>
 
           <p class="hero-lead">
-            فريق المهندسين والمستشارين في معراج التشييد مستعدون دائماً للإجابة
-            على استفساراتكم وتقديم الدعم الفني المطلوب.
+            نقدم حلولاً متكاملة في أعمال البنية التحتية والخرسانة والمنشآت
+            المعدنية والأعمال الكهروميكانيكية والتشطيبات، مع الالتزام بالجودة
+            والسلامة وكفاءة التنفيذ.
           </p>
 
           <div class="hero-cta">
@@ -43,22 +44,22 @@
             </a>
           </div>
 
-          <ul class="hero-stats">
+          <ul v-if="portfolioStats" class="hero-stats">
             <li>
-              <strong dir="ltr">+15</strong>
-              <span>سنة خبرة</span>
+              <strong dir="ltr">{{ portfolioStats.totalProjects }}</strong>
+              <span>مشروع في سجل الأعمال</span>
             </li>
             <li>
-              <strong dir="ltr">24h</strong>
-              <span>زمن الرد</span>
+              <strong dir="ltr">{{ portfolioStats.completedProjects }}</strong>
+              <span>مشروع مكتمل</span>
             </li>
             <li>
-              <strong dir="ltr">+120</strong>
-              <span>مشروع منجز</span>
+              <strong dir="ltr">{{ portfolioStats.ongoingProjects }}</strong>
+              <span>مشروع قيد التنفيذ</span>
             </li>
             <li>
-              <strong dir="ltr">100%</strong>
-              <span>التزام</span>
+              <strong dir="ltr">{{ portfolioStats.workAreas }}</strong>
+              <span>مجالات عمل</span>
             </li>
           </ul>
         </div>
@@ -106,7 +107,7 @@
       <header>
         <p class="section-kicker"><span></span> نموذج التواصل</p>
         <h2>أرسل لنا استفسارك أو طلبك</h2>
-        <p>يرجى ملء النموذج أدناه وسيقوم أحد مهندسينا بالتواصل معكم في غضون 24 ساعة.</p>
+        <p>أرسل تفاصيل استفسارك أو نطاق العمل، وسيتواصل معك فريق معراج التشييد لمناقشة متطلبات المشروع.</p>
       </header>
 
       <VeeForm
@@ -199,7 +200,7 @@
           </div>
         </div>
 
-        <div class="detail">
+        <div v-if="workingHours" class="detail">
           <span class="detail-icon"><i class="pi pi-clock" aria-hidden="true"></i></span>
           <div>
             <span>أوقات العمل الرسمية</span>
@@ -207,14 +208,11 @@
           </div>
         </div>
 
-        <div class="license">
+        <div class="commitment">
           <span class="detail-icon"><i class="pi pi-verified" aria-hidden="true"></i></span>
           <div>
-            <strong>ترخيص المقاولات وتصنيف رسمي</strong>
-            <p>
-              شركة مسجلة رسمياً بسجل تجاري رقم <bdi>{{ crNumber }}</bdi>، معتمدة
-              لدى منصة بلدي وكافة الجهات الحكومية ذات العلاقة.
-            </p>
+            <strong>الجودة والسلامة</strong>
+            <p>نلتزم بأعلى معايير الجودة والسلامة وكفاءة التنفيذ في أعمالنا.</p>
           </div>
         </div>
       </aside>
@@ -257,7 +255,7 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
 import { useContactSchema } from "~/schemas/contact";
-import type { CompanyInfo } from "~/types";
+import type { CompanyInfo, Project } from "~/types";
 
 import * as THREE from "three";
 import { gsap } from "gsap";
@@ -271,6 +269,12 @@ definePageMeta({ key: (r) => r.fullPath });
 
 const { getMethod, submitMethod } = useApiMethods();
 const company = ref<CompanyInfo | null>(null);
+const portfolioStats = ref<{
+  totalProjects: number;
+  completedProjects: number;
+  ongoingProjects: number;
+  workAreas: number;
+} | null>(null);
 const contactSchema = useContactSchema();
 
 const isSubmitting = ref(false);
@@ -287,7 +291,7 @@ useHead({
     {
       name: "description",
       content:
-        "تواصل مع فريق معراج التشييد للمقاولات العامة لطلب عرض سعر أو استشارة هندسية. رد خلال 24 ساعة.",
+        "تواصل مع معراج التشييد للمقاولات العامة لطلب عرض سعر أو الاستفسار عن خدمات البناء والتشييد.",
     },
   ],
 });
@@ -297,18 +301,21 @@ useHead({
 ================================================ */
 
 const info = computed<any>(() => company.value ?? {});
-const phone = computed<string>(() => info.value.phone || "+966 11 456 7890");
-const email = computed<string>(() => info.value.email || "info@me3raj.sa");
+const phone = computed<string>(() => info.value.phone || "0563997773");
+const email = computed<string>(() => info.value.email || "Info@mirajaltasheed.com");
+const supportEmail = computed<string>(
+  () => info.value.emailSupport || "Ahmed.abbas@mirajaltasheed.com",
+);
+const website = computed<string>(
+  () => info.value.website || "https://www.mirajaltasheed.com",
+);
 const address = computed<string>(
   () =>
     info.value.addressAr ||
     info.value.address ||
-    "طريق الملك فهد، الرياض، المملكة العربية السعودية",
+    "الرياض، المملكة العربية السعودية",
 );
-const workingHours = computed<string>(
-  () => info.value.workingHours || "الأحد - الخميس: 8:00 صباحاً - 5:00 مساءً",
-);
-const crNumber = computed<string>(() => info.value.crNumber || "1010894562");
+const workingHours = computed<string>(() => info.value.workingHours || "");
 
 const whatsappUrl = computed<string>(() => {
   if (info.value.socialLinks?.whatsapp) return info.value.socialLinks.whatsapp;
@@ -339,7 +346,7 @@ const directionsUrl = computed(
 const channels = computed(() => [
   {
     icon: "pi-phone",
-    label: "الهاتف الموحد",
+    label: "الهاتف",
     value: phone.value,
     href: `tel:${phone.value.replace(/[^\d+]/g, "")}`,
     ltr: true,
@@ -365,6 +372,22 @@ const channels = computed(() => [
     ltr: true,
     external: false,
   },
+  {
+    icon: "pi-envelope",
+    label: "البريد الإلكتروني البديل",
+    value: supportEmail.value,
+    href: `mailto:${supportEmail.value}`,
+    ltr: true,
+    external: false,
+  },
+  {
+    icon: "pi-globe",
+    label: "الموقع الإلكتروني",
+    value: website.value.replace(/^https?:\/\//, ""),
+    href: website.value,
+    ltr: true,
+    external: true,
+  },
 ]);
 
 /* ================================================
@@ -373,10 +396,36 @@ const channels = computed(() => [
 
 onMounted(async () => {
   try {
-    const res = await getMethod(API_ENDPOINTS.PUBLIC.COMPANY_INFO);
-    if (res?.data) company.value = res.data;
+    const [companyResponse, projectsResponse, servicesResponse] =
+      await Promise.all([
+        getMethod(API_ENDPOINTS.PUBLIC.COMPANY_INFO),
+        getMethod(API_ENDPOINTS.PUBLIC.PROJECTS),
+        getMethod(API_ENDPOINTS.PUBLIC.SERVICES),
+      ]);
+
+    if (companyResponse?.data) company.value = companyResponse.data;
+    if (projectsResponse === null || servicesResponse === null) {
+      throw new Error("Failed to load project or service statistics");
+    }
+
+    const projects: Project[] = Array.isArray(projectsResponse?.data)
+      ? projectsResponse.data
+      : [];
+    const services: unknown[] = Array.isArray(servicesResponse?.data)
+      ? servicesResponse.data
+      : [];
+    portfolioStats.value = {
+      totalProjects: projects.length,
+      completedProjects: projects.filter(
+        (project) => project.status === "completed",
+      ).length,
+      ongoingProjects: projects.filter(
+        (project) => project.status === "in_progress",
+      ).length,
+      workAreas: services.length,
+    };
   } catch (error) {
-    console.error("Failed to load company information:", error);
+    console.error("Failed to load contact page data:", error);
   }
 });
 
@@ -1567,7 +1616,7 @@ onBeforeUnmount(() => {
   line-height: 1.7;
 }
 
-.license {
+.commitment {
   margin-top: 26px;
   padding: 18px;
   border: 1px solid rgba(125, 208, 243, 0.25);
@@ -1575,13 +1624,13 @@ onBeforeUnmount(() => {
   background: rgba(42, 169, 227, 0.08);
 }
 
-.license strong {
+.commitment strong {
   display: block;
   color: #fff;
   font-size: 14px;
 }
 
-.license p {
+.commitment p {
   margin-top: 6px;
   color: #c3d3dc;
   font-size: 13px;

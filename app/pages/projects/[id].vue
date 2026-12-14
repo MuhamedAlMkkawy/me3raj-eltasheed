@@ -34,7 +34,7 @@
             <i class="pi pi-angle-left text-[9px]"></i>
             <NuxtLink to="/projects" class="hover:text-[#0F6F9E]">المشاريع</NuxtLink>
             <i class="pi pi-angle-left text-[9px]"></i>
-            <span class="line-clamp-1 font-bold text-[#0F6F9E]">{{ project.titleAr }}</span>
+            <span class="line-clamp-1 font-bold text-[#0F6F9E]">{{ project.title }}</span>
           </nav>
 
           <div class="max-w-4xl py-10 lg:py-14">
@@ -45,12 +45,12 @@
               <span class="text-[#0F6F9E]">{{ project.category || "مقاولات عامة" }}</span>
             </div>
             <h1 data-hero class="mt-5 font-['Reem_Kufi'] text-3xl font-bold leading-[1.5] sm:text-4xl md:text-6xl">
-              {{ project.titleAr }}
+              {{ project.title }}
             </h1>
           </div>
 
           <div data-cover class="aspect-[4/3] overflow-hidden bg-[#E1EAEF] md:aspect-[21/9]">
-            <img :src="cover" :alt="project.titleAr" class="h-full w-full object-cover" @error="onImgError" />
+            <img :src="cover" :alt="project.title" class="h-full w-full object-contain p-12" @error="onImgError" />
           </div>
 
           <!-- Title block -->
@@ -78,12 +78,9 @@
               </h2>
               <p class="mt-6 max-w-[70ch] whitespace-pre-line text-base leading-9">
                 {{
-                  project.fullDescriptionAr ||
-                  project.descriptionAr ||
-                  project.shortDescriptionAr ||
-                  (project as any).fullDescription ||
-                  (project as any).description ||
-                  "تم تنفيذ المشروع وفق أعلى المعايير الهندسية وكود البناء السعودي، مع الإشراف الميداني الكامل وضمان الجودة في جميع مراحل التنفيذ."
+                  project.fullDescription ||
+                  project.description ||
+                  "تنفيذ نطاق العمل وفق مواصفات المشروع والمعايير المعتمدة."
                 }}
               </p>
             </div>
@@ -109,7 +106,7 @@
                 >
                   <img
                     :src="img"
-                    :alt="`${project.titleAr} - ${idx + 1}`"
+                    :alt="`${project.title} - ${idx + 1}`"
                     loading="lazy"
                     class="h-full w-full object-cover"
                     @error="onImgError"
@@ -170,7 +167,7 @@
             <img
               :key="lightboxIndex"
               :src="gallery[lightboxIndex]"
-              :alt="`${project?.titleAr} - ${lightboxIndex + 1}`"
+              :alt="`${project?.title} - ${lightboxIndex + 1}`"
               class="max-h-full max-w-full object-contain"
               @load="showImage"
               @error="onImgError"
@@ -200,10 +197,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
-import type { ProjectItem } from "~/types";
+import type { Project } from "~/types";
 
-const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80";
+const FALLBACK_IMAGE = "/logo.png";
 
 // Remount the page whenever the route changes (e.g. /projects/1 -> /projects/2)
 definePageMeta({ key: (r) => r.fullPath });
@@ -217,11 +213,11 @@ useGsapAnimations();
 const lightboxIndex = ref<number | null>(null);
 
 // Accept { data: {..} }, { data: { data: {..} } } or { data: [{..}] }
-const toProject = (res: any): ProjectItem | null => {
+const toProject = (res: any): Project | null => {
   let d = res?.data;
   if (d && !Array.isArray(d) && d.data && typeof d.data === "object") d = d.data;
   if (Array.isArray(d)) d = d[0];
-  return d && typeof d === "object" ? (d as ProjectItem) : null;
+  return d && typeof d === "object" ? (d as Project) : null;
 };
 
 // Gallery can be string[], object[] ({url|src|image}), a JSON string or a CSV string
@@ -244,7 +240,7 @@ const toGallery = (raw: any): string[] => {
     .filter(Boolean);
 };
 
-const project = ref<ProjectItem | null>(null);
+const project = ref<Project | null>(null);
 const loading = ref(true);
 let requestId = 0; // ignore responses from outdated requests
 
@@ -271,34 +267,25 @@ const fetchProject = async () => {
 useHead({
   title: computed(() =>
     project.value
-      ? `${project.value.titleAr} | مشاريع معراج التشييد للمقاولات العامة`
+      ? `${project.value.title} | مشاريع معراج التشييد للمقاولات العامة`
       : "مشاريعنا | معراج التشييد للمقاولات العامة",
   ),
   bodyAttrs: { class: "overflow-x-clip" },
 });
 
 const cover = computed(() => project.value?.coverImage || FALLBACK_IMAGE);
-const gallery = computed<string[]>(() => toGallery(project.value?.gallery || (project.value as any)?.images));
+const gallery = computed<string[]>(() => toGallery(project.value?.images));
 const isCompleted = computed(() => project.value?.status === "completed");
 
-const facts = computed(() => [
-  { icon: "pi-user", label: "العميل", value: project.value?.client || "خاص" },
-  {
-    icon: "pi-map-marker",
-    label: "الموقع",
-    value: project.value?.location || "المملكة العربية السعودية",
-  },
-  {
-    icon: "pi-calendar",
-    label: "تاريخ الإنجاز",
-    value: project.value?.year || "2024",
-  },
-  {
-    icon: "pi-objects-column",
-    label: "المساحة / النطاق",
-    value: project.value?.area || "شامل التنفيذ",
-  },
-]);
+const facts = computed(() => {
+  const item = project.value;
+  return [
+    item?.client && { icon: "pi-user", label: "المالك / العميل", value: item.client },
+    item?.location && { icon: "pi-map-marker", label: "الموقع", value: item.location },
+    item?.year && { icon: "pi-calendar", label: "سنة المشروع", value: item.year },
+    item?.area && { icon: "pi-objects-column", label: "المساحة / النطاق", value: item.area },
+  ].filter((fact): fact is { icon: string; label: string; value: string } => Boolean(fact));
+});
 
 /* Lightbox */
 const openLightbox = (i: number) => (lightboxIndex.value = i);

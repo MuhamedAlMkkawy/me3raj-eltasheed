@@ -17,16 +17,16 @@
         <div class="hero-copy">
           <div class="hero-badge gsap-hero">
             <i class="pi pi-verified"></i>
-            <span>{{ homepage?.heroBadge || 'ريادة في المقاولات والبناء في المملكة العربية السعودية' }}</span>
+            <span>{{ homepage?.heroBadge || 'حلول متكاملة في المقاولات والتشييد' }}</span>
           </div>
 
           <h1 class="hero-title gsap-hero">
-            {{ homepage?.heroTitle || 'نبني مستقبلاً مستداماً' }}
-            <span>{{ homepage?.heroHighlight || 'بإتقان هندسي رفيع' }}</span>
+            {{ homepage?.heroTitle || 'معراج التشييد' }}
+            <span>{{ homepage?.heroHighlight || 'نبني للمستقبل' }}</span>
           </h1>
 
           <p class="hero-description gsap-hero">
-            {{ homepage?.heroSubtitle || 'شركة معراج التشييد تقدم حلولاً إنشائية ومعمارية متكاملة ترتقي بالمشاريع السكنية والتجارية والصناعية وفق كود البناء السعودي وأعلى معايير الجودة العالمية.' }}
+            {{ homepage?.heroSubtitle || 'شركة سعودية مقرها الرياض، تنفذ أعمال البنية التحتية والخرسانة والمنشآت المعدنية والأعمال الكهروميكانيكية والتشطيبات للمشاريع السكنية والتجارية والصناعية.' }}
           </p>
 
           <div class="hero-actions gsap-hero">
@@ -80,11 +80,11 @@
             </div>
 
             <h2 class="section-title" data-reveal>
-              {{ homepage?.aboutTitle || 'شريكك الهندسي الموثوق لتحويل الرؤى إلى منجزات شامخة' }}
+              {{ homepage?.aboutTitle || 'حلول متكاملة في البناء والتشييد' }}
             </h2>
 
             <p class="section-description" data-reveal>
-              {{ homepage?.aboutDescription || 'تأسست شركة معراج التشييد للمقاولات العامة ككيان وطني سعودي متخصص في تنفيذ أضخم المشاريع الإنشائية والتطويرية. نجمع بين الكفاءة الهندسية المتقدمة والتنفيذ الاحترافي الملتزم بالجداول الزمنية والميزانيات المحددة.' }}
+              {{ homepage?.aboutDescription || 'تقدم معراج التشييد حلولاً متكاملة في أعمال البنية التحتية والأعمال المدنية والخرسانية والمنشآت المعدنية وأنظمة الميكانيكا والكهرباء والسباكة والتشطيبات المعمارية.' }}
             </p>
 
             <div class="about-highlights" data-stagger>
@@ -117,8 +117,8 @@
               </div>
             </div>
 
-            <div class="experience-card">
-              <strong>{{ homepage?.aboutYearsExperience || 15 }}+</strong>
+            <div v-if="homepage?.aboutYearsExperience" class="experience-card">
+              <strong>{{ homepage.aboutYearsExperience }}+</strong>
               <span>عاماً من الخبرة<br />في التشييد والبناء</span>
             </div>
 
@@ -312,7 +312,7 @@
     </section>
 
     <!-- PROCESS -->
-    <section class="section-bleed process-section section-reveal" data-section="process">
+    <section v-if="(homepage?.process || defaultProcess).length" class="section-bleed process-section section-reveal" data-section="process">
       <div class="section-container">
         <div class="section-heading process-heading">
           <div>
@@ -346,7 +346,7 @@
     </section>
 
     <!-- TESTIMONIALS -->
-    <section class="section-bleed testimonials-section section-reveal" data-section="testimonials">
+    <section v-if="(homepage?.testimonials || defaultTestimonials).length" class="section-bleed testimonials-section section-reveal" data-section="testimonials">
       <div class="section-container">
         <div class="testimonials-heading">
           <div class="section-eyebrow" data-reveal>
@@ -458,18 +458,28 @@ const heroImage = computed(
 );
 
 const highlights = [
-  { icon: "pi pi-check-circle", text: "مطابقة كود البناء السعودي" },
-  { icon: "pi pi-shield", text: "ضمانات شاملة على الهيكل" },
-  { icon: "pi pi-clock", text: "التزام دقيق بالجدول الزمني" },
-  { icon: "pi pi-users", text: "كوادر هندسية وإشراف ميداني" },
+  { icon: "pi pi-check-circle", text: "الالتزام بمواصفات المشاريع والمعايير" },
+  { icon: "pi pi-shield", text: "تطبيق متطلبات الصحة والسلامة المهنية" },
+  { icon: "pi pi-clock", text: "الالتزام بالجودة والوقت" },
+  { icon: "pi pi-users", text: "فرق هندسية وميدانية ذات خبرة" },
 ];
 
-const defaultStats = [
-  { id: "1", number: 140, suffix: "+", label: "مشروع منجز بنجاح" },
-  { id: "2", number: 15, suffix: "+", label: "عاماً من الخبرة" },
-  { id: "3", number: 450, suffix: "+", label: "مهندس وفني متخصص" },
-  { id: "4", number: 99, suffix: "%", label: "نسبة رضا عملائنا" },
-];
+const defaultStats = computed(() => [
+  { id: "total", number: projects.value.length, suffix: "", label: "مشروعاً في سجل الأعمال" },
+  {
+    id: "completed",
+    number: projects.value.filter((project) => project.status === "completed").length,
+    suffix: "",
+    label: "مشروعاً مكتملاً",
+  },
+  {
+    id: "ongoing",
+    number: projects.value.filter((project) => project.status === "in_progress").length,
+    suffix: "",
+    label: "مشاريع قيد التنفيذ",
+  },
+  { id: "services", number: services.value.length, suffix: "", label: "مجالات عمل" },
+]);
 
 const defaultWhyUs = [
   {
@@ -480,67 +490,26 @@ const defaultWhyUs = [
   },
   {
     id: "2",
-    title: "أعلى معايير الجودة والسلامة",
-    description: "نطبق كود البناء السعودي ومعايير ISO في إدارة الجودة والسلامة.",
+    title: "الجودة والسلامة",
+    description: "الالتزام بمواصفات المشاريع والمعايير وتطبيق متطلبات الصحة والسلامة المهنية في الموقع.",
     icon: "pi pi-shield",
   },
   {
     id: "3",
-    title: "كوادر هندسية نخبوية",
-    description: "فريق من المهندسين ذوي التجربة الميدانية الواسعة في مشاريع كبرى.",
+    title: "فرق هندسية وميدانية ذات خبرة",
+    description: "تعتمد الشركة على فرق هندسية وميدانية ذات خبرة في تنفيذ الأعمال.",
     icon: "pi pi-verified",
   },
   {
     id: "4",
-    title: "عقود واضحة وضمانات معتمدة",
-    description: "شفافية كاملة في التسعير مع تقديم ضمانات رسمية معتمدة.",
-    icon: "pi pi-file",
+    title: "التنفيذ والتنسيق الموثوقان",
+    description: "تنفيذ الأعمال وتنسيقها مع فرق المشاريع والأطراف المعنية.",
+    icon: "pi pi-verified",
   },
 ];
 
-const defaultProcess = [
-  {
-    step: 1,
-    title: "الدراسة والاستشارة",
-    description: "تحليل المخططات الهندسية وتحديد المتطلبات الفنية بدقة.",
-  },
-  {
-    step: 2,
-    title: "التخطيط والميزانية",
-    description: "إعداد الجدول الزمني المفصل وتحديد التكلفة الإجمالية بشفافية.",
-  },
-  {
-    step: 3,
-    title: "التنفيذ والإشراف",
-    description: "بدء الأعمال الإنشائية مع إشراف هندسي يومي وتقارير دورية.",
-  },
-  {
-    step: 4,
-    title: "التسليم والضمان",
-    description: "فحص الجودة النهائي وتقديم شهادات الضمان المعتمدة.",
-  },
-];
-
-const defaultTestimonials = [
-  {
-    id: "1",
-    clientName: "م. فهد بن عبدالعزيز العتيبي",
-    role: "الرئيس التنفيذي",
-    company: "شركة الاستثمار العقاري المتقدمة",
-    content:
-      "تعاملنا مع شركة معراج التشييد في مشروع مجمع واحة الأعمال، وكان الالتزام بالمعايير الفنية وسرعة الإنجاز نموذجاً يحتذى به.",
-    rating: 5,
-  },
-  {
-    id: "2",
-    clientName: "أ. سلطان الشمري",
-    role: "مدير المشاريع",
-    company: "مجموعة المطورين المتحدة",
-    content:
-      "دقة التنفيذ والاهتمام بأدق التفاصيل المعمارية والإنشائية في مشروع الفلل السكنية جعلت معراج التشييد شريكنا الاستراتيجي الدائم.",
-    rating: 5,
-  },
-];
+const defaultProcess: HomepageContent["process"] = [];
+const defaultTestimonials: HomepageContent["testimonials"] = [];
 
 const featuredProjects = computed(() => {
   const featured = projects.value.filter((project) => project.featured);

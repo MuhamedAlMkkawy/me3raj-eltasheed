@@ -108,11 +108,17 @@ export interface CompanyInfo {
   phoneSecondary?: string;
   whatsapp: string;
   email: string;
+  website?: string;
   emailSupport?: string;
   workingHours: string;
   mapEmbedUrl: string;
   crNumber: string;
   vatNumber: string;
+  workAreas?: string[];
+  qualityCommitments?: string[];
+  strengths?: string[];
+  organization?: string[];
+  partners?: string[];
   socialLinks: {
     twitter?: string;
     linkedin?: string;
@@ -167,8 +173,8 @@ export interface HomepageContent {
   aboutBadge: string;
   aboutTitle: string;
   aboutDescription: string;
-  aboutYearsExperience: number;
-  aboutCompletedProjects: number;
+  aboutYearsExperience?: number;
+  aboutCompletedProjects?: number;
   aboutImage1?: string;
   aboutImage2?: string;
   stats: StatItem[];

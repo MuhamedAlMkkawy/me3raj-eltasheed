@@ -313,7 +313,7 @@ const others = computed(() =>
 );
 
 const facts = computed(() => [
-  { icon: "pi-check-circle", label: "نوع الخدمة", value: "خدمة معتمدة" },
+  { icon: "pi-check-circle", label: "نوع الخدمة", value: "مجال من مجالات الشركة" },
   {
     icon: "pi-list",
     label: "بنود نطاق العمل",
@@ -321,7 +321,7 @@ const facts = computed(() => [
       ? `${service.value.features.length} بنود`
       : "حسب المشروع",
   },
-  { icon: "pi-shield", label: "المعايير", value: "كود البناء السعودي" },
+  { icon: "pi-shield", label: "المعايير", value: "مواصفات المشاريع والمعايير المعتمدة" },
 ]);
 
 /* ---------- GSAP animations ---------- */

@@ -10,9 +10,11 @@ export interface ContactMailPayload {
   service?: string;
 }
 
-export async function sendContactEmail(payload: ContactMailPayload): Promise<boolean> {
+export async function sendContactEmail(
+  payload: ContactMailPayload,
+  recipient: string,
+): Promise<boolean> {
   const config = useRuntimeConfig();
-  const recipient = config.contactRecipientEmail || 'muhkawy@gmail.com';
   const smtpUser = config.smtpUser;
   const smtpPass = config.smtpPass;
 

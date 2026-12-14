@@ -18,11 +18,15 @@
           </span>
         </div>
 
-        <span class="flex items-center gap-2">
-          <i class="pi pi-verified text-[#2AA9E3]" aria-hidden="true"></i>
-          السجل التجاري:
-          <bdi class="font-bold text-white">{{ crNumber }}</bdi>
-        </span>
+        <a
+          :href="website"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 hover:text-[#7DD0F3]"
+        >
+          <i class="pi pi-globe text-[#2AA9E3]" aria-hidden="true"></i>
+          <span dir="ltr">www.mirajaltasheed.com</span>
+        </a>
       </div>
     </div>
 
@@ -48,7 +52,7 @@
             <span class="font-['Reem_Kufi'] text-xl font-bold leading-none text-[#16232B] transition-colors group-hover:text-[#0B6590] sm:text-2xl">
               معراج التشييد
             </span>
-            <span class="text-[11px] font-medium leading-none text-[#5B6B75]">للمقاولات العامة والتطوير</span>
+            <span class="text-[11px] font-medium leading-none text-[#5B6B75]">للمقاولات العامة</span>
           </span>
         </NuxtLink>
 
@@ -153,10 +157,7 @@
             </a>
           </div>
 
-          <p class="mt-4 text-center text-[11px] leading-6 text-[#A9BDC8]">
-            {{ place }}<br />
-            السجل التجاري: <bdi>{{ crNumber }}</bdi>
-          </p>
+          <p class="mt-4 text-center text-[11px] leading-6 text-[#A9BDC8]">{{ place }}</p>
         </div>
       </div>
     </Transition>
@@ -178,10 +179,10 @@ const isScrolled = ref(false);
 const { getMethod } = useApiMethods();
 const company = ref<CompanyInfo | null>(null);
 
-const phone = computed(() => company.value?.phone || "+966 11 456 7890");
+const phone = computed(() => company.value?.phone || "0563997773");
 const telHref = computed(() => `tel:${phone.value.replace(/[^\d+]/g, "")}`);
-const email = computed(() => company.value?.email || "info@me3raj.sa");
-const crNumber = computed(() => company.value?.crNumber || "1010894562");
+const email = computed(() => company.value?.email || "Info@mirajaltasheed.com");
+const website = computed(() => company.value?.website || "https://www.mirajaltasheed.com");
 const place = computed(
   () => `${company.value?.city || "الرياض"}، ${company.value?.country || "المملكة العربية السعودية"}`,
 );

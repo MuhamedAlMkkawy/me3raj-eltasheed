@@ -13,7 +13,6 @@ export default defineNuxtConfig({
     googlePrivateKey: process.env.GOOGLE_PRIVATE_KEY || "",
     jwtSecret: process.env.JWT_SECRET || "me3raj-tashyeed-secret-key-2026-secure",
     adminInitialPassword: process.env.ADMIN_INITIAL_PASSWORD || "Admin@123456",
-    contactRecipientEmail: process.env.CONTACT_RECIPIENT_EMAIL || "muhkawy@gmail.com",
     smtpHost: process.env.SMTP_HOST || "smtp.gmail.com",
     smtpPort: Number(process.env.SMTP_PORT || 587),
     smtpUser: process.env.SMTP_USER || "",
