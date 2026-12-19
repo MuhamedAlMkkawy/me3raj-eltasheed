@@ -1,24 +1,47 @@
 <template>
   <header dir="rtl" class="site-header sticky top-0 z-50 w-full font-body md:-top-10">
     <!-- Utility bar (scrolls away, the main bar stays) -->
-    <div class="hidden bg-[#16232B] text-[#B7C4CC] md:block">
-      <div class="mx-auto flex h-10 max-w-7xl items-center px-6 text-xs lg:px-8">
+    <div class="hidden border-b border-white/5 bg-[#16232B] md:block">
+      <div class="mx-auto flex h-11 max-w-7xl items-center justify-between text-xs lg:px-4">
+        <!-- Phone: the primary contact, so it gets the strongest treatment -->
         <a
           :href="telHref"
-          class="flex h-full items-center gap-2 pe-6 transition-colors hover:text-[#7DD0F3]"
+          class="group flex h-full items-center gap-2.5 px-6 text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2AA9E3]"
         >
-          <i class="pi pi-phone text-[#2AA9E3]" aria-hidden="true"></i>
-          <span class="font-semibold tabular-nums" dir="ltr">{{ phone }}</span>
+          <span
+            class="flex h-6 w-6 items-center justify-center rounded-sm bg-[#2AA9E3] text-[#16232B] transition-colors duration-200 group-hover:bg-[#7DD0F3]"
+          >
+            <i class="pi pi-phone text-[11px]" aria-hidden="true"></i>
+          </span>
+          <span class="relative py-1 text-[13px] font-bold tracking-wide tabular-nums" dir="ltr">
+            {{ phone }}
+            <span class="util-line" aria-hidden="true"></span>
+          </span>
         </a>
+
+        <span class="h-4 w-px bg-white/15" aria-hidden="true"></span>
+
+        <!-- Email: secondary action -->
         <a
           :href="`mailto:${email}`"
-          class="flex h-full items-center gap-2 border-s border-white/10 px-6 transition-colors hover:text-[#7DD0F3]"
+          class="group flex h-full items-center gap-2.5 px-6 text-[#B7C4CC] transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2AA9E3]"
         >
-          <i class="pi pi-envelope text-[#2AA9E3]" aria-hidden="true"></i>
-          <span>{{ email }}</span>
+          <span
+            class="flex h-6 w-6 items-center justify-center rounded-sm border border-white/15 text-[#2AA9E3] transition-colors duration-200 group-hover:border-[#2AA9E3] group-hover:bg-[#2AA9E3] group-hover:text-[#16232B]"
+          >
+            <i class="pi pi-envelope text-[11px]" aria-hidden="true"></i>
+          </span>
+          <span class="relative py-1" dir="ltr">
+            {{ email }}
+            <span class="util-line" aria-hidden="true"></span>
+          </span>
         </a>
-        <span class="hidden h-full items-center gap-2 border-s border-white/10 ps-6 lg:flex">
-          <i class="pi pi-map-marker text-[#2AA9E3]" aria-hidden="true"></i>
+
+        <!-- <span class="hidden h-4 w-px bg-white/15 lg:block" aria-hidden="true"></span> -->
+
+        <!-- Location: information only, so it stays quiet -->
+        <span class="hidden h-full cursor-default items-center gap-2 px-6 text-[#93A4AE] lg:flex mr-auto">
+          <i class="pi pi-map-marker text-[13px] text-[#2AA9E3]" aria-hidden="true"></i>
           {{ place }}
         </span>
       </div>
@@ -60,9 +83,9 @@
             :key="link.to"
             :to="link.to"
             :data-to="link.to"
-            class="relative flex items-center whitespace-nowrap px-3 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0B6590] xl:px-5 xl:text-sm"
+            class="nav-link relative flex items-center whitespace-nowrap px-3 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0B6590] xl:px-5 xl:text-sm"
             :class="[
-              highlighted === link.to ? 'text-[#16232B]' : 'text-[#5E6D76] hover:text-[#0B6590]',
+              highlighted === link.to ? 'is-active text-[#16232B]' : 'text-[#44525B] hover:text-[#0B6590]',
               !pillReady && highlighted === link.to ? 'border-b-[3px] border-[#2AA9E3]' : '',
             ]"
             :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
@@ -120,7 +143,7 @@
               :key="link.to"
               :to="link.to"
               data-menu-link
-              class="flex items-center justify-between border-b border-white/10 py-4 pe-1 font-heading text-lg font-bold transition-colors"
+              class="group flex items-center justify-between border-b border-white/10 py-4 pe-1 font-heading text-lg font-bold transition-[color,padding] duration-300 hover:ps-3"
               :class="
                 isCurrentRoute(link.to)
                   ? 'border-s-[3px] border-s-[#2AA9E3] ps-4 text-[#2AA9E3]'
@@ -130,7 +153,7 @@
               @click="isMobileMenuOpen = false"
             >
               {{ link.labelAr }}
-              <i class="pi pi-angle-left text-sm opacity-60" aria-hidden="true"></i>
+              <i class="pi pi-angle-left text-sm opacity-60 transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:opacity-100" aria-hidden="true"></i>
             </NuxtLink>
           </nav>
 
@@ -223,7 +246,7 @@ const movePill = (animate = true) => {
     x: link.offsetLeft,
     y: link.offsetTop + link.offsetHeight - 3, // sits on the bar's bottom edge
     width: link.offsetWidth,
-    duration: animate && !wasHidden && !reducedMotion() ? 0.45 : 0,
+    duration: animate && !wasHidden && !reducedMotion() ? 0.5 : 0,
     ease: "power3.out",
     overwrite: true,
   });
@@ -287,6 +310,52 @@ onMounted(async () => {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Utility bar: underline draws in from the start side on hover */
+.util-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: #2aa9e3;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a:hover > .relative > .util-line,
+a:focus-visible > .relative > .util-line {
+  transform: scaleX(1);
+}
+
+/* Main nav: a thin underline draws in on hover; the active page uses the GSAP marker */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  background: #2aa9e3;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1280px) {
+  .nav-link::after {
+    inset-inline: 1.25rem;
+  }
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-active::after {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-header *,
   .site-header *::before,
@@ -295,4 +364,4 @@ onMounted(async () => {
     animation-duration: 0.01ms !important;
   }
 }
-</style>
+</style>  
