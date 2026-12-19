@@ -1,105 +1,100 @@
 <template>
-  <header dir="rtl" class="site-header sticky top-0 z-50 w-full font-['IBM_Plex_Sans_Arabic'] md:-top-10">
+  <header dir="rtl" class="site-header sticky top-0 z-50 w-full font-body md:-top-10">
     <!-- Utility bar (scrolls away, the main bar stays) -->
-    <div class="hidden bg-[#16232B] text-[#C3D3DC] md:block">
-      <div class="mx-auto flex h-10 max-w-7xl items-center justify-between gap-4 px-6 text-xs lg:px-8">
-        <div class="flex items-center gap-6">
-          <a :href="telHref" class="flex items-center gap-2 transition-colors hover:text-[#7DD0F3]">
-            <i class="pi pi-phone text-[#2AA9E3]" aria-hidden="true"></i>
-            <span class="font-semibold" dir="ltr">{{ phone }}</span>
-          </a>
-          <a :href="`mailto:${email}`" class="flex items-center gap-2 transition-colors hover:text-[#7DD0F3]">
-            <i class="pi pi-envelope text-[#2AA9E3]" aria-hidden="true"></i>
-            <span>{{ email }}</span>
-          </a>
-          <span class="hidden items-center gap-2 lg:flex">
-            <i class="pi pi-map-marker text-[#2AA9E3]" aria-hidden="true"></i>
-            {{ place }}
-          </span>
-        </div>
-
+    <div class="hidden bg-[#16232B] text-[#B7C4CC] md:block">
+      <div class="mx-auto flex h-10 max-w-7xl items-center px-6 text-xs lg:px-8">
         <a
-          :href="website"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-2 hover:text-[#7DD0F3]"
+          :href="telHref"
+          class="flex h-full items-center gap-2 pe-6 transition-colors hover:text-[#7DD0F3]"
         >
-          <i class="pi pi-globe text-[#2AA9E3]" aria-hidden="true"></i>
-          <span dir="ltr">www.mirajaltasheed.com</span>
+          <i class="pi pi-phone text-[#2AA9E3]" aria-hidden="true"></i>
+          <span class="font-semibold tabular-nums" dir="ltr">{{ phone }}</span>
         </a>
+        <a
+          :href="`mailto:${email}`"
+          class="flex h-full items-center gap-2 border-s border-white/10 px-6 transition-colors hover:text-[#7DD0F3]"
+        >
+          <i class="pi pi-envelope text-[#2AA9E3]" aria-hidden="true"></i>
+          <span>{{ email }}</span>
+        </a>
+        <span class="hidden h-full items-center gap-2 border-s border-white/10 ps-6 lg:flex">
+          <i class="pi pi-map-marker text-[#2AA9E3]" aria-hidden="true"></i>
+          {{ place }}
+        </span>
       </div>
     </div>
 
     <!-- Main bar -->
     <div
-      class="relative border-b border-[#DDE5EA] bg-[#eeeeee] backdrop-blur-xl transition-shadow duration-300"
-      :class="isScrolled ? 'shadow-[0_14px_34px_-20px_rgba(22,35,43,0.45)]' : ''"
+      class="relative border-b border-[#D9DFE3] bg-white transition-shadow duration-300"
+      :class="isScrolled ? 'shadow-[0_10px_30px_-18px_rgba(16,26,32,0.5)]' : ''"
     >
-      <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto flex h-20 max-w-7xl items-stretch justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <!-- Brand -->
         <NuxtLink
           to="/"
-          class="group flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2AA9E3]"
+          class="group flex shrink-0 items-center gap-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6590]"
           aria-label="الصفحة الرئيسية"
         >
-          <span class="relative flex h-14 w-14 items-center justify-center">
-            <span class="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-5 group-hover:w-5"></span>
-            <span class="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-[#2AA9E3] transition-all duration-300 group-hover:h-5 group-hover:w-5"></span>
-            <img src="@/assets/images/logo.gif" alt="شركة معراج التشييد للمقاولات العامة" class="h-12 w-12 object-cover" />
-          </span>
-
-          <span class="flex flex-col gap-1.5">
-            <span class="font-['Reem_Kufi'] text-xl font-bold leading-none text-[#16232B] transition-colors group-hover:text-[#0B6590] sm:text-2xl">
+          <img
+            src="@/assets/images/logo.gif"
+            alt="شركة معراج التشييد للمقاولات العامة"
+            class="h-12 w-12 border border-[#D9DFE3] bg-white object-cover p-0.5"
+          />
+          <span class="flex flex-col gap-1.5 border-s-[3px] border-[#2AA9E3] ps-3.5">
+            <span class="font-heading text-xl font-extrabold leading-none text-[#16232B] sm:text-2xl">
               معراج التشييد
             </span>
-            <span class="text-[11px] font-medium leading-none text-[#5B6B75]">للمقاولات العامة</span>
+            <span class="text-[11px] font-medium leading-none text-[#5E6D76]">للمقاولات العامة</span>
           </span>
         </NuxtLink>
 
         <!-- Desktop links -->
         <nav
           ref="navRef"
-          class="relative hidden items-center gap-1 rounded-full bg-[#F3F6F8] p-1.5 lg:flex"
+          class="relative hidden items-stretch gap-1 lg:flex"
           aria-label="القائمة الرئيسية"
         >
-          <!-- Sliding pill, positioned by GSAP -->
-          <span
-            ref="pillRef"
-            class="pointer-events-none invisible absolute left-0 top-0 rounded-full bg-[#16232B] shadow-md"
-            aria-hidden="true"
-          ></span>
-
           <NuxtLink
             v-for="link in PUBLIC_NAV_LINKS"
             :key="link.to"
             :to="link.to"
             :data-to="link.to"
-            class="relative z-10 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2AA9E3] xl:px-5 xl:text-sm"
+            class="relative flex items-center whitespace-nowrap px-3 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0B6590] xl:px-5 xl:text-sm"
             :class="[
-              highlighted === link.to ? 'text-white' : 'text-[#44525B] hover:text-[#0B6590]',
-              !pillReady && highlighted === link.to ? 'bg-[#16232B]' : '',
+              highlighted === link.to ? 'text-[#16232B]' : 'text-[#5E6D76] hover:text-[#0B6590]',
+              !pillReady && highlighted === link.to ? 'border-b-[3px] border-[#2AA9E3]' : '',
             ]"
             :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
           >
             {{ link.labelAr }}
           </NuxtLink>
+
+          <!-- Sliding marker, positioned by GSAP -->
+          <span
+            ref="pillRef"
+            class="pointer-events-none invisible absolute left-0 top-0 h-[3px] bg-[#2AA9E3]"
+            aria-hidden="true"
+          ></span>
         </nav>
 
         <!-- Actions -->
         <div class="flex shrink-0 items-center gap-2">
           <NuxtLink
             to="/contact"
-            class="group hidden items-center gap-3 rounded-full bg-[#2AA9E3] py-1.5 pl-1.5 pr-5 text-[13px] font-bold text-[#16232B] transition-all duration-300 hover:bg-[#7DD0F3] hover:shadow-[0_10px_22px_-8px_rgba(42,169,227,0.7)] sm:inline-flex"
+            class="group hidden items-center gap-3 rounded-sm bg-[#2AA9E3] py-2.5 pe-2.5 ps-5 text-[13px] font-extrabold text-[#16232B] transition-colors duration-200 hover:bg-[#16232B] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6590] sm:inline-flex"
           >
             طلب عرض سعر
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#16232B] text-white">
-              <i class="pi pi-arrow-left text-[11px] transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden="true"></i>
+            <span
+              class="flex h-7 w-7 items-center justify-center rounded-sm bg-[#16232B] text-white transition-colors duration-200 group-hover:bg-[#2AA9E3] group-hover:text-[#16232B]"
+            >
+              <i class="pi pi-arrow-left text-[11px]" aria-hidden="true"></i>
             </span>
           </NuxtLink>
 
           <button
             type="button"
-            class="flex h-11 w-11 items-center justify-center rounded-full bg-[#16232B] text-white transition-colors hover:bg-[#0B6590] lg:hidden"
+            class="flex h-11 w-11 items-center justify-center rounded-sm border border-[#D9DFE3] text-[#16232B] transition-colors hover:border-[#16232B] hover:bg-[#16232B] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6590] lg:hidden"
             :aria-expanded="isMobileMenuOpen"
             aria-controls="mobile-menu"
             :aria-label="isMobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'"
@@ -109,8 +104,6 @@
           </button>
         </div>
       </div>
-
-      <span class="absolute inset-x-0 -bottom-px h-0.5 bg-gradient-to-l from-[#0B6590] via-[#2AA9E3] to-transparent"></span>
     </div>
 
     <!-- Mobile menu -->
@@ -118,46 +111,50 @@
       <div
         v-if="isMobileMenuOpen"
         id="mobile-menu"
-        class="absolute inset-x-0 top-full max-h-[calc(100dvh-7.5rem)] overflow-y-auto bg-[#16232B] text-white shadow-2xl lg:hidden"
+        class="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto bg-[#16232B] text-white shadow-2xl lg:hidden"
       >
-        <div class="mx-auto max-w-7xl px-4 pb-6 pt-3 sm:px-6">
+        <div class="mx-auto max-w-7xl px-4 pb-6 pt-2 sm:px-6">
           <nav aria-label="قائمة الهاتف">
             <NuxtLink
               v-for="link in PUBLIC_NAV_LINKS"
               :key="link.to"
               :to="link.to"
               data-menu-link
-              class="flex items-center justify-between border-b border-white/10 py-4 font-['Reem_Kufi'] text-lg font-bold transition-colors"
-              :class="isCurrentRoute(link.to) ? 'text-[#2AA9E3]' : 'text-white hover:text-[#7DD0F3]'"
+              class="flex items-center justify-between border-b border-white/10 py-4 pe-1 font-heading text-lg font-bold transition-colors"
+              :class="
+                isCurrentRoute(link.to)
+                  ? 'border-s-[3px] border-s-[#2AA9E3] ps-4 text-[#2AA9E3]'
+                  : 'text-white hover:text-[#7DD0F3]'
+              "
               :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
               @click="isMobileMenuOpen = false"
             >
               {{ link.labelAr }}
-              <i class="pi pi-arrow-left text-xs" aria-hidden="true"></i>
+              <i class="pi pi-angle-left text-sm opacity-60" aria-hidden="true"></i>
             </NuxtLink>
           </nav>
 
           <NuxtLink
             to="/contact"
-            class="mt-5 flex items-center justify-center gap-3 rounded-full bg-[#2AA9E3] py-3.5 text-sm font-bold text-[#16232B]"
+            class="mt-5 flex items-center justify-center gap-3 rounded-sm bg-[#2AA9E3] py-3.5 text-sm font-extrabold text-[#16232B]"
             @click="isMobileMenuOpen = false"
           >
             طلب عرض سعر هندسي
             <i class="pi pi-send text-xs" aria-hidden="true"></i>
           </NuxtLink>
 
-          <div class="mt-5 grid grid-cols-2 gap-2.5 text-xs">
-            <a :href="telHref" class="flex flex-col items-center gap-2 rounded-xl bg-white/5 p-4">
+          <div class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-white/10 text-xs">
+            <a :href="telHref" class="flex flex-col items-center gap-2 bg-[#1C2E38] p-4">
               <i class="pi pi-phone text-base text-[#2AA9E3]" aria-hidden="true"></i>
-              <span dir="ltr">{{ phone }}</span>
+              <span dir="ltr" class="tabular-nums">{{ phone }}</span>
             </a>
-            <a :href="`mailto:${email}`" class="flex min-w-0 flex-col items-center gap-2 rounded-xl bg-white/5 p-4">
+            <a :href="`mailto:${email}`" class="flex min-w-0 flex-col items-center gap-2 bg-[#1C2E38] p-4">
               <i class="pi pi-envelope text-base text-[#2AA9E3]" aria-hidden="true"></i>
               <span class="max-w-full truncate">{{ email }}</span>
             </a>
           </div>
 
-          <p class="mt-4 text-center text-[11px] leading-6 text-[#A9BDC8]">{{ place }}</p>
+          <p class="mt-4 text-center text-[11px] leading-6 text-[#93A4AE]">{{ place }}</p>
         </div>
       </div>
     </Transition>
@@ -193,13 +190,13 @@ const isCurrentRoute = (path: string) => {
   return current === path || current.startsWith(`${path}/`);
 };
 
-/* ---------- GSAP: sliding pill between links ---------- */
+/* ---------- GSAP: sliding marker under the active link ---------- */
 
 const navRef = ref<HTMLElement | null>(null);
 const pillRef = ref<HTMLElement | null>(null);
 const pillReady = ref(false);
 
-// the pill moves only when the route changes
+// the marker moves only when the route changes
 const highlighted = computed(
   () => PUBLIC_NAV_LINKS.find((l) => isCurrentRoute(l.to))?.to ?? null,
 );
@@ -224,9 +221,8 @@ const movePill = (animate = true) => {
   const wasHidden = gsap.getProperty(pill, "opacity") === 0;
   gsap.to(pill, {
     x: link.offsetLeft,
-    y: link.offsetTop,
+    y: link.offsetTop + link.offsetHeight - 3, // sits on the bar's bottom edge
     width: link.offsetWidth,
-    height: link.offsetHeight,
     duration: animate && !wasHidden && !reducedMotion() ? 0.45 : 0,
     ease: "power3.out",
     overwrite: true,
@@ -287,8 +283,6 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap');
-
 .site-header {
   -webkit-font-smoothing: antialiased;
 }

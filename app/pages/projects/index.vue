@@ -1,6 +1,6 @@
 
 <template>
-  <main ref="root" dir="rtl" class="projects-page relative w-full font-['IBM_Plex_Sans_Arabic'] text-[#14202A]">
+  <main ref="root" dir="rtl" class="projects-page relative w-full font-body text-[#14202A]">
 
     <!-- HERO: FULL WIDTH -->
     <section class="hero-section relative isolate w-full overflow-hidden">
@@ -21,7 +21,7 @@
               معراج التشييد للمقاولات العامة
             </span>
 
-            <h1 data-hero class="mt-7 font-['Reem_Kufi'] text-4xl font-bold leading-[1.6] text-white sm:text-5xl xl:text-6xl">
+            <h1 data-hero class="mt-7 font-heading text-4xl font-bold leading-[1.6] text-white sm:text-5xl xl:text-6xl">
               مبانٍ نفخر بها،
               <span class="mt-2 block text-[#2AA9E3]">
                 وأعمال تتحدث عنا
@@ -62,11 +62,17 @@
           </div>
 
           <!-- Architectural drawing -->
-          <div class="hero-visual hidden lg:flex">
+          <div class="hero-visual relative isolate hidden overflow-hidden border border-[#2AA9E3]/25 lg:flex">
+            <img
+              :src="demoProjectImage('riyadh-commercial-tower')"
+              alt=""
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full object-cover opacity-30"
+            />
             <svg
               data-draw
               viewBox="0 0 500 380"
-              class="w-full"
+              class="relative z-10 w-full"
               fill="none"
               stroke="#2AA9E3"
               stroke-width="1.2"
@@ -91,7 +97,7 @@
             class="stat-card"
           >
             <span class="stat-index">0{{ index + 1 }}</span>
-            <dd class="font-['Reem_Kufi'] text-3xl font-bold text-white sm:text-4xl">
+            <dd class="font-heading text-3xl font-bold text-white sm:text-4xl">
               <bdi>{{ loading ? "—" : stat.value }}</bdi>
             </dd>
             <dt>{{ stat.label }}</dt>
@@ -114,7 +120,7 @@
               <span></span>
               سجل إنجازاتنا
             </span>
-            <h2 class="mt-4 font-['Reem_Kufi'] text-3xl font-bold sm:text-4xl">
+            <h2 class="mt-4 font-heading text-3xl font-bold sm:text-4xl">
               مشاريعنا وأعمالنا
             </h2>
             <p class="mt-3 max-w-2xl text-sm leading-8 text-[#71808A]">
@@ -334,6 +340,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
+import { demoProjectImage } from "~/utils/demoImages";
 
 definePageMeta({ key: (r) => r.fullPath });
 
@@ -342,7 +349,7 @@ const { onImgError } = useImageFallback();
 useGsapAnimations();
 
 const ALL = "__all__";
-const FALLBACK_IMAGE = "/logo.png";
+const FALLBACK_IMAGE = demoProjectImage("");
 
 interface Spec {
   label: string;
@@ -410,7 +417,10 @@ const normalize = (p: any): ProjectCard => {
       p.descriptionAr ||
       p.fullDescription ||
       "",
-    image: p.coverImage || (Array.isArray(p.images) ? p.images[0] : "") || "",
+    image:
+      p.coverImage ||
+      (Array.isArray(p.images) ? p.images[0] : "") ||
+      demoProjectImage(String(p.slug || p.id), p.category),
     completed: p.status === "completed",
     featured: !!p.featured,
     order: Number(p.order ?? 0),
@@ -937,7 +947,7 @@ onUnmounted(() => ctx?.revert());
 .featured-content h2 {
   margin-top: 15px;
   color: #14202a;
-  font-family: 'Reem Kufi', sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: clamp(25px, 3vw, 36px);
   font-weight: 800;
   line-height: 1.6;
@@ -1146,7 +1156,7 @@ onUnmounted(() => ctx?.revert());
 .project-card-content h3 {
   margin-top: 12px;
   color: #14202a;
-  font-family: 'Reem Kufi', sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 19px;
   font-weight: 800;
   line-height: 1.7;
@@ -1231,7 +1241,7 @@ onUnmounted(() => ctx?.revert());
 }
 
 .empty-state h2 {
-  font-family: 'Reem Kufi', sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 21px;
   font-weight: 800;
 }

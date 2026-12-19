@@ -76,7 +76,7 @@
       "icon": "pi pi-compass",
       "shortDescription": "تنفيذ أعمال الحفر والردم والطرق وشبكات المياه والصرف وتصريف مياه الأمطار.",
       "fullDescription": "تشمل أعمال البنية التحتية الحفر والردم والإحلال والدمك، وشبكات مياه الشرب والري ومكافحة الحريق، وشبكات الصرف الصحي وتصريف مياه الأمطار، وإنشاء غرف التفتيش والمناهل، وخطوط أنابيب HDPE وUPVC وGRP والحديد الدكتايل، وأعمال الطرق والبلدورات والإنترلوك، وأنظمة الحماية الخرسانية، والاختبارات والتشغيل والتسليم النهائي.",
-      "coverImage": "",
+      "coverImage": "/images/projects/infrastructure/infrastructure-01.jpeg",
       "features": [
         "الحفر والردم والإحلال والدمك",
         "شبكات مياه الشرب والري ومكافحة الحريق",
@@ -114,7 +114,7 @@
       "icon": "pi pi-box",
       "shortDescription": "تصميم وتصنيع وتركيب الهياكل المعدنية والمستودعات والهناجر وأنظمة الأسقف.",
       "fullDescription": "تشمل أعمال المنشآت المعدنية التصميم والتصنيع والتركيب، والمستودعات والهناجر والمباني المعدنية، والهياكل والمنصات والسلالم، والجلفنة والدهانات الصناعية، وأنظمة ألواح الساندوتش بانل والأسقف، والمظلات والأعمال المعدنية، واللحام والربط بالمسامير عالية المقاومة، والاختبارات والتسليم النهائي.",
-      "coverImage": "",
+      "coverImage": "/images/projects/steel-structure/steel-structure-01.jpeg",
       "features": [
         "تصميم وتصنيع وتركيب المنشآت المعدنية",
         "المستودعات والهناجر والمباني المعدنية",
@@ -133,7 +133,7 @@
       "icon": "pi pi-bolt",
       "shortDescription": "تنفيذ أنظمة الكهرباء والتكييف ومكافحة الحريق والسباكة والمعدات والأنظمة منخفضة التيار.",
       "fullDescription": "تشمل أعمال الميكانيكا والكهرباء والسباكة الأعمال الكهربائية، وأنظمة التكييف والتهوية، ومكافحة الحريق وإنذار الحريق، والسباكة والصرف، وأنظمة الضخ والمعدات الميكانيكية، وأنظمة التيار الخفيف مثل كاميرات المراقبة والتحكم بالدخول وإدارة المباني. وتتضمن الأعمال الكهربائية إنارة الشوارع، وأعمال الجهد المتوسط، وكابلات القوى الأرضية والهوائية، والمحولات والمحطات، ولوحات الجهد المنخفض والمغذيات والتأريض، والاتصالات والألياف الضوئية والبيانات، والاختبارات والتشغيل والتوصيل.",
-      "coverImage": "",
+      "coverImage": "/images/projects/mep-works/mep-works-01.jpeg",
       "features": [
         "الأعمال الكهربائية والجهد المتوسط والمنخفض",
         "التكييف والتهوية",
@@ -179,9 +179,32 @@
       "duration": "",
       "description": "تنفيذ الأعمال الكهروميكانيكية لمستودع رقم 44 في الخرج.",
       "fullDescription": "أعمال كهروميكانيكية لمستودع رقم 44 في الخرج. المالك: الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن). المقاول الرئيسي: شركة حمزة الديري.",
-      "coverImage": "",
-      "images": [],
-      "features": ["أعمال كهروميكانيكية"],
+      "coverImage": "/images/projects/mep-works/mep-works-01.jpeg",
+      "images": [
+        "/images/projects/mep-works/mep-works-01.jpeg",
+        "/images/projects/mep-works/mep-works-02.jpeg",
+        "/images/projects/mep-works/mep-works-03.jpeg",
+        "/images/projects/mep-works/mep-works-04.jpeg",
+        "/images/projects/mep-works/mep-works-05.jpeg",
+        "/images/projects/mep-works/mep-works-06.jpeg",
+        "/images/projects/mep-works/mep-works-07.jpeg",
+        "/images/projects/mep-works/mep-works-08.jpeg",
+        "/images/projects/mep-works/mep-works-09.jpeg",
+        "/images/projects/mep-works/mep-works-10.jpeg",
+        "/images/projects/mep-works/mep-works-11.jpeg",
+        "/images/projects/mep-works/mep-works-12.jpeg",
+        "/images/projects/mep-works/mep-works-13.jpeg",
+        "/images/projects/mep-works/mep-works-14.jpeg",
+        "/images/projects/mep-works/mep-works-15.jpeg",
+        "/images/projects/mep-works/mep-works-16.jpeg",
+        "/images/projects/mep-works/mep-works-17.jpeg",
+        "/images/projects/mep-works/mep-works-18.jpeg",
+        "/images/projects/mep-works/mep-works-19.jpeg",
+        "/images/projects/mep-works/mep-works-20.jpeg"
+      ],
+      "features": [
+        "أعمال كهروميكانيكية"
+      ],
       "status": "completed",
       "featured": false,
       "order": 1
@@ -199,9 +222,32 @@
       "duration": "",
       "description": "تنفيذ الأعمال الكهروميكانيكية لمستودع في الحائر.",
       "fullDescription": "أعمال كهروميكانيكية لمستودع في الحائر. المالك: الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن). المقاول الرئيسي: شركة الباسل - أساس.",
-      "coverImage": "",
-      "images": [],
-      "features": ["أعمال كهروميكانيكية"],
+      "coverImage": "/images/projects/mep-works/mep-works-21.jpeg",
+      "images": [
+        "/images/projects/mep-works/mep-works-21.jpeg",
+        "/images/projects/mep-works/mep-works-22.jpeg",
+        "/images/projects/mep-works/mep-works-23.jpeg",
+        "/images/projects/mep-works/mep-works-24.jpeg",
+        "/images/projects/mep-works/mep-works-25.jpeg",
+        "/images/projects/mep-works/mep-works-26.jpeg",
+        "/images/projects/mep-works/mep-works-27.jpeg",
+        "/images/projects/mep-works/mep-works-28.jpeg",
+        "/images/projects/mep-works/mep-works-29.jpeg",
+        "/images/projects/mep-works/mep-works-30.jpeg",
+        "/images/projects/mep-works/mep-works-31.jpeg",
+        "/images/projects/mep-works/mep-works-32.jpeg",
+        "/images/projects/mep-works/mep-works-33.jpeg",
+        "/images/projects/mep-works/mep-works-34.jpeg",
+        "/images/projects/mep-works/mep-works-35.jpeg",
+        "/images/projects/mep-works/mep-works-36.jpeg",
+        "/images/projects/mep-works/mep-works-37.jpeg",
+        "/images/projects/mep-works/mep-works-38.jpeg",
+        "/images/projects/mep-works/mep-works-39.jpeg",
+        "/images/projects/mep-works/mep-works-40.jpeg"
+      ],
+      "features": [
+        "أعمال كهروميكانيكية"
+      ],
       "status": "completed",
       "featured": false,
       "order": 2
@@ -219,9 +265,28 @@
       "duration": "",
       "description": "تنفيذ شبكات المياه والصرف والري ومكافحة الحريق في مستودع بالحائر.",
       "fullDescription": "أعمال شبكات المياه والصرف والري والحريق بمستودع في الحائر. المالك: الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن). المقاول الرئيسي: شركة الباسل - أساس.",
-      "coverImage": "",
-      "images": [],
-      "features": ["شبكات المياه", "الصرف والري", "مكافحة الحريق"],
+      "coverImage": "/images/projects/infrastructure/infrastructure-01.jpeg",
+      "images": [
+        "/images/projects/infrastructure/infrastructure-01.jpeg",
+        "/images/projects/infrastructure/infrastructure-02.jpeg",
+        "/images/projects/infrastructure/infrastructure-03.jpeg",
+        "/images/projects/infrastructure/infrastructure-04.jpeg",
+        "/images/projects/infrastructure/infrastructure-05.jpeg",
+        "/images/projects/infrastructure/infrastructure-06.jpeg",
+        "/images/projects/infrastructure/infrastructure-07.jpeg",
+        "/images/projects/infrastructure/infrastructure-08.jpeg",
+        "/images/projects/infrastructure/infrastructure-09.jpeg",
+        "/images/projects/infrastructure/infrastructure-10.jpeg",
+        "/images/projects/infrastructure/infrastructure-11.jpeg",
+        "/images/projects/infrastructure/infrastructure-12.jpeg",
+        "/images/projects/infrastructure/infrastructure-13.jpeg",
+        "/images/projects/infrastructure/infrastructure-14.jpeg"
+      ],
+      "features": [
+        "شبكات المياه",
+        "الصرف والري",
+        "مكافحة الحريق"
+      ],
       "status": "completed",
       "featured": false,
       "order": 3
@@ -239,9 +304,44 @@
       "duration": "",
       "description": "تنفيذ أعمال الطرق والهاردسكيب في مستودع بالحائر.",
       "fullDescription": "أعمال الطرق والهاردسكيب بمستودع في الحائر. المالك: الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن). المقاول الرئيسي: شركة الباسل - أساس.",
-      "coverImage": "",
-      "images": [],
-      "features": ["أعمال الطرق", "الهاردسكيب"],
+      "coverImage": "/images/projects/roads-asphalt/roads-asphalt-01.jpeg",
+      "images": [
+        "/images/projects/roads-asphalt/roads-asphalt-01.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-02.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-03.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-04.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-05.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-06.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-07.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-08.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-09.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-10.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-11.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-12.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-13.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-14.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-15.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-16.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-17.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-18.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-19.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-20.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-21.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-22.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-23.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-24.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-25.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-26.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-27.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-28.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-29.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-30.jpeg",
+        "/images/projects/roads-asphalt/roads-asphalt-31.jpeg"
+      ],
+      "features": [
+        "أعمال الطرق",
+        "الهاردسكيب"
+      ],
       "status": "completed",
       "featured": false,
       "order": 4
@@ -345,7 +445,11 @@
         "/images/projects/al-manakh-residential-buildings/al-manakh-82.jpeg",
         "/images/projects/al-manakh-residential-buildings/al-manakh-83.jpeg"
       ],
-      "features": ["أعمال خرسانية", "8 عمارات سكنية", "إجمالي المسطحات 18,000 م²"],
+      "features": [
+        "أعمال خرسانية",
+        "8 عمارات سكنية",
+        "إجمالي المسطحات 18,000 م²"
+      ],
       "status": "completed",
       "featured": false,
       "order": 5
@@ -363,9 +467,32 @@
       "duration": "",
       "description": "تنفيذ الأعمال الكهروميكانيكية بأبراج الأفينوز في الرياض.",
       "fullDescription": "أعمال كهروميكانيكية بأبراج الأفينوز في الرياض. المالك: TMG. المقاول الرئيسي: مجموعة الملا.",
-      "coverImage": "",
-      "images": [],
-      "features": ["أعمال كهروميكانيكية"],
+      "coverImage": "/images/projects/mep-works/mep-works-41.jpeg",
+      "images": [
+        "/images/projects/mep-works/mep-works-41.jpeg",
+        "/images/projects/mep-works/mep-works-42.jpeg",
+        "/images/projects/mep-works/mep-works-43.jpeg",
+        "/images/projects/mep-works/mep-works-44.jpeg",
+        "/images/projects/mep-works/mep-works-45.jpeg",
+        "/images/projects/mep-works/mep-works-46.jpeg",
+        "/images/projects/mep-works/mep-works-47.jpeg",
+        "/images/projects/mep-works/mep-works-48.jpeg",
+        "/images/projects/mep-works/mep-works-49.jpeg",
+        "/images/projects/mep-works/mep-works-50.jpeg",
+        "/images/projects/mep-works/mep-works-51.jpeg",
+        "/images/projects/mep-works/mep-works-52.jpeg",
+        "/images/projects/mep-works/mep-works-53.jpeg",
+        "/images/projects/mep-works/mep-works-54.jpeg",
+        "/images/projects/mep-works/mep-works-55.jpeg",
+        "/images/projects/mep-works/mep-works-56.jpeg",
+        "/images/projects/mep-works/mep-works-57.jpeg",
+        "/images/projects/mep-works/mep-works-58.jpeg",
+        "/images/projects/mep-works/mep-works-59.jpeg",
+        "/images/projects/mep-works/mep-works-60.jpeg"
+      ],
+      "features": [
+        "أعمال كهروميكانيكية"
+      ],
       "status": "completed",
       "featured": false,
       "order": 6
@@ -439,7 +566,11 @@
         "/images/projects/jeddah-schools/school-complex-52.jpeg",
         "/images/projects/jeddah-schools/school-complex-53.jpeg"
       ],
-      "features": ["أعمال خرسانية", "مجمع مدرستين", "إجمالي المسطحات 35,000 م²"],
+      "features": [
+        "أعمال خرسانية",
+        "مجمع مدرستين",
+        "إجمالي المسطحات 35,000 م²"
+      ],
       "status": "in_progress",
       "featured": true,
       "order": 7
@@ -457,9 +588,34 @@
       "duration": "",
       "description": "أعمال التشطيبات والأعمال الكهروميكانيكية لعدد 15 عمارة سكنية.",
       "fullDescription": "أعمال تشطيبات وأعمال كهروميكانيكية لعدد 15 عمارة سكنية في الرياض. المالك: مجموعة روشن (ROSHN). المقاول الرئيسي: شركة إعمار السعودية.",
-      "coverImage": "",
-      "images": [],
-      "features": ["أعمال التشطيبات", "الأعمال الكهروميكانيكية", "15 عمارة سكنية"],
+      "coverImage": "/images/projects/mep-works/mep-works-61.jpeg",
+      "images": [
+        "/images/projects/mep-works/mep-works-61.jpeg",
+        "/images/projects/mep-works/mep-works-62.jpeg",
+        "/images/projects/mep-works/mep-works-63.jpeg",
+        "/images/projects/mep-works/mep-works-64.jpeg",
+        "/images/projects/mep-works/mep-works-65.jpeg",
+        "/images/projects/mep-works/mep-works-66.jpeg",
+        "/images/projects/mep-works/mep-works-67.jpeg",
+        "/images/projects/mep-works/mep-works-68.jpeg",
+        "/images/projects/mep-works/mep-works-69.jpeg",
+        "/images/projects/mep-works/mep-works-70.jpeg",
+        "/images/projects/mep-works/mep-works-71.jpeg",
+        "/images/projects/mep-works/mep-works-72.jpeg",
+        "/images/projects/mep-works/mep-works-73.jpeg",
+        "/images/projects/mep-works/mep-works-74.jpeg",
+        "/images/projects/mep-works/mep-works-75.jpeg",
+        "/images/projects/mep-works/mep-works-76.jpeg",
+        "/images/projects/mep-works/mep-works-77.jpeg",
+        "/images/projects/mep-works/mep-works-78.jpeg",
+        "/images/projects/mep-works/mep-works-79.jpeg",
+        "/images/projects/mep-works/mep-works-80.jpeg"
+      ],
+      "features": [
+        "أعمال التشطيبات",
+        "الأعمال الكهروميكانيكية",
+        "15 عمارة سكنية"
+      ],
       "status": "in_progress",
       "featured": true,
       "order": 8
@@ -477,9 +633,34 @@
       "duration": "",
       "description": "أعمال التشطيبات والأعمال الكهروميكانيكية لعدد 8 عمارات سكنية.",
       "fullDescription": "أعمال تشطيبات وأعمال كهروميكانيكية لعدد 8 عمارات سكنية في الرياض. المالك: TMG. المقاول الرئيسي: شركة الإسكندرية للإنشاءات.",
-      "coverImage": "",
-      "images": [],
-      "features": ["أعمال التشطيبات", "الأعمال الكهروميكانيكية", "8 عمارات سكنية"],
+      "coverImage": "/images/projects/mep-works/mep-works-81.jpeg",
+      "images": [
+        "/images/projects/mep-works/mep-works-81.jpeg",
+        "/images/projects/mep-works/mep-works-82.jpeg",
+        "/images/projects/mep-works/mep-works-83.jpeg",
+        "/images/projects/mep-works/mep-works-84.jpeg",
+        "/images/projects/mep-works/mep-works-85.jpeg",
+        "/images/projects/mep-works/mep-works-86.jpeg",
+        "/images/projects/mep-works/mep-works-87.jpeg",
+        "/images/projects/mep-works/mep-works-88.jpeg",
+        "/images/projects/mep-works/mep-works-89.jpeg",
+        "/images/projects/mep-works/mep-works-90.jpeg",
+        "/images/projects/mep-works/mep-works-91.jpeg",
+        "/images/projects/mep-works/mep-works-92.jpeg",
+        "/images/projects/mep-works/mep-works-93.jpeg",
+        "/images/projects/mep-works/mep-works-94.jpeg",
+        "/images/projects/mep-works/mep-works-95.jpeg",
+        "/images/projects/mep-works/mep-works-96.jpeg",
+        "/images/projects/mep-works/mep-works-97.jpeg",
+        "/images/projects/mep-works/mep-works-98.jpeg",
+        "/images/projects/mep-works/mep-works-99.jpeg",
+        "/images/projects/mep-works/mep-works-100.jpeg"
+      ],
+      "features": [
+        "أعمال التشطيبات",
+        "الأعمال الكهروميكانيكية",
+        "8 عمارات سكنية"
+      ],
       "status": "in_progress",
       "featured": true,
       "order": 9
@@ -499,7 +680,11 @@
       "fullDescription": "إنشاء 10 فلل سكنية خاصة في الرياض بأعمال خرسانية وتشطيب متكامل. المالك: الشركة الوطنية للإسكان (NHC). المقاول الرئيسي: أنساب.",
       "coverImage": "",
       "images": [],
-      "features": ["10 فلل سكنية", "أعمال خرسانية", "تشطيب متكامل"],
+      "features": [
+        "10 فلل سكنية",
+        "أعمال خرسانية",
+        "تشطيب متكامل"
+      ],
       "status": "completed",
       "featured": false,
       "order": 10
@@ -519,7 +704,10 @@
       "fullDescription": "أعمال خرسانية لخزان مياه بسعة 20 ألف متر مكعب. المالك: المشاريع الأولى. المقاول الرئيسي: أنساب.",
       "coverImage": "",
       "images": [],
-      "features": ["أعمال خرسانية", "سعة 20,000 م³"],
+      "features": [
+        "أعمال خرسانية",
+        "سعة 20,000 م³"
+      ],
       "status": "completed",
       "featured": false,
       "order": 11
@@ -539,7 +727,9 @@
       "fullDescription": "أعمال خرسانية بمشروع برج الصحافة. المالك: الشركة الوطنية للإسكان (NHC). المقاول الرئيسي: أنساب.",
       "coverImage": "",
       "images": [],
-      "features": ["أعمال خرسانية"],
+      "features": [
+        "أعمال خرسانية"
+      ],
       "status": "completed",
       "featured": false,
       "order": 12
@@ -557,9 +747,28 @@
       "duration": "",
       "description": "أعمال الحفر والترحيل والدفان والشبكات في مشروع العجلان شمس الرياض.",
       "fullDescription": "أعمال الحفر والترحيل والدفان والشبكات في مشروع العجلان شمس الرياض. المالك: العجلان. المقاول الرئيسي: أنساب.",
-      "coverImage": "",
-      "images": [],
-      "features": ["الحفر والترحيل", "الدفان", "الشبكات"],
+      "coverImage": "/images/projects/infrastructure/infrastructure-15.jpeg",
+      "images": [
+        "/images/projects/infrastructure/infrastructure-15.jpeg",
+        "/images/projects/infrastructure/infrastructure-16.jpeg",
+        "/images/projects/infrastructure/infrastructure-17.jpeg",
+        "/images/projects/infrastructure/infrastructure-18.jpeg",
+        "/images/projects/infrastructure/infrastructure-19.jpeg",
+        "/images/projects/infrastructure/infrastructure-20.jpeg",
+        "/images/projects/infrastructure/infrastructure-21.jpeg",
+        "/images/projects/infrastructure/infrastructure-22.jpeg",
+        "/images/projects/infrastructure/infrastructure-23.jpeg",
+        "/images/projects/infrastructure/infrastructure-24.jpeg",
+        "/images/projects/infrastructure/infrastructure-25.jpeg",
+        "/images/projects/infrastructure/infrastructure-26.jpeg",
+        "/images/projects/infrastructure/infrastructure-27.jpeg",
+        "/images/projects/infrastructure/infrastructure-28.jpeg"
+      ],
+      "features": [
+        "الحفر والترحيل",
+        "الدفان",
+        "الشبكات"
+      ],
       "status": "completed",
       "featured": false,
       "order": 13
@@ -577,9 +786,27 @@
       "duration": "",
       "description": "تنفيذ تمديدات شبكات المياه والصرف وتصريف مياه السيول.",
       "fullDescription": "أعمال تمديدات شبكات المياه والصرف والسيول. المالك: الشركة الوطنية للإسكان (NHC). المقاول الرئيسي: أنساب.",
-      "coverImage": "",
-      "images": [],
-      "features": ["شبكات المياه", "الصرف", "تصريف مياه السيول"],
+      "coverImage": "/images/projects/infrastructure/infrastructure-29.jpeg",
+      "images": [
+        "/images/projects/infrastructure/infrastructure-29.jpeg",
+        "/images/projects/infrastructure/infrastructure-30.jpeg",
+        "/images/projects/infrastructure/infrastructure-31.jpeg",
+        "/images/projects/infrastructure/infrastructure-32.jpeg",
+        "/images/projects/infrastructure/infrastructure-33.jpeg",
+        "/images/projects/infrastructure/infrastructure-34.jpeg",
+        "/images/projects/infrastructure/infrastructure-35.jpeg",
+        "/images/projects/infrastructure/infrastructure-36.jpeg",
+        "/images/projects/infrastructure/infrastructure-37.jpeg",
+        "/images/projects/infrastructure/infrastructure-38.jpeg",
+        "/images/projects/infrastructure/infrastructure-39.jpeg",
+        "/images/projects/infrastructure/infrastructure-40.jpeg",
+        "/images/projects/infrastructure/infrastructure-41.jpeg"
+      ],
+      "features": [
+        "شبكات المياه",
+        "الصرف",
+        "تصريف مياه السيول"
+      ],
       "status": "completed",
       "featured": false,
       "order": 14
@@ -599,7 +826,10 @@
       "fullDescription": "أعمال خرسانية بمحطة كهرباء جهد 132 ك.ف. المالك: الشركة السعودية للكهرباء (SEC). المقاول الرئيسي: العسيس.",
       "coverImage": "",
       "images": [],
-      "features": ["أعمال خرسانية", "محطة كهرباء جهد 132 ك.ف"],
+      "features": [
+        "أعمال خرسانية",
+        "محطة كهرباء جهد 132 ك.ف"
+      ],
       "status": "completed",
       "featured": false,
       "order": 15
@@ -619,10 +849,60 @@
       "fullDescription": "أعمال خرسانية وتشطيبات بمحطة كهرباء جهد 132 ك.ف. المالك: الشركة السعودية للكهرباء (SEC). المقاول الرئيسي: مؤسسة محمد العجيمي.",
       "coverImage": "",
       "images": [],
-      "features": ["أعمال خرسانية", "التشطيبات", "محطة كهرباء جهد 132 ك.ف"],
+      "features": [
+        "أعمال خرسانية",
+        "التشطيبات",
+        "محطة كهرباء جهد 132 ك.ف"
+      ],
       "status": "completed",
       "featured": false,
       "order": 16
+    },
+    {
+      "id": "prj_17",
+      "title": "أعمال المنشآت المعدنية (ستيل ستراكشر)",
+      "slug": "steel-structure-works-project",
+      "category": "أعمال المنشآت المعدنية",
+      "client": "قطاع صناعي وتجاري",
+      "location": "المملكة العربية السعودية",
+      "year": "",
+      "area": "",
+      "cost": "",
+      "duration": "",
+      "description": "تصنيع وتوريد وتركيب الهياكل الحديدية والمنشآت المعدنية والمستودعات والجمالونات.",
+      "fullDescription": "تنفيذ أعمال المنشآت المعدنية (ستيل ستراكشر) شاملة تصنيع وتوريد وتركيب الهياكل الحديدية والجمالونات وتغطيات الأسقف والواجهات المعدنية (الساندوتش بانل) وفق أعلى معايير الجودة والسلامة.",
+      "coverImage": "/images/projects/steel-structure/steel-structure-01.jpeg",
+      "images": [
+        "/images/projects/steel-structure/steel-structure-01.jpeg",
+        "/images/projects/steel-structure/steel-structure-02.jpeg",
+        "/images/projects/steel-structure/steel-structure-03.jpeg",
+        "/images/projects/steel-structure/steel-structure-04.jpeg",
+        "/images/projects/steel-structure/steel-structure-05.jpeg",
+        "/images/projects/steel-structure/steel-structure-06.jpeg",
+        "/images/projects/steel-structure/steel-structure-07.jpeg",
+        "/images/projects/steel-structure/steel-structure-08.jpeg",
+        "/images/projects/steel-structure/steel-structure-09.jpeg",
+        "/images/projects/steel-structure/steel-structure-10.jpeg",
+        "/images/projects/steel-structure/steel-structure-11.jpeg",
+        "/images/projects/steel-structure/steel-structure-12.jpeg",
+        "/images/projects/steel-structure/steel-structure-13.jpeg",
+        "/images/projects/steel-structure/steel-structure-14.jpeg",
+        "/images/projects/steel-structure/steel-structure-15.jpeg",
+        "/images/projects/steel-structure/steel-structure-16.jpeg",
+        "/images/projects/steel-structure/steel-structure-17.jpeg",
+        "/images/projects/steel-structure/steel-structure-18.jpeg",
+        "/images/projects/steel-structure/steel-structure-19.jpeg",
+        "/images/projects/steel-structure/steel-structure-20.jpeg",
+        "/images/projects/steel-structure/steel-structure-21.jpeg"
+      ],
+      "features": [
+        "تصنيع وتوريد الهياكل الحديدية",
+        "تركيب المنشآت المعدنية والجمالونات",
+        "تغطيات الأسقف والواجهات (ساندوتش بانل)"
+      ],
+      "status": "completed",
+      "featured": true,
+      "order": 17
     }
   ],
   "homepage": {
@@ -639,10 +919,34 @@
     "aboutDescription": "تقدم معراج التشييد حلولاً متكاملة في أعمال البنية التحتية والأعمال المدنية والخرسانية والمنشآت المعدنية وأنظمة الميكانيكا والكهرباء والسباكة والتشطيبات المعمارية.",
     "aboutCompletedProjects": 13,
     "stats": [
-      { "id": "st_1", "number": 16, "suffix": "", "label": "مشروعاً في سجل الأعمال", "icon": "pi pi-briefcase" },
-      { "id": "st_2", "number": 13, "suffix": "", "label": "مشروعاً مكتملاً", "icon": "pi pi-check-circle" },
-      { "id": "st_3", "number": 3, "suffix": "", "label": "مشاريع قيد التنفيذ", "icon": "pi pi-clock" },
-      { "id": "st_4", "number": 5, "suffix": "", "label": "مجالات عمل", "icon": "pi pi-building" }
+      {
+        "id": "st_1",
+        "number": 16,
+        "suffix": "",
+        "label": "مشروعاً في سجل الأعمال",
+        "icon": "pi pi-briefcase"
+      },
+      {
+        "id": "st_2",
+        "number": 13,
+        "suffix": "",
+        "label": "مشروعاً مكتملاً",
+        "icon": "pi pi-check-circle"
+      },
+      {
+        "id": "st_3",
+        "number": 3,
+        "suffix": "",
+        "label": "مشاريع قيد التنفيذ",
+        "icon": "pi pi-clock"
+      },
+      {
+        "id": "st_4",
+        "number": 5,
+        "suffix": "",
+        "label": "مجالات عمل",
+        "icon": "pi pi-building"
+      }
     ],
     "whyUs": [
       {

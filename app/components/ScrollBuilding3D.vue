@@ -828,7 +828,7 @@ onBeforeUnmount(cleanup);
   border-radius: 8px;
   background: rgba(31, 42, 48, 0.94);
   color: #e8f1f5;
-  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;

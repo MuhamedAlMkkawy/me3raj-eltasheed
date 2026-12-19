@@ -1,5 +1,5 @@
 <template>
-  <main ref="root" dir="rtl" class="relative w-full font-['IBM_Plex_Sans_Arabic'] text-[#14202A]">
+  <main ref="root" dir="rtl" class="relative w-full font-body text-[#14202A]">
     <div class="pointer-events-none absolute inset-y-0 left-1/2 -z-20 w-screen -translate-x-1/2 bg-[#F3F7F9]"></div>
 
     <!-- Loading -->
@@ -10,7 +10,7 @@
 
     <!-- Error / not found -->
     <div v-else-if="!service" class="mx-auto max-w-xl px-4 py-28 text-center">
-      <h1 class="font-['Reem_Kufi'] text-2xl font-bold">تعذر العثور على الخدمة</h1>
+      <h1 class="font-heading text-2xl font-bold">تعذر العثور على الخدمة</h1>
       <p class="mt-2 text-sm leading-7 text-[#44505A]">قد تكون الخدمة غير متاحة أو حدث خطأ أثناء تحميل البيانات.</p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
         <button type="button" class="bg-[#14202A] px-6 py-3 text-sm font-bold text-white hover:bg-[#0F6F9E]" @click="fetchService">
@@ -43,7 +43,7 @@
               <span data-hero class="flex h-16 w-16 items-center justify-center bg-[#2AA9E3]">
                 <i :class="[service.icon, 'text-3xl']"></i>
               </span>
-              <h1 data-hero class="mt-6 font-['Reem_Kufi'] text-3xl font-bold leading-[1.5] text-white sm:text-4xl md:text-5xl">
+              <h1 data-hero class="mt-6 font-heading text-3xl font-bold leading-[1.5] text-white sm:text-4xl md:text-5xl">
                 {{ service.title }}
               </h1>
               <p v-if="service.description" data-hero class="mt-5 max-w-xl text-base leading-8 text-[#B7CAD6]">
@@ -62,7 +62,7 @@
                 <i :class="['pi', fact.icon, 'text-[#0F6F9E]']"></i>
                 {{ fact.label }}
               </dt>
-              <dd class="mt-2 font-['Reem_Kufi'] text-xl font-bold">{{ fact.value }}</dd>
+              <dd class="mt-2 font-heading text-xl font-bold">{{ fact.value }}</dd>
             </div>
           </dl>
         </div>
@@ -73,7 +73,7 @@
         <div class="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
           <div class="min-w-0 space-y-16">
             <div data-reveal>
-              <h2 class="border-b-2 border-[#14202A] pb-4 font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">
+              <h2 class="border-b-2 border-[#14202A] pb-4 font-heading text-2xl font-bold sm:text-3xl">
                 نظرة عامة على الخدمة
               </h2>
               <p class="mt-6 max-w-[70ch] whitespace-pre-line text-base leading-9 text-[#44505A]">
@@ -82,7 +82,7 @@
             </div>
 
             <div v-if="service.features.length">
-              <h2 data-reveal class="border-b-2 border-[#14202A] pb-4 font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">
+              <h2 data-reveal class="border-b-2 border-[#14202A] pb-4 font-heading text-2xl font-bold sm:text-3xl">
                 نطاق العمل
               </h2>
               <ul class="grid gap-x-8 sm:grid-cols-2">
@@ -99,15 +99,15 @@
             </div>
 
             <div>
-              <h2 data-reveal class="font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">كيف نُنجز هذه الخدمة</h2>
+              <h2 data-reveal class="font-heading text-2xl font-bold sm:text-3xl">كيف نُنجز هذه الخدمة</h2>
               <ol data-steps class="relative mt-8 space-y-8">
                 <span data-line class="absolute bottom-0 right-[21px] top-0 w-0.5 origin-top bg-[#2AA9E3]" aria-hidden="true"></span>
                 <li v-for="step in process" :key="step.step" data-reveal class="relative flex items-start gap-5">
-                  <span class="flex h-11 w-11 shrink-0 items-center justify-center bg-[#14202A] font-['Reem_Kufi'] text-lg font-bold text-[#2AA9E3]">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center bg-[#14202A] font-heading text-lg font-bold text-[#2AA9E3]">
                     {{ step.step }}
                   </span>
                   <div>
-                    <h3 class="font-['Reem_Kufi'] text-lg font-bold">{{ step.title }}</h3>
+                    <h3 class="font-heading text-lg font-bold">{{ step.title }}</h3>
                     <p class="mt-1 text-sm leading-7 text-[#44505A]">{{ step.description }}</p>
                   </div>
                 </li>
@@ -142,7 +142,7 @@
 
           <aside class="space-y-4 lg:sticky lg:top-24">
             <div data-reveal class="blueprint bg-[#14202A] p-7 text-white">
-              <h2 class="font-['Reem_Kufi'] text-xl font-bold leading-relaxed">هل ترغب بالاستفسار عن هذه الخدمة لمشروعك؟</h2>
+              <h2 class="font-heading text-xl font-bold leading-relaxed">هل ترغب بالاستفسار عن هذه الخدمة لمشروعك؟</h2>
               <p class="mt-3 text-sm leading-7 text-[#B7CAD6]">فريقنا المتخصص يوفر استشارات مجانية وجداول كميات دقيقة.</p>
               <NuxtLink to="/contact" class="mt-6 flex justify-center bg-[#2AA9E3] px-6 py-4 text-sm font-bold text-[#14202A] hover:bg-white">
                 طلب دراسة وتسعير
@@ -180,9 +180,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
+import { demoServiceImage } from "~/utils/demoImages";
 
-const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=85";
+const FALLBACK_IMAGE = demoServiceImage("");
 
 interface ServiceCard {
   id: string | number;
@@ -257,7 +257,10 @@ const normalize = (s: any): ServiceCard => {
     title: s.titleAr || s.title || "",
     description: lead || full,
     details: lead && full && full !== lead ? full : "",
-    image: s.coverImage || (isUrl(s.icon) ? s.icon : ""),
+    image:
+      s.coverImage ||
+      (isUrl(s.icon) ? s.icon : "") ||
+      demoServiceImage(String(s.slug || s.id)),
     icon: typeof s.icon === "string" && s.icon.startsWith("pi") ? s.icon : "pi pi-cog",
     features: Array.isArray(s.features) ? s.features : [],
   };

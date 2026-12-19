@@ -6,6 +6,7 @@
     <section ref="heroSection" class="hero">
       <!-- Cinematic background layers -->
       <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-image" :style="{ backgroundImage: `url('${heroImage}')` }"></div>
         <div class="hero-bg-gradient"></div>
         <div class="hero-bg-grid"></div>
         <div class="hero-bg-noise"></div>
@@ -256,6 +257,7 @@ import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
 import { useContactSchema } from "~/schemas/contact";
 import type { CompanyInfo, Project } from "~/types";
+import { demoServiceImage } from "~/utils/demoImages";
 
 import * as THREE from "three";
 import { gsap } from "gsap";
@@ -268,6 +270,7 @@ definePageMeta({ key: (r) => r.fullPath });
 ================================================ */
 
 const { getMethod, submitMethod } = useApiMethods();
+const heroImage = demoServiceImage("infrastructure-works");
 const company = ref<CompanyInfo | null>(null);
 const portfolioStats = ref<{
   totalProjects: number;
@@ -318,10 +321,17 @@ const address = computed<string>(
 const workingHours = computed<string>(() => info.value.workingHours || "");
 
 const whatsappUrl = computed<string>(() => {
-  if (info.value.socialLinks?.whatsapp) return info.value.socialLinks.whatsapp;
-  return info.value.whatsapp
-    ? `https://wa.me/${String(info.value.whatsapp).replace(/\D/g, "")}`
-    : "";
+  const configuredWhatsapp =
+    info.value.socialLinks?.whatsapp || info.value.whatsapp || phone.value;
+
+  // WhatsApp's wa.me endpoint expects an international number without + or spaces.
+  let number = String(configuredWhatsapp).replace(/\D/g, "");
+
+  // Company numbers are Saudi-based; convert a local 05XXXXXXXX number to 9665XXXXXXXX.
+  if (number.startsWith("0")) number = `966${number.slice(1)}`;
+
+  if (number) return `https://wa.me/${number}`;
+  return "";
 });
 
 const mapSrc = computed<string>(() => {
@@ -344,14 +354,6 @@ const directionsUrl = computed(
 );
 
 const channels = computed(() => [
-  {
-    icon: "pi-phone",
-    label: "الهاتف",
-    value: phone.value,
-    href: `tel:${phone.value.replace(/[^\d+]/g, "")}`,
-    ltr: true,
-    external: false,
-  },
   ...(whatsappUrl.value
     ? [
         {
@@ -367,26 +369,10 @@ const channels = computed(() => [
   {
     icon: "pi-envelope",
     label: "البريد الإلكتروني",
-    value: email.value,
+    value: "أرسل الآن",
     href: `mailto:${email.value}`,
     ltr: true,
     external: false,
-  },
-  {
-    icon: "pi-envelope",
-    label: "البريد الإلكتروني البديل",
-    value: supportEmail.value,
-    href: `mailto:${supportEmail.value}`,
-    ltr: true,
-    external: false,
-  },
-  {
-    icon: "pi-globe",
-    label: "الموقع الإلكتروني",
-    value: website.value.replace(/^https?:\/\//, ""),
-    href: website.value,
-    ltr: true,
-    external: true,
   },
 ]);
 
@@ -746,6 +732,7 @@ function initHeroScene() {
 ================================================ */
 
 let gsapCtx: gsap.Context | null = null;
+const interactionCleanups: Array<() => void> = [];
 
 function initAnimations() {
   const root = pageRoot.value;
@@ -867,10 +854,11 @@ function initAnimations() {
     /* ---- Map card ---- */
     gsap.fromTo(
       ".map-card",
-      { autoAlpha: 0, scale: 0.97 },
+      { autoAlpha: 0, scale: 0.97, y: 28 },
       {
         autoAlpha: 1,
         scale: 1,
+        y: 0,
         duration: 0.9,
         ease: "power3.out",
         scrollTrigger: {
@@ -880,6 +868,97 @@ function initAnimations() {
         },
       },
     );
+
+    /* ---- Contact details: sequential information reveal ---- */
+    gsap.fromTo(
+      ".details .detail, .details .commitment",
+      { autoAlpha: 0, x: 24 },
+      {
+        autoAlpha: 1,
+        x: 0,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".details",
+          start: "top 82%",
+          once: true,
+        },
+      },
+    );
+
+    /* ---- Form heading and submit affordance ---- */
+    gsap.fromTo(
+      ".form-card header",
+      { autoAlpha: 0, y: 22 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".form-card",
+          start: "top 84%",
+          once: true,
+        },
+      },
+    );
+
+    /* ---- Channel card micro-interactions ---- */
+    root.querySelectorAll<HTMLElement>(".channel").forEach((card) => {
+      const icon = card.querySelector<HTMLElement>(".channel-icon");
+      const arrow = card.querySelector<HTMLElement>(".channel-arrow");
+
+      const enter = () => {
+        gsap.to(icon, {
+          rotation: -7,
+          scale: 1.08,
+          duration: 0.35,
+          ease: "back.out(2)",
+          overwrite: true,
+        });
+        gsap.to(arrow, {
+          x: -4,
+          y: -4,
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: true,
+        });
+      };
+
+      const leave = () => {
+        gsap.to(icon, {
+          rotation: 0,
+          scale: 1,
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: true,
+        });
+        gsap.to(arrow, {
+          x: 0,
+          y: 0,
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: true,
+        });
+      };
+
+      card.addEventListener("mouseenter", enter);
+      card.addEventListener("mouseleave", leave);
+      interactionCleanups.push(() => {
+        card.removeEventListener("mouseenter", enter);
+        card.removeEventListener("mouseleave", leave);
+      });
+    });
+
+    /* ---- Map pin breathing motion ---- */
+    gsap.to(".map-pin", {
+      y: -4,
+      duration: 1.8,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+    });
 
     ScrollTrigger.refresh();
   }, root);
@@ -896,6 +975,9 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  interactionCleanups.forEach((cleanup) => cleanup());
+  interactionCleanups.length = 0;
+
   gsapCtx?.revert();
   gsapCtx = null;
   disposeThree();
@@ -924,7 +1006,7 @@ onBeforeUnmount(() => {
   padding-bottom: clamp(64px, 8vw, 112px);
   background: var(--soft);
   color: var(--navy);
-  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", sans-serif;
   line-height: 1.8;
 }
 
@@ -980,6 +1062,14 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.35;
+}
+
 .hero-bg-gradient {
   position: absolute;
   inset: 0;
@@ -994,7 +1084,12 @@ onBeforeUnmount(() => {
       rgba(11, 101, 144, 0.28),
       transparent 60%
     ),
-    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 55%, var(--navy-3) 100%);
+    linear-gradient(
+      180deg,
+      rgba(22, 35, 43, 0.82) 0%,
+      rgba(22, 35, 43, 0.88) 55%,
+      rgba(22, 35, 43, 0.94) 100%
+    );
 }
 
 .hero-bg-grid {
@@ -1091,7 +1186,7 @@ onBeforeUnmount(() => {
 
 .contact-page h1.hero-title {
   margin-block: 20px 20px;
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: clamp(38px, 5.6vw, 76px);
   font-weight: 700;
   line-height: 1.25;
@@ -1413,7 +1508,7 @@ onBeforeUnmount(() => {
 
 .contact-page h2 {
   margin-top: 10px;
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: clamp(22px, 2.4vw, 28px);
   font-weight: 700;
   line-height: 1.5;
@@ -1720,6 +1815,279 @@ onBeforeUnmount(() => {
 }
 
 /* ================================================
+   MOTION-LED VISUAL REFINEMENTS
+================================================ */
+
+/* Hero: slow architectural atmosphere */
+.hero-bg-image {
+  transform: scale(1.04);
+  animation: heroImageDrift 24s ease-in-out infinite alternate;
+}
+
+.hero-bg-grid {
+  animation: gridDrift 32s linear infinite;
+}
+
+.hero-glow-a {
+  animation: glowFloatA 13s ease-in-out infinite alternate;
+}
+
+.hero-glow-b {
+  animation: glowFloatB 16s ease-in-out infinite alternate;
+}
+
+.kicker-dot {
+  animation: kickerPulse 2.4s ease-in-out infinite;
+}
+
+.hero-title-em::after {
+  transform-origin: right center;
+  animation: titleRuleReveal 1.2s 0.8s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heroImageDrift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(-1.2%, 1%, 0); }
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to { background-position: 64px 64px; }
+}
+
+@keyframes glowFloatA {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(35px, 28px, 0); }
+}
+
+@keyframes glowFloatB {
+  from { transform: translate3d(0, 0, 0) scale(0.94); }
+  to { transform: translate3d(-28px, -24px, 0) scale(1.08); }
+}
+
+@keyframes kickerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(42, 169, 227, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(42, 169, 227, 0); }
+}
+
+@keyframes titleRuleReveal {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 0.7; }
+}
+
+/* Refined section spacing and visual hierarchy */
+.contact-page .channels {
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.channel {
+  min-height: 112px;
+  border-color: rgba(15, 28, 36, 0.055);
+  isolation: isolate;
+}
+
+.channel::before {
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s ease;
+}
+
+.channel:hover::before {
+  transform: scaleX(1);
+}
+
+.channel-icon,
+.channel-body,
+.channel-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.channel-label {
+  margin-bottom: 3px;
+  letter-spacing: 0.015em;
+}
+
+.form-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.form-card::before {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--blue), var(--blue-light), transparent);
+  content: "";
+}
+
+.form-card header {
+  max-width: 760px;
+}
+
+.form-card header h2 {
+  margin-top: 12px;
+  font-size: clamp(24px, 2.7vw, 34px);
+  letter-spacing: -0.025em;
+}
+
+.form-card header > p:not(.section-kicker) {
+  max-width: 62ch;
+  line-height: 2;
+}
+
+.form {
+  gap: 23px;
+}
+
+.form-row {
+  gap: 22px;
+}
+
+.form :deep(input),
+.form :deep(textarea) {
+  border-radius: 12px;
+  background: #f7f9fa;
+}
+
+.form :deep(input:hover),
+.form :deep(textarea:hover) {
+  border-color: #b8d9e9;
+}
+
+.form :deep(input:focus),
+.form :deep(textarea:focus) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 4px rgba(42, 169, 227, 0.12),
+    0 8px 20px rgba(15, 28, 36, 0.045);
+}
+
+.submit {
+  min-height: 60px;
+  border-radius: 12px;
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  box-shadow: 0 10px 24px rgba(11, 101, 144, 0.16);
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    filter 0.3s ease,
+    background-position 0.5s ease;
+}
+
+.submit:hover:not(:disabled) {
+  background-position: 100% 50%;
+}
+
+/* Information panel */
+.details {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.details::after {
+  position: absolute;
+  z-index: -1;
+  left: -90px;
+  bottom: -110px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(125, 208, 243, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(125, 208, 243, 0.025),
+    0 0 0 55px rgba(125, 208, 243, 0.02);
+  content: "";
+  pointer-events: none;
+}
+
+.detail {
+  transition: border-color 0.3s ease;
+}
+
+.detail:hover {
+  border-color: rgba(125, 208, 243, 0.35);
+}
+
+.detail-icon {
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.detail:hover .detail-icon {
+  transform: translateY(-3px);
+  background: rgba(42, 169, 227, 0.24);
+}
+
+.commitment {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.commitment:hover {
+  transform: translateY(-3px);
+  border-color: rgba(125, 208, 243, 0.42);
+  background: rgba(42, 169, 227, 0.12);
+}
+
+/* Map */
+.map-card {
+  min-height: 100%;
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.map-card:hover {
+  border-color: rgba(42, 169, 227, 0.25);
+  box-shadow: 0 24px 58px -22px rgba(15, 28, 36, 0.2);
+}
+
+.map-head {
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid #edf1f3;
+}
+
+.directions {
+  box-shadow: 0 8px 18px rgba(15, 28, 36, 0.12);
+}
+
+.directions:hover {
+  box-shadow: 0 12px 24px rgba(11, 101, 144, 0.2);
+}
+
+/* Selection and keyboard accessibility */
+.contact-page ::selection {
+  background: rgba(42, 169, 227, 0.22);
+  color: var(--navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-image,
+  .hero-bg-grid,
+  .hero-glow-a,
+  .hero-glow-b,
+  .kicker-dot,
+  .hero-title-em::after {
+    animation: none !important;
+  }
+}
+
+/* ================================================
    RESPONSIVE
 ================================================ */
 
@@ -1738,6 +2106,30 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 640px) {
+  .contact-page .channels {
+    gap: 12px;
+  }
+
+  .channel {
+    min-height: 92px;
+    padding: 17px 18px;
+    border-radius: 13px;
+  }
+
+  .channel-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 19px;
+  }
+
+  .form-card {
+    border-radius: 16px;
+  }
+
+  .form {
+    gap: 18px;
+  }
+
   .hero {
     min-height: 0;
     padding-block: 72px 110px;

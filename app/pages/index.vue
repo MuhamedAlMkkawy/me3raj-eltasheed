@@ -105,7 +105,7 @@
           <div class="about-visual" data-reveal>
             <div class="about-image-frame">
               <img
-                :src="homepage?.aboutImage1 || 'https://images.unsplash.com/photo-1541888946425-d0fbb1861593?auto=format&fit=crop&w=1000&q=85'"
+                :src="homepage?.aboutImage1 || demoProjectImage('concrete-works')"
                 alt="مشروع إنشائي لشركة معراج التشييد"
                 loading="lazy"
                 @error="onImgError"
@@ -221,7 +221,7 @@
           >
             <NuxtLink :to="`/projects/${prj.id}`" class="project-image">
               <img
-                :src="prj.coverImage || '/logo.png'"
+                :src="prj.coverImage || demoProjectImage(prj.slug, prj.category)"
                 :alt="prj.title"
                 loading="lazy"
                 @error="onImgError"
@@ -432,6 +432,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
+import { demoProjectImage } from "~/utils/demoImages";
 import type { HomepageContent, Service, Project } from "~/types";
 
 definePageMeta({ key: (r) => r.fullPath });
@@ -1046,7 +1047,7 @@ onBeforeUnmount(() => {
   isolation: isolate;
   background: var(--white);
   color: var(--text);
-  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1081,7 +1082,7 @@ onBeforeUnmount(() => {
 .homepage-view .section-title {
   margin-bottom: 1.4rem;
   color: var(--dark);
-  font-family: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: clamp(2rem, 3.7vw, 3.35rem);
   font-weight: 800;
   line-height: 1.48;
@@ -1215,7 +1216,7 @@ onBeforeUnmount(() => {
   margin-top: 2rem;
   margin-bottom: 1.5rem;
   color: white;
-  font-family: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: clamp(2.8rem, 5.5vw, 5.5rem);
   font-weight: 800;
   line-height: 1.35;
@@ -1334,7 +1335,7 @@ onBeforeUnmount(() => {
 
 .hero-stat strong {
   color: var(--blue-light);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 2rem;
   font-weight: 800;
 }
@@ -1505,7 +1506,7 @@ onBeforeUnmount(() => {
 }
 
 .image-corner-label span:first-child {
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 2rem;
   font-weight: 800;
 }
@@ -1531,7 +1532,7 @@ onBeforeUnmount(() => {
 
 .experience-card strong {
   color: var(--blue-light);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 2.8rem;
 }
 
@@ -1629,7 +1630,7 @@ onBeforeUnmount(() => {
 
 .service-number {
   color: #e3e9e7;
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 3.5rem;
   font-weight: 800;
   line-height: 1;
@@ -1655,7 +1656,7 @@ onBeforeUnmount(() => {
 .service-content h3 {
   margin-block: 1.3rem 0.7rem;
   color: var(--dark);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
 }
@@ -1793,7 +1794,7 @@ onBeforeUnmount(() => {
   top: 1rem;
   left: 1rem;
   color: white;
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1.3rem;
   font-weight: 800;
 }
@@ -1873,7 +1874,7 @@ onBeforeUnmount(() => {
 .project-info h3 {
   margin-block: 1rem 0.6rem;
   color: var(--dark);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
 }
@@ -2020,7 +2021,7 @@ onBeforeUnmount(() => {
 
 .why-number {
   color: rgba(255,255,255,0.2);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1.3rem;
   font-weight: 800;
 }
@@ -2028,7 +2029,7 @@ onBeforeUnmount(() => {
 .why-card h3 {
   margin-block: 1.7rem 0.8rem;
   color: white;
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
 }
@@ -2078,7 +2079,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   background: var(--dark);
   color: var(--blue-light);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1rem;
   font-weight: 800;
 }
@@ -2098,7 +2099,7 @@ onBeforeUnmount(() => {
 .process-card h3 {
   margin-block: 1.2rem 0.6rem;
   color: var(--dark);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
 }
@@ -2195,7 +2196,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   background: var(--dark);
   color: var(--blue-light);
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: 1.1rem;
   font-weight: 800;
 }
@@ -2266,7 +2267,7 @@ onBeforeUnmount(() => {
 .cta-content h2 {
   margin-block: 1.5rem;
   color: white;
-  font-family: "Reem Kufi", sans-serif;
+  font-family: "Cairo", sans-serif;
   font-size: clamp(2.2rem, 4.5vw, 4rem);
   font-weight: 800;
   line-height: 1.5;

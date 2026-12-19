@@ -3,7 +3,7 @@
   <main
     ref="root"
     dir="rtl"
-    class="construction-page relative w-full overflow-hidden font-['IBM_Plex_Sans_Arabic'] text-[#202A30]"
+    class="construction-page relative w-full overflow-hidden font-body text-[#202A30]"
   >
     <!-- HERO -->
     <section class="hero-section relative isolate overflow-hidden">
@@ -41,7 +41,7 @@
 
             <h1
               data-hero
-              class="font-['Reem_Kufi'] text-4xl font-bold leading-[1.65] text-white sm:text-5xl lg:text-[68px]"
+              class="font-heading text-4xl font-bold leading-[1.65] text-white sm:text-5xl lg:text-[68px]"
             >
               نبني المستقبل
               <span class="hero-heading-accent">
@@ -78,19 +78,19 @@
 
             <div data-hero class="mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8">
               <div>
-                <span class="block font-['Reem_Kufi'] text-2xl font-bold text-white">
+                <span class="block font-heading text-2xl font-bold text-white">
                   01
                 </span>
                 <span class="mt-1 block text-xs text-white/45">جودة التنفيذ</span>
               </div>
               <div>
-                <span class="block font-['Reem_Kufi'] text-2xl font-bold text-white">
+                <span class="block font-heading text-2xl font-bold text-white">
                   02
                 </span>
                 <span class="mt-1 block text-xs text-white/45">دقة التخطيط</span>
               </div>
               <div>
-                <span class="block font-['Reem_Kufi'] text-2xl font-bold text-white">
+                <span class="block font-heading text-2xl font-bold text-white">
                   03
                 </span>
                 <span class="mt-1 block text-xs text-white/45">التزام بالمواعيد</span>
@@ -105,13 +105,19 @@
               <span>24°42' N — 46°40' E</span>
             </div>
 
-            <div class="hero-blueprint mt-8 flex h-[360px] w-full max-w-[490px] flex-col justify-between border border-white/10 bg-white/[0.025] p-7 backdrop-blur-sm">
-              <div class="flex items-center justify-between">
+            <div class="hero-blueprint relative isolate mt-8 flex h-[360px] w-full max-w-[490px] flex-col justify-between overflow-hidden border border-white/10 bg-white/[0.025] p-7 backdrop-blur-sm">
+              <img
+                :src="demoServiceImage('concrete-works')"
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 z-0 h-full w-full object-cover opacity-25"
+              />
+              <div class="relative z-10 flex items-center justify-between">
                 <span class="text-[10px] tracking-[0.2em] text-white/40">ARCHITECTURAL DESIGN</span>
                 <i class="pi pi-plus text-xs text-[#42B9ED]"></i>
               </div>
 
-              <div class="relative flex flex-1 items-center justify-center">
+              <div class="relative z-10 flex flex-1 items-center justify-center">
                 <svg viewBox="0 0 420 230" class="w-full" fill="none">
                   <g stroke="#42B9ED" stroke-width="1.2">
                     <path d="M35 185L210 80L385 185L210 220L35 185Z" opacity=".8"/>
@@ -129,7 +135,7 @@
                 </svg>
               </div>
 
-              <div class="flex items-center justify-between border-t border-white/10 pt-5 text-[9px] tracking-[0.15em] text-white/35">
+              <div class="relative z-10 flex items-center justify-between border-t border-white/10 pt-5 text-[9px] tracking-[0.15em] text-white/35">
                 <span>PROJECT / 001</span>
                 <span>BUILDING TOMORROW</span>
                 <span>MRJ © 2026</span>
@@ -173,7 +179,7 @@
 
     <!-- INTRO -->
     <section id="services" class="relative overflow-hidden bg-[#F4F6F7] py-20 sm:py-28">
-      <div class="section-watermark pointer-events-none absolute -left-12 top-10 select-none font-['Reem_Kufi'] text-[180px] font-bold leading-none text-[#202A30]/[0.025]">
+      <div class="section-watermark pointer-events-none absolute -left-12 top-10 select-none font-heading text-[180px] font-bold leading-none text-[#202A30]/[0.025]">
         01
       </div>
 
@@ -185,7 +191,7 @@
               WHAT WE DO
             </div>
 
-            <h2 class="mt-6 max-w-2xl font-['Reem_Kufi'] text-3xl font-bold leading-[1.6] text-[#202A30] sm:text-5xl">
+            <h2 class="mt-6 max-w-2xl font-heading text-3xl font-bold leading-[1.6] text-[#202A30] sm:text-5xl">
               حلول هندسية متكاملة
               <span class="text-[#1686B7]">لكل مرحلة من مشروعك.</span>
             </h2>
@@ -215,7 +221,7 @@
           <div class="mx-auto flex h-16 w-16 items-center justify-center bg-[#EDF5F8] text-[#1686B7]">
             <i class="pi pi-exclamation-circle text-2xl"></i>
           </div>
-          <h3 class="mt-6 font-['Reem_Kufi'] text-xl font-bold">
+          <h3 class="mt-6 font-heading text-xl font-bold">
             تعذر تحميل الخدمات
           </h3>
           <p class="mt-3 text-sm text-[#69767E]">
@@ -233,7 +239,7 @@
         <!-- EMPTY -->
         <div v-else-if="services.length === 0" class="mt-16 border border-dashed border-[#C9D4DA] bg-white px-6 py-20 text-center">
           <i class="pi pi-building text-4xl text-[#1686B7]"></i>
-          <h3 class="mt-6 font-['Reem_Kufi'] text-xl font-bold">
+          <h3 class="mt-6 font-heading text-xl font-bold">
             لا توجد خدمات حالياً
           </h3>
           <p class="mt-3 text-sm text-[#69767E]">
@@ -276,7 +282,7 @@
                   <span class="text-[10px] tracking-[0.2em] text-white/60">
                     SERVICE / {{ String(index + 1).padStart(2, '0') }}
                   </span>
-                  <h3 class="mt-2 font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">
+                  <h3 class="mt-2 font-heading text-2xl font-bold sm:text-3xl">
                     {{ service.title }}
                   </h3>
                 </div>
@@ -298,7 +304,7 @@
                 </span>
               </div>
 
-              <h2 class="font-['Reem_Kufi'] text-3xl font-bold leading-[1.6] text-[#202A30] sm:text-4xl">
+              <h2 class="font-heading text-3xl font-bold leading-[1.6] text-[#202A30] sm:text-4xl">
                 {{ service.title }}
               </h2>
 
@@ -371,7 +377,7 @@
               <span></span>
               OUR WORKFLOW
             </div>
-            <h2 class="mt-6 font-['Reem_Kufi'] text-3xl font-bold leading-relaxed text-white sm:text-5xl">
+            <h2 class="mt-6 font-heading text-3xl font-bold leading-relaxed text-white sm:text-5xl">
               كيف نمضي بمشروعك
               <span class="text-[#42B9ED]">نحو الإنجاز؟</span>
             </h2>
@@ -395,7 +401,7 @@
             class="process-card relative border border-white/10 bg-white/[0.035] p-7 transition duration-300 hover:-translate-y-2 hover:border-[#42B9ED]/60 hover:bg-white/[0.07]"
           >
             <div class="flex items-center justify-between">
-              <span class="font-['Reem_Kufi'] text-5xl font-bold text-[#42B9ED]">
+              <span class="font-heading text-5xl font-bold text-[#42B9ED]">
                 {{ String(step.step).padStart(2, '0') }}
               </span>
               <span class="flex h-11 w-11 items-center justify-center border border-white/10 text-[#42B9ED]">
@@ -403,7 +409,7 @@
               </span>
             </div>
 
-            <h3 class="mt-9 font-['Reem_Kufi'] text-lg font-bold text-white">
+            <h3 class="mt-9 font-heading text-lg font-bold text-white">
               {{ step.title }}
             </h3>
 
@@ -429,7 +435,7 @@
               LET'S BUILD SOMETHING GREAT
             </div>
 
-            <h2 class="mt-7 font-['Reem_Kufi'] text-3xl font-bold leading-[1.7] text-white sm:text-5xl">
+            <h2 class="mt-7 font-heading text-3xl font-bold leading-[1.7] text-white sm:text-5xl">
               مشروعك القادم يبدأ
               <span class="text-[#42B9ED]">بخطوة واحدة.</span>
             </h2>
@@ -476,6 +482,7 @@ import * as THREE from "three";
 
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
+import { demoServiceImage } from "~/utils/demoImages";
 
 definePageMeta({
   key: (r) => r.fullPath,
@@ -488,8 +495,7 @@ useHead({
   },
 });
 
-const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85";
+const FALLBACK_IMAGE = demoServiceImage("");
 
 interface ServiceCard {
   id: string | number;
@@ -572,7 +578,10 @@ const normalize = (s: any): ServiceCard => {
     title: s.titleAr || s.title || "",
     description: lead || full,
     details: lead && full && full !== lead ? full : "",
-    image: s.coverImage || (isUrl(s.icon) ? s.icon : ""),
+    image:
+      s.coverImage ||
+      (isUrl(s.icon) ? s.icon : "") ||
+      demoServiceImage(String(s.slug || s.id)),
     icon:
       typeof s.icon === "string" && s.icon.startsWith("pi")
         ? s.icon

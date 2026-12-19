@@ -1,6 +1,6 @@
 <template>
   <footer
-    class="relative overflow-hidden bg-[#1F2A30] font-['IBM_Plex_Sans_Arabic'] text-white"
+    class="relative overflow-hidden bg-[#1F2A30] font-body text-white"
     dir="rtl"
   >
     <!-- Accent line (matches header) -->
@@ -22,7 +22,7 @@
           >
             <i class="pi pi-comments text-lg"></i>
           </span>
-          <p class="font-['Reem_Kufi'] text-xl font-bold leading-snug text-white sm:text-2xl">
+          <p class="font-heading text-xl font-bold leading-snug text-white sm:text-2xl">
             طلب استشارة وعرض سعر
           </p>
         </div>
@@ -53,7 +53,7 @@
               <img src="/logo.png" alt="معراج التشييد" class="h-full w-full object-contain" />
             </div>
             <div class="flex flex-col">
-              <span class="font-['Reem_Kufi'] text-xl font-bold leading-none text-white">
+              <span class="font-heading text-xl font-bold leading-none text-white">
                 معراج التشييد
               </span>
               <span class="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-[#2AA9E3]">
@@ -113,7 +113,7 @@
 
         <!-- Col 2: Quick Links -->
         <div class="lg:col-span-2">
-          <h4 class="mb-5 flex items-center gap-2 font-['Reem_Kufi'] text-lg font-bold text-white">
+          <h4 class="mb-5 flex items-center gap-2 font-heading text-lg font-bold text-white">
             <span class="h-5 w-1 rounded-full bg-[#2AA9E3]"></span>
             روابط سريعة
           </h4>
@@ -132,7 +132,7 @@
 
         <!-- Col 3: Specialties -->
         <div class="lg:col-span-3">
-          <h4 class="mb-5 flex items-center gap-2 font-['Reem_Kufi'] text-lg font-bold text-white">
+          <h4 class="mb-5 flex items-center gap-2 font-heading text-lg font-bold text-white">
             <span class="h-5 w-1 rounded-full bg-[#2AA9E3]"></span>
             مجالات تخصصنا
           </h4>
@@ -150,7 +150,7 @@
 
         <!-- Col 4: Contact & Legal -->
         <div class="lg:col-span-3">
-          <h4 class="mb-5 flex items-center gap-2 font-['Reem_Kufi'] text-lg font-bold text-white">
+          <h4 class="mb-5 flex items-center gap-2 font-heading text-lg font-bold text-white">
             <span class="h-5 w-1 rounded-full bg-[#2AA9E3]"></span>
             تواصل معنا
           </h4>
@@ -208,7 +208,7 @@
               </a>
             </div>
 
-            <div class="flex items-center gap-3">
+            <!-- <div class="flex items-center gap-3">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2B3238] text-[#2AA9E3]">
                 <i class="pi pi-globe text-sm"></i>
               </span>
@@ -221,7 +221,7 @@
               >
                 {{ (company?.website || 'https://www.mirajaltasheed.com').replace(/^https?:\/\//, '') }}
               </a>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>

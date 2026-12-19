@@ -128,42 +128,6 @@
       </div>
     </section>
 
-    <!-- ================= CREDENTIALS ================= -->
-    <section v-if="plate.length" class="credentials-section">
-      <div class="content-container">
-        <div class="credentials-card reveal-item">
-          <div class="credentials-intro">
-            <div class="section-kicker light-kicker">
-              <span></span>
-              بطاقة التعريف
-            </div>
-
-            <h2>{{ c.nameAr || "معراج التشييد للمقاولات العامة" }}</h2>
-
-            <p dir="ltr">
-              {{ c.nameEn || "Me'raj Al-Tashyeed General Contracting Co." }}
-            </p>
-
-            <div class="credentials-decoration"></div>
-            <span class="credentials-mark">M</span>
-          </div>
-
-          <dl class="credentials-grid">
-            <div
-              v-for="item in plate"
-              :key="item.label"
-              class="credential-item"
-            >
-              <dt>{{ item.label }}</dt>
-              <dd :dir="item.ltr ? 'ltr' : 'rtl'">
-                {{ item.value }}
-              </dd>
-              <span class="credential-line"></span>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
 
     <!-- ================= ABOUT STORY ================= -->
     <section class="story-section section-space">
@@ -294,16 +258,29 @@
     </section>
 
     <!-- ================= VALUES ================= -->
-    <section class="values-section section-space">
-      <div class="content-container">
-        <div class="section-header reveal-item">
-          <div>
+    <section
+      ref="valuesSection"
+      class="values-section section-space"
+      aria-labelledby="valuesHeading"
+    >
+      <div class="values-3d-background" aria-hidden="true">
+        <canvas ref="valuesCanvas" class="values-canvas"></canvas>
+      </div>
+
+      <div class="values-glow values-glow-one" aria-hidden="true"></div>
+      <div class="values-glow values-glow-two" aria-hidden="true"></div>
+
+      <div class="content-container values-content">
+        <div class="section-header values-header">
+          <div class="values-heading-content">
             <div class="section-kicker">
               <span></span>
               ما نبني عليه
             </div>
 
-            <h2 class="section-heading">قيم هي أعمدة كل مشروع</h2>
+            <h2 id="valuesHeading" class="section-heading">
+              قيم هي <span class="values-heading-accent">أعمدة</span> كل مشروع
+            </h2>
           </div>
 
           <p class="section-header-description">
@@ -315,27 +292,38 @@
           <article
             v-for="(value, index) in values"
             :key="value"
-            class="value-card reveal-item"
+            class="value-card"
           >
             <div class="value-card-top">
               <span class="value-number">
                 {{ String(index + 1).padStart(2, "0") }}
               </span>
 
-              <span class="value-icon">
+              <span class="value-icon" aria-hidden="true">
                 <i class="pi pi-check"></i>
               </span>
             </div>
 
-            <p>{{ value }}</p>
+            <div class="value-card-content">
+              <span class="value-card-index">
+                PRINCIPLE {{ String(index + 1).padStart(2, "0") }}
+              </span>
+              <p>{{ value }}</p>
+            </div>
 
-            <span class="value-bottom-line"></span>
+            <span class="value-bottom-line" aria-hidden="true"></span>
           </article>
         </div>
 
-        <div class="values-note reveal-item">
-          <span></span>
-          <p>الأساس · الجودة والسلامة والالتزام بالوقت</p>
+        <div class="values-note">
+          <span class="values-note-line" aria-hidden="true"></span>
+
+          <div class="values-note-content">
+            <i class="pi pi-building" aria-hidden="true"></i>
+            <p>الأساس · الجودة والسلامة والالتزام بالوقت</p>
+          </div>
+
+          <span class="values-note-line" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -592,6 +580,8 @@ const { onImgError } = useImageFallback();
 const pageRoot = ref<HTMLElement | null>(null);
 const heroSection = ref<HTMLElement | null>(null);
 const heroCanvas = ref<HTMLCanvasElement | null>(null);
+const valuesSection = ref<HTMLElement | null>(null);
+const valuesCanvas = ref<HTMLCanvasElement | null>(null);
 
 const company = ref<CompanyInfo | null>(null);
 const projects = ref<Project[]>([]);
@@ -1053,10 +1043,226 @@ function initHeroScene() {
 }
 
 /* ================================================
+   VALUES THREE.JS ARCHITECTURAL BACKGROUND
+================================================ */
+
+let valuesRenderer: THREE.WebGLRenderer | null = null;
+let valuesScene: THREE.Scene | null = null;
+let valuesCamera: THREE.PerspectiveCamera | null = null;
+let valuesStructureGroup: THREE.Group | null = null;
+let valuesParticles: THREE.Points | null = null;
+let valuesAnimationFrame = 0;
+let valuesResizeObserver: ResizeObserver | null = null;
+let valuesVisibilityObserver: IntersectionObserver | null = null;
+let isValuesVisible = false;
+let valuesElapsed = 0;
+
+function disposeValuesScene() {
+  cancelAnimationFrame(valuesAnimationFrame);
+
+  valuesResizeObserver?.disconnect();
+  valuesVisibilityObserver?.disconnect();
+
+  valuesResizeObserver = null;
+  valuesVisibilityObserver = null;
+
+  if (valuesScene) {
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+
+    valuesScene.traverse((object) => {
+      const drawable = object as THREE.Mesh;
+
+      if (drawable.geometry) geometries.add(drawable.geometry);
+
+      if (drawable.material) {
+        const objectMaterials = Array.isArray(drawable.material)
+          ? drawable.material
+          : [drawable.material];
+
+        objectMaterials.forEach((material) => materials.add(material));
+      }
+    });
+
+    geometries.forEach((geometry) => geometry.dispose());
+    materials.forEach((material) => material.dispose());
+  }
+
+  valuesRenderer?.dispose();
+
+  valuesRenderer = null;
+  valuesScene = null;
+  valuesCamera = null;
+  valuesStructureGroup = null;
+  valuesParticles = null;
+}
+
+function initValuesScene() {
+  const canvas = valuesCanvas.value;
+  const section = valuesSection.value;
+
+  if (!canvas || !section) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  try {
+    const width = section.clientWidth;
+    const height = section.clientHeight;
+
+    if (!width || !height) return;
+
+    valuesScene = new THREE.Scene();
+    valuesCamera = new THREE.PerspectiveCamera(
+      42,
+      width / height,
+      0.1,
+      100,
+    );
+    valuesCamera.position.set(0, 0, 9);
+
+    valuesRenderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "low-power",
+    });
+
+    valuesRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    valuesRenderer.setSize(width, height);
+    valuesRenderer.setClearColor(0x000000, 0);
+
+    // Repeating structural frames suggest columns and building foundations.
+    valuesStructureGroup = new THREE.Group();
+
+    const frameMaterial = new THREE.LineBasicMaterial({
+      color: 0x2aa9e3,
+      transparent: true,
+      opacity: 0.19,
+    });
+
+    const accentMaterial = new THREE.LineBasicMaterial({
+      color: 0x75d0f5,
+      transparent: true,
+      opacity: 0.12,
+    });
+
+    const columnPositions = [-4.8, -2.4, 0, 2.4, 4.8];
+
+    columnPositions.forEach((x, index) => {
+      const heightOffset = index % 2 === 0 ? 0.35 : -0.15;
+      const geometry = new THREE.BoxGeometry(
+        0.72,
+        3.4 + heightOffset,
+        0.72,
+      );
+      const edges = new THREE.EdgesGeometry(geometry);
+      const frame = new THREE.LineSegments(edges, frameMaterial);
+
+      frame.position.set(x, 0, -1.5);
+      frame.rotation.y = Math.PI / 4;
+      valuesStructureGroup?.add(frame);
+
+      // Fine horizontal floor plates connect the vertical structures.
+      const floorGeometry = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(x - 0.5, -1.1, -1.05),
+        new THREE.Vector3(x + 0.5, -1.1, -1.05),
+        new THREE.Vector3(x + 0.5, 1.1, -1.05),
+        new THREE.Vector3(x - 0.5, 1.1, -1.05),
+        new THREE.Vector3(x - 0.5, -1.1, -1.05),
+      ]);
+
+      valuesStructureGroup?.add(
+        new THREE.Line(floorGeometry, accentMaterial),
+      );
+    });
+
+    valuesScene.add(valuesStructureGroup);
+
+    // Small, restrained particles add depth without distracting from the copy.
+    const particleCount = 85;
+    const positions = new Float32Array(particleCount * 3);
+
+    for (let index = 0; index < particleCount; index++) {
+      positions[index * 3] = (Math.random() - 0.5) * 13;
+      positions[index * 3 + 1] = (Math.random() - 0.5) * 5;
+      positions[index * 3 + 2] = (Math.random() - 0.5) * 4;
+    }
+
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(positions, 3),
+    );
+
+    const particleMaterial = new THREE.PointsMaterial({
+      color: 0x2aa9e3,
+      size: 0.025,
+      transparent: true,
+      opacity: 0.42,
+      sizeAttenuation: true,
+    });
+
+    valuesParticles = new THREE.Points(
+      particleGeometry,
+      particleMaterial,
+    );
+    valuesScene.add(valuesParticles);
+
+    valuesVisibilityObserver = new IntersectionObserver(([entry]) => {
+      isValuesVisible = !!entry?.isIntersecting;
+    });
+    valuesVisibilityObserver.observe(section);
+
+    valuesResizeObserver = new ResizeObserver(() => {
+      if (!valuesRenderer || !valuesCamera) return;
+
+      const nextWidth = section.clientWidth;
+      const nextHeight = section.clientHeight;
+
+      if (!nextWidth || !nextHeight) return;
+
+      valuesCamera.aspect = nextWidth / nextHeight;
+      valuesCamera.updateProjectionMatrix();
+
+      valuesRenderer.setSize(nextWidth, nextHeight);
+      valuesRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    });
+    valuesResizeObserver.observe(section);
+
+    const animate = () => {
+      valuesAnimationFrame = requestAnimationFrame(animate);
+
+      if (!valuesRenderer || !valuesScene || !valuesCamera) return;
+      if (!isValuesVisible || document.hidden) return;
+
+      valuesElapsed += 0.008;
+
+      if (valuesStructureGroup) {
+        valuesStructureGroup.rotation.y =
+          Math.sin(valuesElapsed * 0.35) * 0.035;
+        valuesStructureGroup.position.y =
+          Math.sin(valuesElapsed * 0.55) * 0.035;
+      }
+
+      if (valuesParticles) {
+        valuesParticles.rotation.y += 0.00018;
+      }
+
+      valuesRenderer.render(valuesScene, valuesCamera);
+    };
+
+    animate();
+  } catch (error) {
+    console.warn("Values Three.js scene initialization failed:", error);
+    disposeValuesScene();
+  }
+}
+
+/* ================================================
    GSAP ANIMATIONS
 ================================================ */
 
 let gsapContext: gsap.Context | null = null;
+const valuesHoverCleanups: Array<() => void> = [];
 
 function initAnimations() {
   const root = pageRoot.value;
@@ -1216,6 +1422,132 @@ function initAnimations() {
     });
 
     /* --------------------------------
+       Values section: architectural reveal
+    -------------------------------- */
+
+    const valuesRoot = valuesSection.value;
+
+    if (valuesRoot) {
+      const valuesHeading = valuesRoot.querySelector(".values-heading-content");
+      const valuesDescription = valuesRoot.querySelector(
+        ".values-header .section-header-description",
+      );
+      const valueCards = valuesRoot.querySelectorAll<HTMLElement>(".value-card");
+      const valuesNote = valuesRoot.querySelector(".values-note");
+
+      const valuesTimeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: valuesRoot,
+          start: "top 76%",
+          once: true,
+        },
+      });
+
+      valuesTimeline
+        .fromTo(
+          valuesHeading,
+          { autoAlpha: 0, y: 38 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+          },
+        )
+        .fromTo(
+          valuesDescription,
+          { autoAlpha: 0, y: 22 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power3.out",
+          },
+          "-=0.45",
+        )
+        .fromTo(
+          valueCards,
+          {
+            autoAlpha: 0,
+            y: 65,
+            rotateX: -10,
+            scale: 0.96,
+            transformPerspective: 1000,
+            transformOrigin: "center bottom",
+          },
+          {
+            autoAlpha: 1,
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            duration: 0.85,
+            stagger: 0.12,
+            ease: "power3.out",
+          },
+          "-=0.25",
+        )
+        .fromTo(
+          valuesNote,
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.65,
+            ease: "power2.out",
+          },
+          "-=0.3",
+        );
+
+      // Use GSAP for the icon and underline details; CSS handles the card surface.
+      valueCards.forEach((card) => {
+        const icon = card.querySelector<HTMLElement>(".value-icon");
+        const line = card.querySelector<HTMLElement>(".value-bottom-line");
+
+        const onEnter = () => {
+          gsap.to(icon, {
+            rotation: 135,
+            scale: 1.1,
+            duration: 0.38,
+            ease: "back.out(2)",
+            overwrite: true,
+          });
+
+          gsap.to(line, {
+            scaleX: 1,
+            duration: 0.4,
+            ease: "power2.out",
+            overwrite: true,
+          });
+        };
+
+        const onLeave = () => {
+          gsap.to(icon, {
+            rotation: 0,
+            scale: 1,
+            duration: 0.32,
+            ease: "power2.out",
+            overwrite: true,
+          });
+
+          gsap.to(line, {
+            scaleX: 0.18,
+            duration: 0.35,
+            ease: "power2.out",
+            overwrite: true,
+          });
+        };
+
+        card.addEventListener("mouseenter", onEnter);
+        card.addEventListener("mouseleave", onLeave);
+
+        valuesHoverCleanups.push(() => {
+          card.removeEventListener("mouseenter", onEnter);
+          card.removeEventListener("mouseleave", onLeave);
+        });
+      });
+    }
+
+    /* --------------------------------
        Story image parallax
     -------------------------------- */
 
@@ -1243,13 +1575,18 @@ onMounted(async () => {
   await nextTick();
 
   initHeroScene();
+  initValuesScene();
   initAnimations();
 });
 
 onBeforeUnmount(() => {
+  valuesHoverCleanups.forEach((cleanup) => cleanup());
+  valuesHoverCleanups.length = 0;
+
   gsapContext?.revert();
   gsapContext = null;
 
+  disposeValuesScene();
   disposeThreeScene();
 });
 </script>
@@ -1277,7 +1614,7 @@ onBeforeUnmount(() => {
   overflow-x: clip;
   background: #f7f9fa;
   color: var(--text-dark);
-  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-family: "Cairo", sans-serif;
 }
 
 .about-page *,
@@ -2149,17 +2486,88 @@ onBeforeUnmount(() => {
 }
 
 /* ================================================
-   VALUES
+   VALUES — ARCHITECTURAL FOUNDATION
 ================================================ */
 
 .values-section {
-  background: #f5f8fa;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(239, 245, 248, 0.96));
+}
+
+.values-3d-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.values-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.values-glow {
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(105px);
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.values-glow-one {
+  top: 2%;
+  right: -190px;
+  background: var(--brand-blue);
+}
+
+.values-glow-two {
+  bottom: -12%;
+  left: -190px;
+  background: #7b9eaf;
+}
+
+.values-content {
+  position: relative;
+  z-index: 1;
+}
+
+.values-header {
+  align-items: flex-end;
+  margin-bottom: 58px;
+}
+
+.values-heading-content {
+  max-width: 680px;
+}
+
+.values-heading-content .section-heading {
+  margin-top: 15px;
+}
+
+.values-heading-accent {
+  position: relative;
+  display: inline-block;
+  color: var(--brand-blue-dark);
+}
+
+.values-header .section-header-description {
+  max-width: 390px;
+  margin-bottom: 5px;
 }
 
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  perspective: 1200px;
 }
 
 .value-card {
@@ -2168,56 +2576,96 @@ onBeforeUnmount(() => {
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  min-height: 220px;
+  min-height: 245px;
   overflow: hidden;
-  padding: 23px;
-  border: 1px solid #e2e9ed;
-  border-radius: 9px;
-  background: white;
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  padding: 28px;
+  border: 1px solid rgba(42, 169, 227, 0.16);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 35px rgba(31, 42, 48, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+  cursor: default;
+}
+
+.value-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background: var(--brand-blue);
+  content: "";
+  transition: width 0.45s ease;
 }
 
 .value-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--brand-dark);
-  background: var(--brand-dark);
-  box-shadow: 0 15px 35px rgba(31, 42, 48, 0.12);
+  transform: translateY(-9px);
+  border-color: rgba(42, 169, 227, 0.5);
+  background: #fff;
+  box-shadow: 0 22px 48px rgba(31, 42, 48, 0.09);
+}
+
+.value-card:hover::before {
+  width: 100%;
 }
 
 .value-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .value-number {
-  color: rgba(42, 169, 227, 0.4);
-  font-size: 38px;
-  font-weight: 800;
+  color: rgba(15, 111, 158, 0.28);
+  font-size: 43px;
+  font-weight: 300;
+  line-height: 1;
   direction: ltr;
+  transition: color 0.35s ease;
 }
 
 .value-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
-  border-radius: 8px;
-  background: #eaf6fc;
+  border: 1px solid rgba(42, 169, 227, 0.24);
+  border-radius: 50%;
+  background: rgba(42, 169, 227, 0.07);
   color: var(--brand-blue-dark);
+  font-size: 14px;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
 }
 
-.value-card p {
-  margin: 30px 0 12px;
+.value-card:hover .value-icon {
+  border-color: var(--brand-blue-dark);
+  background: var(--brand-blue-dark);
+  color: white;
+}
+
+.value-card-content {
+  margin-top: 35px;
+}
+
+.value-card-index {
+  display: block;
+  margin-bottom: 11px;
+  color: #a0abb1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-align: right;
+  direction: ltr;
+}
+
+.value-card-content p {
+  margin: 0;
   color: var(--brand-dark);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 2;
   overflow-wrap: anywhere;
@@ -2225,55 +2673,61 @@ onBeforeUnmount(() => {
 }
 
 .value-card:hover .value-number {
-  color: var(--brand-blue);
-}
-
-.value-card:hover p {
-  color: white;
-}
-
-.value-card:hover .value-icon {
-  background: rgba(42, 169, 227, 0.15);
-  color: var(--brand-light-blue);
+  color: var(--brand-blue-dark);
 }
 
 .value-bottom-line {
   position: absolute;
   right: 0;
   bottom: 0;
-  left: 0;
+  width: 100%;
   height: 3px;
   background: var(--brand-blue);
-  transition: height 0.25s ease;
-}
-
-.value-card:hover .value-bottom-line {
-  height: 5px;
+  transform: scaleX(0.18);
+  transform-origin: right center;
 }
 
 .values-note {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 48px;
+}
+
+.values-note-line {
+  width: min(16%, 170px);
+  height: 1px;
+  background: linear-gradient(to left, rgba(42, 169, 227, 0.48), rgba(42, 169, 227, 0.04));
+}
+
+.values-note-content {
+  display: flex;
+  align-items: center;
   gap: 12px;
-  margin-top: 18px;
-  padding: 16px 20px;
-  border-radius: 6px;
-  background: #eaf6fc;
 }
 
-.values-note > span {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--brand-blue);
+.values-note-content i {
+  color: var(--brand-blue-dark);
+  font-size: 16px;
 }
 
-.values-note p {
+.values-note-content p {
   margin: 0;
   color: var(--brand-dark);
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .values-canvas {
+    display: none;
+  }
+
+  .value-card {
+    transform: none !important;
+  }
 }
 
 /* ================================================
@@ -2556,7 +3010,7 @@ onBeforeUnmount(() => {
   }
 
   .values-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .story-grid {
@@ -2785,22 +3239,39 @@ onBeforeUnmount(() => {
     padding: 28px;
   }
 
+  .values-header {
+    margin-bottom: 35px;
+  }
+
   .values-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: 1fr;
+    gap: 13px;
   }
 
   .value-card {
     min-height: 190px;
-    padding: 17px;
+    padding: 22px;
   }
 
   .value-number {
-    font-size: 32px;
+    font-size: 36px;
   }
 
-  .value-card p {
-    font-size: 12px;
+  .value-card-content p {
+    font-size: 13px;
+  }
+
+  .values-note {
+    gap: 10px;
+    margin-top: 35px;
+  }
+
+  .values-note-line {
+    width: 25px;
+  }
+
+  .values-note-content p {
+    font-size: 10px;
   }
 
   .statistics-grid {
@@ -2851,12 +3322,8 @@ onBeforeUnmount(() => {
     font-size: 30px;
   }
 
-  .values-grid {
-    grid-template-columns: 1fr;
-  }
-
   .value-card {
-    min-height: 160px;
+    min-height: 170px;
   }
 
   .story-highlights {

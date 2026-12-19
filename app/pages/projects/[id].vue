@@ -1,5 +1,5 @@
 <template>
-  <main ref="root" dir="rtl" class="relative w-full font-['IBM_Plex_Sans_Arabic'] text-[#1F2A30]">
+  <main ref="root" dir="rtl" class="relative w-full font-body text-[#1F2A30]">
     <div class="pointer-events-none absolute inset-y-0 left-1/2 -z-20 w-screen -translate-x-1/2 bg-[#F5F9FB]"></div>
 
     <!-- Loading -->
@@ -11,7 +11,7 @@
 
     <!-- Error / not found -->
     <div v-else-if="!project" class="mx-auto max-w-xl px-4 py-28 text-center">
-      <h1 class="font-['Reem_Kufi'] text-2xl font-bold">تعذر العثور على المشروع</h1>
+      <h1 class="font-heading text-2xl font-bold">تعذر العثور على المشروع</h1>
       <p class="mt-2 text-sm leading-7 text-[#44505A]">قد يكون المشروع غير متاح أو حدث خطأ أثناء تحميل البيانات.</p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
         <button type="button" class="bg-[#1F2A30] px-6 py-3 text-sm font-bold text-white hover:bg-[#0F6F9E]" @click="fetchProject">
@@ -44,13 +44,13 @@
               </span>
               <span class="text-[#0F6F9E]">{{ project.category || "مقاولات عامة" }}</span>
             </div>
-            <h1 data-hero class="mt-5 font-['Reem_Kufi'] text-3xl font-bold leading-[1.5] sm:text-4xl md:text-6xl">
+            <h1 data-hero class="mt-5 font-heading text-3xl font-bold leading-[1.5] sm:text-4xl md:text-6xl">
               {{ project.title }}
             </h1>
           </div>
 
           <div data-cover class="aspect-[4/3] overflow-hidden bg-[#E1EAEF] md:aspect-[21/9]">
-            <img :src="cover" :alt="project.title" class="h-full w-full object-contain p-12" @error="onImgError" />
+            <img :src="cover" :alt="project.title" class="h-full w-full object-cover p-12" @error="onImgError" />
           </div>
 
           <!-- Title block -->
@@ -60,7 +60,7 @@
                 <i :class="['pi', fact.icon, 'text-[#0F6F9E]']"></i>
                 {{ fact.label }}
               </dt>
-              <dd class="mt-2 break-words font-['Reem_Kufi'] text-lg font-bold sm:text-xl">
+              <dd class="mt-2 break-words font-heading text-lg font-bold sm:text-xl">
                 <bdi>{{ fact.value }}</bdi>
               </dd>
             </div>
@@ -73,7 +73,7 @@
         <div class="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
           <div class="min-w-0 space-y-16">
             <div data-reveal>
-              <h2 class="border-b-2 border-[#1F2A30] pb-4 font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">
+              <h2 class="border-b-2 border-[#1F2A30] pb-4 font-heading text-2xl font-bold sm:text-3xl">
                 تفاصيل ونطاق العمل
               </h2>
               <p class="mt-6 max-w-[70ch] whitespace-pre-line text-base leading-9">
@@ -87,7 +87,7 @@
 
             <div v-if="gallery.length">
               <div class="flex items-end justify-between gap-4 border-b-2 border-[#1F2A30] pb-4">
-                <h2 class="font-['Reem_Kufi'] text-2xl font-bold sm:text-3xl">معرض صور المشروع</h2>
+                <h2 class="font-heading text-2xl font-bold sm:text-3xl">معرض صور المشروع</h2>
                 <span class="shrink-0 text-xs text-[#44505A]">عدد الصور: {{ gallery.length }}</span>
               </div>
 
@@ -121,7 +121,7 @@
 
           <aside class="space-y-4 lg:sticky lg:top-24">
             <div data-reveal class="bg-[#1F2A30] p-7 text-white">
-              <h2 class="font-['Reem_Kufi'] text-xl font-bold leading-relaxed">هل لديك مشروع مماثل ترغب بتنفيذه؟</h2>
+              <h2 class="font-heading text-xl font-bold leading-relaxed">هل لديك مشروع مماثل ترغب بتنفيذه؟</h2>
               <p class="mt-3 text-sm leading-7 text-[#C7D8E1]">
                 نحن نوفر الخبرة والمعدات لضمان إنجاز مشروعك بأعلى كفاءة وجودة.
               </p>
@@ -151,7 +151,7 @@
         <div
           v-if="lightboxIndex !== null"
           dir="rtl"
-          class="fixed inset-0 z-[9999] flex flex-col bg-[#1F2A30] font-['IBM_Plex_Sans_Arabic'] text-white"
+          class="fixed inset-0 z-[9999] flex flex-col bg-[#1F2A30] font-body text-white"
           role="dialog"
           aria-modal="true"
           aria-label="معرض الصور"
@@ -198,8 +198,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useApiMethods } from "~/composables/useApiMethods";
 import { API_ENDPOINTS } from "~/config/endpoints";
 import type { Project } from "~/types";
+import { demoProjectImage } from "~/utils/demoImages";
 
-const FALLBACK_IMAGE = "/logo.png";
+const FALLBACK_IMAGE = demoProjectImage("");
 
 // Remount the page whenever the route changes (e.g. /projects/1 -> /projects/2)
 definePageMeta({ key: (r) => r.fullPath });
@@ -273,7 +274,11 @@ useHead({
   bodyAttrs: { class: "overflow-x-clip" },
 });
 
-const cover = computed(() => project.value?.coverImage || FALLBACK_IMAGE);
+const cover = computed(() =>
+  project.value?.coverImage ||
+  demoProjectImage(project.value?.slug || "", project.value?.category) ||
+  FALLBACK_IMAGE,
+);
 const gallery = computed<string[]>(() => toGallery(project.value?.images));
 const isCompleted = computed(() => project.value?.status === "completed");
 
